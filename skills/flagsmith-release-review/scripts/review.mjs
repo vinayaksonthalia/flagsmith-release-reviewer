@@ -114,13 +114,21 @@ async function inspect(runtime, contract) {
   const approval = digest({ ruleVersion: 1, origin: runtime.origin, key, contract, before, doc: stableDocument(doc),
     allowClientTraits: environment.allow_client_traits, changeRequests: environment.minimum_change_request_approvals });
   const gate = environment.minimum_change_request_approvals !== null;
+  const names = new Map(doc.project.segments.map(({ id, name }) => [id, name]));
+  const segment = id => ({ id, name: names.get(id) });
   return {
     path, envPath, before, approval, violations, gate, usesTraits,
     summary: {
       decision: violations.length || gate ? 'hold' : 'ready-for-human-review',
       ...(gate && { reason: 'native-change-request-required' }),
-      flag: contract.flag, environmentId: contract.environmentId,
+      flag: contract.flag, projectId: contract.projectId, environmentId: contract.environmentId,
+      featureId: contract.featureId,
       proposedPriorities: contract.overrides.map(row => [row.segment.id, row.priority]),
+      priorityRule: 'Among matching segment overrides, the lower priority number wins.',
+      proposedOverrides: contract.overrides.map(row => ({ ...row, segment: segment(row.segment.id) })),
+      currentPriorities: before.segment_overrides.map(row => ({
+        segment: segment(row.segment.id), priority: row.priority,
+      })),
       checked: contract.personas.length, personaResults, violations, evidence: 'offline-persona-preview',
       ...(violations.length === 0 && !gate && { approval }),
     },

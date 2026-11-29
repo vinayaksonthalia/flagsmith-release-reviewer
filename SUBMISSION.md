@@ -22,7 +22,7 @@ The reusable integration is the standalone reviewer package. Run `npm run demo:r
 
 ## Track 02 · AI Agents and Feature Flags
 
-The agent reviews the proposed and corrected checkout contracts and explains the affected identities. The reusable local MCP server offers the same CLI-backed review for operator-configured contracts. In the recorded approval demo a separate adapter also lets the agent inspect the receipt. A separate controller owns the lab write and takes approval from the operator before it can apply the reviewed change. The operator approved the lab action in chat and the approval was relayed to the controller. The same agent session read the verified receipt and reported three passing checks. The previous matched review-only check did not show a time saving. The single skill run took 20.013 seconds and the same-tool baseline took 16.876 seconds. These figures cover the review step, with the baseline run second. See [agent setup](README.md#use-it-from-a-coding-agent), [matched evidence](evidence/release-human-gate.json) and [approved demo](evidence/release-submission-run.json).
+The agent reviews the proposed and corrected checkout contracts and explains the affected identities. The reusable local MCP server offers the same CLI-backed review for operator-configured contracts. In the recorded approval demo a separate adapter also lets the agent inspect the receipt. A separate controller owns the lab write and takes approval from the operator before it can apply the reviewed change. The operator authorized the lab action in chat. The controller recorded the relayed approval through its separate terminal prompt. The same agent session read the verified receipt and reported three passing checks. The previous matched review-only check did not show a time saving. The single skill run took 20.013 seconds and the same-tool baseline took 16.876 seconds. These figures cover the review step, with the baseline run second. See [agent setup](README.md#use-it-from-a-coding-agent), [matched evidence](evidence/release-human-gate.json) and [approved demo](evidence/release-submission-run.json).
 
 ## Track 01 · Test Something Real
 
@@ -32,6 +32,7 @@ In the dashboard run `3f88a4d89a`, four of four control sessions and three of fo
 
 ## Submission assets
 
+- Recorded workflow. [Demo video](media/demo.mp4)
 - Main project and setup instructions. [README](README.md)
 - Independently reproduced holdback fixture. [Regression suite](demo/release-review/README.md)
 - Local reviewer outcomes. [Backend evidence](evidence/release-review.json)

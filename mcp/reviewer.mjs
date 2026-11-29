@@ -36,7 +36,8 @@ server.registerTool('review_contract', {
       return error;
     });
     const { approval, ...result } = JSON.parse(stdout);
-    return { content: [{ type: 'text', text: JSON.stringify(result) }] };
+    return { isError: result.decision === 'unsupported',
+      content: [{ type: 'text', text: JSON.stringify(result) }] };
   } catch {
     return { isError: true, content: [{ type: 'text', text: 'Flagsmith review failed. Check the local reviewer setup.' }] };
   }

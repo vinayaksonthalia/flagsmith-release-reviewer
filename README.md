@@ -2,6 +2,8 @@
 
 Review a proposed segment override before release. When a customer belongs to both a pilot group and a holdback group, segment priority can accidentally turn on the feature for that customer. Compare what each synthetic persona receives now, what the proposed change would give them, and what the release policy requires.
 
+[Watch or download the recorded demo](media/demo.mp4) · [Track evidence](SUBMISSION.md)
+
 ## Try the reviewer
 
 From this directory, use Node.js 22+ and Docker with Compose and a local Unix socket. The demo uses Flagsmith 2.295.2 and PostgreSQL 16. It seeds disposable credentials and test data itself.
@@ -47,7 +49,7 @@ env_vars = ["FLAGSMITH_REVIEW_URL", "FLAGSMITH_REVIEW_ENV_KEY", "FLAGSMITH_REVIE
 tool_timeout_sec = 120
 ```
 
-**Claude Code and Antigravity.** Add this local server to Claude Code's `.mcp.json` or Antigravity's `.agents/mcp_config.json`. Supply the same three variables in the server's local execution environment. Keep keys out of shared client settings.
+**Claude Code and Antigravity.** Add this local server to Claude Code's `.mcp.json` or Antigravity's global `~/.gemini/config/mcp_config.json`. Supply the same three variables in the server's local execution environment. If your client cannot inherit them, launch the server through a local wrapper that reads them from your secret store. Keep keys out of shared client settings.
 
 ```json
 {
@@ -60,7 +62,7 @@ tool_timeout_sec = 120
 }
 ```
 
-For the Antigravity CLI, you can also register it with `agy mcp add release_reviewer /absolute/path/to/node /absolute/path/to/repo/mcp/reviewer.mjs /absolute/path/to/checkout.json` and confirm with `agy mcp list`.
+For the Antigravity CLI, you can also register the server command with `agy mcp add release_reviewer /absolute/path/to/node /absolute/path/to/repo/mcp/reviewer.mjs /absolute/path/to/checkout.json` and confirm registration with `agy mcp list`. Open a new agent session after installing the skill or registering the server.
 
 Ask the agent to call `review_contract` for `checkout` and explain each persona's projected and expected values. MCP only exposes review for the configured contracts and omits the approval digest. The operator can run the skill's CLI review to obtain a digest for the separate lab approval workflow. The Docker demo verifies both the held and corrected plans over MCP and checks that the flag is unchanged afterwards.
 

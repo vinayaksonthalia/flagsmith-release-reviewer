@@ -129,6 +129,11 @@ try {
     assert.deepEqual(ready.personaResults.map(({ persona, projected }) => [persona, projected]),
       corrected.personas.map(({ id, expected }) => [id, expected]));
     assert.equal(ready.personaResults[1].before.value, 'holdback');
+    assert.deepEqual(ready.proposedOverrides, corrected.overrides.map(row => ({
+      ...row, segment: { ...row.segment, name: 'Pilot' },
+    })));
+    assert.deepEqual(ready.currentPriorities.find(row => row.segment.id === fixture.segments.holdback),
+      { segment: { id: fixture.segments.holdback, name: 'Holdback' }, priority: 5 });
     const mcpContracts = [join(scratch, 'proposed.json'), join(scratch, 'corrected.json')];
     await writeFile(mcpContracts[0], JSON.stringify(contract), { mode: 0o600 });
     await writeFile(mcpContracts[1], JSON.stringify(corrected), { mode: 0o600 });
@@ -151,6 +156,20 @@ try {
       evidence.mcp = { reviews: 2, unconfiguredContractRejected: true, previewStateUnchanged: true };
     } finally {
       await client.close();
+    }
+    const unconfigured = new Client({ name: 'reviewer-demo-no-env', version: '1.0.0' });
+    try {
+      await unconfigured.connect(new StdioClientTransport({
+        command: process.execPath, args: [join(root, 'mcp/reviewer.mjs'), ...mcpContracts],
+        env: { FLAGSMITH_REVIEW_URL: '' },
+      }));
+      const result = await unconfigured.callTool({ name: 'review_contract', arguments: { contract: 'corrected' } });
+      assert.equal(result.isError, true);
+      assert.deepEqual(JSON.parse(result.content[0].text),
+        { decision: 'unsupported', reason: 'explicit-loopback-origin-required' });
+      evidence.mcp.missingSetupReportedAsError = true;
+    } finally {
+      await unconfigured.close();
     }
     const { priority, ...omitted } = contract.overrides[0];
     assert.equal((await check('review', { ...contract, overrides: [omitted] })).reason, 'explicit-priority-required');
