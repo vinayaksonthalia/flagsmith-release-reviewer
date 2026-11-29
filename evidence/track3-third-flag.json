@@ -1,0 +1,780 @@
+{
+  "flag": "invoice_export_v2",
+  "policy": {
+    "description": "Enterprise pilot must sit between compliance_freeze (priority 3) and beta_tenants (priority 9).",
+    "frozenExpectations": [
+      {
+        "id": "synthetic-control-standard",
+        "role": "control",
+        "traits": {
+          "plan": "starter",
+          "cohort": "general"
+        },
+        "baselineExpected": {
+          "enabled": false,
+          "value": "disabled"
+        },
+        "postChangeExpected": {
+          "enabled": false,
+          "value": "disabled"
+        }
+      },
+      {
+        "id": "synthetic-target-enterprise",
+        "role": "target",
+        "traits": {
+          "plan": "enterprise",
+          "pilot_opt_in": "yes"
+        },
+        "baselineExpected": {
+          "enabled": false,
+          "value": "disabled"
+        },
+        "postChangeExpected": {
+          "enabled": true,
+          "value": "enterprise-pdf"
+        }
+      },
+      {
+        "id": "synthetic-target-beta-upgrade",
+        "role": "target",
+        "traits": {
+          "plan": "enterprise",
+          "pilot_opt_in": "yes",
+          "cohort": "beta"
+        },
+        "baselineExpected": {
+          "enabled": true,
+          "value": "beta-csv"
+        },
+        "postChangeExpected": {
+          "enabled": true,
+          "value": "enterprise-pdf"
+        }
+      },
+      {
+        "id": "synthetic-protected-compliance",
+        "role": "protected",
+        "traits": {
+          "plan": "enterprise",
+          "pilot_opt_in": "yes",
+          "cohort": "beta",
+          "compliance_hold": "true"
+        },
+        "baselineExpected": {
+          "enabled": false,
+          "value": "frozen"
+        },
+        "postChangeExpected": {
+          "enabled": false,
+          "value": "frozen"
+        }
+      }
+    ]
+  },
+  "identitiesBefore": 0,
+  "baselineSdk": {
+    "synthetic-control-standard": {
+      "enabled": false,
+      "value": "disabled"
+    },
+    "synthetic-target-enterprise": {
+      "enabled": false,
+      "value": "disabled"
+    },
+    "synthetic-target-beta-upgrade": {
+      "enabled": true,
+      "value": "beta-csv"
+    },
+    "synthetic-protected-compliance": {
+      "enabled": false,
+      "value": "frozen"
+    }
+  },
+  "draft": {
+    "decision": "draft-incomplete",
+    "flag": "invoice_export_v2",
+    "projectId": 1,
+    "environmentId": 2,
+    "featureId": 1,
+    "environment": {
+      "id": 2,
+      "name": "Prod"
+    },
+    "feature": {
+      "id": 1,
+      "name": "invoice_export_v2",
+      "type": "STANDARD",
+      "environmentDefault": {
+        "enabled": false,
+        "value": {
+          "type": "string",
+          "value": "disabled"
+        },
+        "variants": []
+      }
+    },
+    "variants": [],
+    "currentPriorities": [
+      {
+        "segment": {
+          "id": 1,
+          "name": "compliance_freeze"
+        },
+        "priority": 3,
+        "enabled": false,
+        "value": {
+          "type": "string",
+          "value": "frozen"
+        }
+      },
+      {
+        "segment": {
+          "id": 2,
+          "name": "beta_tenants"
+        },
+        "priority": 9,
+        "enabled": true,
+        "value": {
+          "type": "string",
+          "value": "beta-csv"
+        }
+      }
+    ],
+    "segments": [
+      {
+        "id": 3,
+        "name": "enterprise_pilot",
+        "currentPriority": null
+      }
+    ],
+    "contract": {
+      "projectId": 1,
+      "environmentId": 2,
+      "featureId": 1,
+      "flag": "invoice_export_v2",
+      "overrides": [
+        {
+          "segment": {
+            "id": 3
+          },
+          "priority": null,
+          "enabled": null,
+          "value": {
+            "type": "__REQUIRED__",
+            "value": null
+          },
+          "variants": []
+        }
+      ],
+      "personas": [
+        {
+          "id": null,
+          "role": "protected",
+          "traits": {},
+          "expected": null
+        }
+      ]
+    }
+  },
+  "unsafeP1": {
+    "decision": "hold",
+    "flag": "invoice_export_v2",
+    "projectId": 1,
+    "environmentId": 2,
+    "featureId": 1,
+    "proposedPriorities": [
+      [
+        3,
+        1
+      ]
+    ],
+    "priorityRule": "Among matching segment overrides, the lower priority number wins.",
+    "patchEffect": "The change updates only the listed overrides. All other overrides stay in place.",
+    "proposedOverrides": [
+      {
+        "segment": {
+          "id": 3,
+          "name": "enterprise_pilot"
+        },
+        "priority": 1,
+        "enabled": true,
+        "value": {
+          "type": "string",
+          "value": "enterprise-pdf"
+        },
+        "variants": []
+      }
+    ],
+    "currentPriorities": [
+      {
+        "segment": {
+          "id": 1,
+          "name": "compliance_freeze"
+        },
+        "priority": 3
+      },
+      {
+        "segment": {
+          "id": 2,
+          "name": "beta_tenants"
+        },
+        "priority": 9
+      }
+    ],
+    "preservedPriorities": [
+      {
+        "segment": {
+          "id": 1,
+          "name": "compliance_freeze"
+        },
+        "priority": 3
+      },
+      {
+        "segment": {
+          "id": 2,
+          "name": "beta_tenants"
+        },
+        "priority": 9
+      }
+    ],
+    "checked": 4,
+    "personaResults": [
+      {
+        "persona": "synthetic-control-standard",
+        "role": "control",
+        "before": {
+          "enabled": false,
+          "value": "disabled"
+        },
+        "projected": {
+          "enabled": false,
+          "value": "disabled"
+        },
+        "expected": {
+          "enabled": false,
+          "value": "disabled"
+        }
+      },
+      {
+        "persona": "synthetic-target-enterprise",
+        "role": "target",
+        "before": {
+          "enabled": false,
+          "value": "disabled"
+        },
+        "projected": {
+          "enabled": true,
+          "value": "enterprise-pdf"
+        },
+        "expected": {
+          "enabled": true,
+          "value": "enterprise-pdf"
+        }
+      },
+      {
+        "persona": "synthetic-target-beta-upgrade",
+        "role": "target",
+        "before": {
+          "enabled": true,
+          "value": "beta-csv"
+        },
+        "projected": {
+          "enabled": true,
+          "value": "enterprise-pdf"
+        },
+        "expected": {
+          "enabled": true,
+          "value": "enterprise-pdf"
+        }
+      },
+      {
+        "persona": "synthetic-protected-compliance",
+        "role": "protected",
+        "before": {
+          "enabled": false,
+          "value": "frozen"
+        },
+        "projected": {
+          "enabled": true,
+          "value": "enterprise-pdf"
+        },
+        "expected": {
+          "enabled": false,
+          "value": "frozen"
+        }
+      }
+    ],
+    "violations": [
+      {
+        "persona": "synthetic-protected-compliance",
+        "role": "protected",
+        "before": {
+          "enabled": false,
+          "value": "frozen"
+        },
+        "projected": {
+          "enabled": true,
+          "value": "enterprise-pdf"
+        },
+        "expected": {
+          "enabled": false,
+          "value": "frozen"
+        }
+      }
+    ],
+    "evidence": "offline-persona-preview"
+  },
+  "unsafeP12": {
+    "decision": "hold",
+    "flag": "invoice_export_v2",
+    "projectId": 1,
+    "environmentId": 2,
+    "featureId": 1,
+    "proposedPriorities": [
+      [
+        3,
+        12
+      ]
+    ],
+    "priorityRule": "Among matching segment overrides, the lower priority number wins.",
+    "patchEffect": "The change updates only the listed overrides. All other overrides stay in place.",
+    "proposedOverrides": [
+      {
+        "segment": {
+          "id": 3,
+          "name": "enterprise_pilot"
+        },
+        "priority": 12,
+        "enabled": true,
+        "value": {
+          "type": "string",
+          "value": "enterprise-pdf"
+        },
+        "variants": []
+      }
+    ],
+    "currentPriorities": [
+      {
+        "segment": {
+          "id": 1,
+          "name": "compliance_freeze"
+        },
+        "priority": 3
+      },
+      {
+        "segment": {
+          "id": 2,
+          "name": "beta_tenants"
+        },
+        "priority": 9
+      }
+    ],
+    "preservedPriorities": [
+      {
+        "segment": {
+          "id": 1,
+          "name": "compliance_freeze"
+        },
+        "priority": 3
+      },
+      {
+        "segment": {
+          "id": 2,
+          "name": "beta_tenants"
+        },
+        "priority": 9
+      }
+    ],
+    "checked": 4,
+    "personaResults": [
+      {
+        "persona": "synthetic-control-standard",
+        "role": "control",
+        "before": {
+          "enabled": false,
+          "value": "disabled"
+        },
+        "projected": {
+          "enabled": false,
+          "value": "disabled"
+        },
+        "expected": {
+          "enabled": false,
+          "value": "disabled"
+        }
+      },
+      {
+        "persona": "synthetic-target-enterprise",
+        "role": "target",
+        "before": {
+          "enabled": false,
+          "value": "disabled"
+        },
+        "projected": {
+          "enabled": true,
+          "value": "enterprise-pdf"
+        },
+        "expected": {
+          "enabled": true,
+          "value": "enterprise-pdf"
+        }
+      },
+      {
+        "persona": "synthetic-target-beta-upgrade",
+        "role": "target",
+        "before": {
+          "enabled": true,
+          "value": "beta-csv"
+        },
+        "projected": {
+          "enabled": true,
+          "value": "beta-csv"
+        },
+        "expected": {
+          "enabled": true,
+          "value": "enterprise-pdf"
+        }
+      },
+      {
+        "persona": "synthetic-protected-compliance",
+        "role": "protected",
+        "before": {
+          "enabled": false,
+          "value": "frozen"
+        },
+        "projected": {
+          "enabled": false,
+          "value": "frozen"
+        },
+        "expected": {
+          "enabled": false,
+          "value": "frozen"
+        }
+      }
+    ],
+    "violations": [
+      {
+        "persona": "synthetic-target-beta-upgrade",
+        "role": "target",
+        "before": {
+          "enabled": true,
+          "value": "beta-csv"
+        },
+        "projected": {
+          "enabled": true,
+          "value": "beta-csv"
+        },
+        "expected": {
+          "enabled": true,
+          "value": "enterprise-pdf"
+        }
+      }
+    ],
+    "evidence": "offline-persona-preview"
+  },
+  "safeP6": {
+    "decision": "ready-for-human-review",
+    "flag": "invoice_export_v2",
+    "projectId": 1,
+    "environmentId": 2,
+    "featureId": 1,
+    "proposedPriorities": [
+      [
+        3,
+        6
+      ]
+    ],
+    "priorityRule": "Among matching segment overrides, the lower priority number wins.",
+    "patchEffect": "The change updates only the listed overrides. All other overrides stay in place.",
+    "proposedOverrides": [
+      {
+        "segment": {
+          "id": 3,
+          "name": "enterprise_pilot"
+        },
+        "priority": 6,
+        "enabled": true,
+        "value": {
+          "type": "string",
+          "value": "enterprise-pdf"
+        },
+        "variants": []
+      }
+    ],
+    "currentPriorities": [
+      {
+        "segment": {
+          "id": 1,
+          "name": "compliance_freeze"
+        },
+        "priority": 3
+      },
+      {
+        "segment": {
+          "id": 2,
+          "name": "beta_tenants"
+        },
+        "priority": 9
+      }
+    ],
+    "preservedPriorities": [
+      {
+        "segment": {
+          "id": 1,
+          "name": "compliance_freeze"
+        },
+        "priority": 3
+      },
+      {
+        "segment": {
+          "id": 2,
+          "name": "beta_tenants"
+        },
+        "priority": 9
+      }
+    ],
+    "checked": 4,
+    "personaResults": [
+      {
+        "persona": "synthetic-control-standard",
+        "role": "control",
+        "before": {
+          "enabled": false,
+          "value": "disabled"
+        },
+        "projected": {
+          "enabled": false,
+          "value": "disabled"
+        },
+        "expected": {
+          "enabled": false,
+          "value": "disabled"
+        }
+      },
+      {
+        "persona": "synthetic-target-enterprise",
+        "role": "target",
+        "before": {
+          "enabled": false,
+          "value": "disabled"
+        },
+        "projected": {
+          "enabled": true,
+          "value": "enterprise-pdf"
+        },
+        "expected": {
+          "enabled": true,
+          "value": "enterprise-pdf"
+        }
+      },
+      {
+        "persona": "synthetic-target-beta-upgrade",
+        "role": "target",
+        "before": {
+          "enabled": true,
+          "value": "beta-csv"
+        },
+        "projected": {
+          "enabled": true,
+          "value": "enterprise-pdf"
+        },
+        "expected": {
+          "enabled": true,
+          "value": "enterprise-pdf"
+        }
+      },
+      {
+        "persona": "synthetic-protected-compliance",
+        "role": "protected",
+        "before": {
+          "enabled": false,
+          "value": "frozen"
+        },
+        "projected": {
+          "enabled": false,
+          "value": "frozen"
+        },
+        "expected": {
+          "enabled": false,
+          "value": "frozen"
+        }
+      }
+    ],
+    "violations": [],
+    "evidence": "offline-persona-preview"
+  },
+  "mcpParityVerified": true,
+  "unsupportedChecks": {
+    "v2FeatureVersioning": {
+      "decision": "unsupported",
+      "reason": "unsupported-environment-settings"
+    },
+    "clientTraitsDisabled": {
+      "decision": "unsupported",
+      "reason": "client-traits-required"
+    },
+    "changeRequestsReview": {
+      "decision": "hold",
+      "reason": "native-change-request-required",
+      "flag": "invoice_export_v2",
+      "projectId": 1,
+      "environmentId": 2,
+      "featureId": 1,
+      "proposedPriorities": [
+        [
+          3,
+          6
+        ]
+      ],
+      "priorityRule": "Among matching segment overrides, the lower priority number wins.",
+      "patchEffect": "The change updates only the listed overrides. All other overrides stay in place.",
+      "proposedOverrides": [
+        {
+          "segment": {
+            "id": 3,
+            "name": "enterprise_pilot"
+          },
+          "priority": 6,
+          "enabled": true,
+          "value": {
+            "type": "string",
+            "value": "enterprise-pdf"
+          },
+          "variants": []
+        }
+      ],
+      "currentPriorities": [
+        {
+          "segment": {
+            "id": 1,
+            "name": "compliance_freeze"
+          },
+          "priority": 3
+        },
+        {
+          "segment": {
+            "id": 2,
+            "name": "beta_tenants"
+          },
+          "priority": 9
+        }
+      ],
+      "preservedPriorities": [
+        {
+          "segment": {
+            "id": 1,
+            "name": "compliance_freeze"
+          },
+          "priority": 3
+        },
+        {
+          "segment": {
+            "id": 2,
+            "name": "beta_tenants"
+          },
+          "priority": 9
+        }
+      ],
+      "checked": 4,
+      "personaResults": [
+        {
+          "persona": "synthetic-control-standard",
+          "role": "control",
+          "before": {
+            "enabled": false,
+            "value": "disabled"
+          },
+          "projected": {
+            "enabled": false,
+            "value": "disabled"
+          },
+          "expected": {
+            "enabled": false,
+            "value": "disabled"
+          }
+        },
+        {
+          "persona": "synthetic-target-enterprise",
+          "role": "target",
+          "before": {
+            "enabled": false,
+            "value": "disabled"
+          },
+          "projected": {
+            "enabled": true,
+            "value": "enterprise-pdf"
+          },
+          "expected": {
+            "enabled": true,
+            "value": "enterprise-pdf"
+          }
+        },
+        {
+          "persona": "synthetic-target-beta-upgrade",
+          "role": "target",
+          "before": {
+            "enabled": true,
+            "value": "beta-csv"
+          },
+          "projected": {
+            "enabled": true,
+            "value": "enterprise-pdf"
+          },
+          "expected": {
+            "enabled": true,
+            "value": "enterprise-pdf"
+          }
+        },
+        {
+          "persona": "synthetic-protected-compliance",
+          "role": "protected",
+          "before": {
+            "enabled": false,
+            "value": "frozen"
+          },
+          "projected": {
+            "enabled": false,
+            "value": "frozen"
+          },
+          "expected": {
+            "enabled": false,
+            "value": "frozen"
+          }
+        }
+      ],
+      "violations": [],
+      "evidence": "offline-persona-preview"
+    },
+    "changeRequestsApply": {
+      "decision": "hold",
+      "reason": "native-change-request-required"
+    }
+  },
+  "applied": {
+    "decision": "applied-and-verified",
+    "flag": "invoice_export_v2",
+    "environmentId": 2,
+    "checked": 4,
+    "violations": []
+  },
+  "postApplySdk": {
+    "synthetic-control-standard": {
+      "enabled": false,
+      "value": "disabled"
+    },
+    "synthetic-target-enterprise": {
+      "enabled": true,
+      "value": "enterprise-pdf"
+    },
+    "synthetic-target-beta-upgrade": {
+      "enabled": true,
+      "value": "enterprise-pdf"
+    },
+    "synthetic-protected-compliance": {
+      "enabled": false,
+      "value": "frozen"
+    }
+  },
+  "identitiesAfter": 0
+}

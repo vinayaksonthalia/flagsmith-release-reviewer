@@ -20,10 +20,18 @@ The demo starts a disposable Flagsmith instance on loopback port 18317 and remov
 | --- | --- |
 | Checkout override at priority 0 | Hold. A persona in both groups would move from the protected holdback to the pilot. |
 | Checkout override at priority 8 | Ready for human review. The output shows current, projected, and expected values for all three personas. The demo then applies the corrected change in its lab and checks the live SDK result. |
-| Stale plan, required Change Requests, disabled client traits, or nonlocal Docker | Refused before the proposed flag changes. |
-| A second, standard flag | Live verification preserves integer and boolean values. |
+| Stale plan, required Change Requests, disabled client traits, v2 feature versioning, or nonlocal Docker | Held or refused (`unsupported`) before the proposed flag changes. |
+| Second and third flags | `banner_mode` verifies integer and boolean values; `invoice_export_v2` verifies 3-segment priority ordering (`compliance_freeze` p3, `enterprise_pilot` p6, `beta_tenants` p9) against live SDK truth. |
 
-Use `TRACK04_REVIEW_PORT=18318 npm run demo:reviewer` if the default port is busy. Run `npm run test:release-review` for the independent 16-identity fixture.
+Current verification commands (all clean up their disposable Compose labs and leave zero stored identities):
+
+```sh
+npm test                       # 6 offline/local SDK replay tests
+npm run test:release-review    # 16-identity checkout_v2 fixture (port 18316)
+npm run test:release-review:draft  # draft helper + multivariate pricing_tier_v2 (port 18355-18449)
+npm run test:release-review:third  # 3-segment invoice_export_v2 + unsupported guards (port 18361)
+TRACK04_REVIEW_PORT=18318 npm run demo:reviewer  # override default demo port 18317 if busy
+```
 
 Install the [release review skill](skills/flagsmith-release-review/SKILL.md) by copying its folder to an agent skill location and running `npm ci` there. See [contract and setup](skills/flagsmith-release-review/references/contract.md) for the supported patch shape and how to bind a review to the explicit local destination. The apply action is restricted to the labeled disposable lab. [Track 04 notes](NOTES.md)
 
@@ -37,7 +45,25 @@ The skill teaches the workflow. The optional local MCP server lets an agent call
 | Claude Code | `.claude/skills/` | `/flagsmith-release-review` |
 | Antigravity | `.agents/skills/` | `/flagsmith-release-review` |
 
-Copy the whole `skills/flagsmith-release-review` folder and run `npm ci` inside the copy. When creating a new contract from flag and segment names, run `node skills/flagsmith-release-review/scripts/review.mjs draft --flag <name|id> --segment <name|id> [--env <name|id>]` with `FLAGSMITH_REVIEW_URL`, `FLAGSMITH_REVIEW_ENV_KEY`, and `FLAGSMITH_REVIEW_API_KEY` set to look up IDs, existing override priorities, and zero-weight `variants` read-only, then fill in explicit `overrides` values/priorities and `personas` expectations in `contract`.
+Copy the whole `skills/flagsmith-release-review` folder and run `npm ci` inside the copy. Set `FLAGSMITH_REVIEW_URL` (explicit IPv4 loopback `http://127.0.0.1:<port>`), `FLAGSMITH_REVIEW_ENV_KEY`, and `FLAGSMITH_REVIEW_API_KEY`, then use the CLI path directly:
+
+```sh
+# 1. Read-only draft lookup for IDs, current override priorities, and zero-weight variants
+node skills/flagsmith-release-review/scripts/review.mjs draft --flag <name|id> --segment <name|id> [--segment <name|id> ...] [--env <name|id>]
+
+# 2. Fill explicit overrides (priority, enabled, value) and personas (id, role, traits, expected) in contract.json, then review read-only
+node skills/flagsmith-release-review/scripts/review.mjs review <contract.json>
+
+# 3. Disposable-lab apply only (requires FLAGSMITH_REVIEW_DISPOSABLE_CONTAINER with label dev.flagsmith.release-review.disposable=true)
+node skills/flagsmith-release-review/scripts/review.mjs apply <contract.json> --approve <digest>
+```
+
+`draft` emits `decision: "draft-incomplete"` with current priorities and a skeleton `contract` that `review` strictly refuses until the operator supplies explicit patch values and persona expectations. `review` outputs `decision` (`hold` or `ready-for-human-review`), `proposedOverrides` (with named `segment: { id, name }`), `preservedPriorities` (unlisted overrides that stay in place, also named), `patchEffect`, `priorityRule` ("Among matching segment overrides, the lower priority number wins."), `personaResults` (`before`, `projected`, `expected`), `violations`, and a 64-hex `approval` digest when ready.
+
+**CLI vs MCP and fail-closed boundaries:**
+- **CLI (`review.mjs`)** supports `draft`, `review` (with `approval` digest), and disposable-lab `apply --approve <digest>`.
+- **MCP (`mcp/reviewer.mjs`)** exposes only the read-only `review_contract` tool for operator-configured contracts, returns the same review JSON **without** the `approval` digest, and cannot run `draft` or `apply`.
+- **Unsupported / fail-closed cases** (no Flagsmith Cloud, no remote writes): requires pinned self-hosted Flagsmith `2.295.2` (`is_saas: false`), legacy feature versioning (`use_v2_feature_versioning: false`), `allow_client_traits: true` when personas include traits, Change Requests disabled for apply (enabled Change Requests return `decision: "hold"`, `reason: "native-change-request-required"` on review and refuse apply), ordinary `EQUAL` segment rules, zero-weight variants only (`weight: 0`), and synthetic personas with `0` stored identities.
 
 For MCP, run `npm ci` at the repository root and give your client the absolute paths to Node.js, `mcp/reviewer.mjs` and one or more trusted [contract files](skills/flagsmith-release-review/references/contract.md). Each filename stem becomes an available name, so `checkout.json` appears as `checkout`. Keep those files under operator control.
 
@@ -91,9 +117,9 @@ Run `npm run demo:reviewer:approval` from a terminal with an authenticated Codex
 2. Show the corrected contract and its digest. The human reviews them and enters the exact challenge in the controller terminal. A decline or missing answer leaves the flag unchanged.
 3. Show the controller's post-apply checks, then the same Codex session interpreting the verified receipt.
 
-The controller prints the path to a new temporary evidence file for each run. Set `TRACK04_APPROVAL_EVIDENCE` to keep it at a path you choose. For a recording that shows both agent turns, use the final cumulative native input and output. Cached input is included in input. Show the review-only count if the recording ends at the approval pause. Human wait time, controller apply and the optional control run are separate from agent token usage. Set `TRACK04_APPROVAL_BASELINE=1` to time a review-only run with the same tools and task but without the skill instructions. See [submission details](SUBMISSION.md) for the completed demo run.
+The controller prints the path to a new temporary evidence file for each run. Set `TRACK04_APPROVAL_EVIDENCE` to keep it at a path you choose. For a recording that shows both agent turns, use the final cumulative native input and output. Cached input is included in input. Show the review-only count if the recording ends at the approval pause. Human wait time, controller apply and the optional control run are separate from agent token usage. Set `TRACK04_APPROVAL_BASELINE=1` to time a review-only run with the same tools and task but without the skill instructions. See [submission details](SUBMISSION.md) for the historical recorded demo run (`media/demo.mp4` and `evidence/release-submission-run.json`), as distinct from the current local test suites (`npm run test:release-review*` and `npm run demo:reviewer`).
 
-## Fallback · SDK Replay
+## Fallback · SDK Replay (earlier Track 04 prototype)
 
 Reproduce a flag observation using the pinned JavaScript SDK, then check current Flagsmith state with the official CLI and an independent SDK sample. The output tells support whether the captured input reproduces the app's result and what evidence to collect when it does not.
 
