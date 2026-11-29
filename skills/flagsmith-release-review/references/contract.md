@@ -2,7 +2,15 @@
 
 Use Node.js 22+, a local Docker Engine accessible through a Unix socket, and the pinned Flagsmith 2.295.2 image. Run `npm ci` in this skill directory or the distribution project. Keep the management and destination environment keys in `FLAGSMITH_REVIEW_API_KEY` and `FLAGSMITH_REVIEW_ENV_KEY`. Set `FLAGSMITH_REVIEW_URL` to the explicit IPv4 loopback origin with a port, such as `http://127.0.0.1:18317`. Docker's socket and the Flagsmith port must refer to the same machine. Remote TCP and SSH Docker endpoints are refused.
 
-Supply one JSON contract containing numeric project, destination environment and feature IDs. The segment IDs identify existing ordinary segments in the same project. Each override must set its priority, enabled state, typed value and complete variant list. Use an empty list for standard flags. The tool omits this field from the standard flag PATCH because Flagsmith rejects a variants field on standard flags. If the flag is multivariate, include every defined option with weight zero in each changed row. Other overrides can retain their existing allocations.
+Supply one JSON contract containing numeric project, destination environment and feature IDs. To discover those IDs, existing override priorities, and the complete zero-weight `variants` list read-only via `flagsmith api`, run:
+
+```sh
+node <skill-dir>/scripts/review.mjs draft --flag <name|id> --segment <name|id> [--segment <name|id> ...] [--env <name|id>]
+```
+
+The `draft` helper requires an unambiguous target (it errors on missing or ambiguous flag, segment, or `--env` names/IDs) and returns `decision: "draft-incomplete"` with current priorities and a `contract` skeleton whose `priority`, `enabled`, `value`, and `personas` (`id: null`, `expected: null`) are intentionally incomplete. `review` strictly refuses an incomplete draft until the operator replaces those placeholders with explicit patch values and release-policy expectations.
+
+The segment IDs identify existing ordinary segments in the same project. Each override must set its priority, enabled state, typed value and complete variant list. Use an empty list for standard flags. The tool omits this field from the standard flag PATCH because Flagsmith rejects a variants field on standard flags. If the flag is multivariate, include every defined option with weight zero in each changed row. Other overrides can retain their existing allocations.
 
 ```json
 {

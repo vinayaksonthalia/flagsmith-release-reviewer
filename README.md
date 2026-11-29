@@ -37,7 +37,9 @@ The skill teaches the workflow. The optional local MCP server lets an agent call
 | Claude Code | `.claude/skills/` | `/flagsmith-release-review` |
 | Antigravity | `.agents/skills/` | `/flagsmith-release-review` |
 
-Copy the whole `skills/flagsmith-release-review` folder and run `npm ci` inside the copy. For MCP, run `npm ci` at the repository root and give your client the absolute paths to Node.js, `mcp/reviewer.mjs` and one or more trusted [contract files](skills/flagsmith-release-review/references/contract.md). Each filename stem becomes an available name, so `checkout.json` appears as `checkout`. Keep those files under operator control.
+Copy the whole `skills/flagsmith-release-review` folder and run `npm ci` inside the copy. When creating a new contract from flag and segment names, run `node skills/flagsmith-release-review/scripts/review.mjs draft --flag <name|id> --segment <name|id> [--env <name|id>]` with `FLAGSMITH_REVIEW_URL`, `FLAGSMITH_REVIEW_ENV_KEY`, and `FLAGSMITH_REVIEW_API_KEY` set to look up IDs, existing override priorities, and zero-weight `variants` read-only, then fill in explicit `overrides` values/priorities and `personas` expectations in `contract`.
+
+For MCP, run `npm ci` at the repository root and give your client the absolute paths to Node.js, `mcp/reviewer.mjs` and one or more trusted [contract files](skills/flagsmith-release-review/references/contract.md). Each filename stem becomes an available name, so `checkout.json` appears as `checkout`. Keep those files under operator control.
 
 **Codex.** Add the following to your Codex configuration and set the named environment variables in the local execution environment.
 
@@ -49,20 +51,35 @@ env_vars = ["FLAGSMITH_REVIEW_URL", "FLAGSMITH_REVIEW_ENV_KEY", "FLAGSMITH_REVIE
 tool_timeout_sec = 120
 ```
 
-**Claude Code and Antigravity.** Add this local server to Claude Code's `.mcp.json` or Antigravity's global `~/.gemini/config/mcp_config.json`. Supply the same three variables in the server's local execution environment. If your client cannot inherit them, launch the server through a local wrapper that reads them from your secret store. Keep keys out of shared client settings.
+**Claude Code and Antigravity.** Add this local server to Claude Code's `.mcp.json` or Antigravity's global `~/.gemini/config/mcp_config.json`, supplying the same three variables in `env` or via a local wrapper script that reads them from your secret store (keep keys out of shared client settings).
 
 ```json
 {
   "mcpServers": {
     "release_reviewer": {
       "command": "/absolute/path/to/node",
-      "args": ["/absolute/path/to/repo/mcp/reviewer.mjs", "/absolute/path/to/checkout.json"]
+      "args": ["/absolute/path/to/repo/mcp/reviewer.mjs", "/absolute/path/to/checkout.json"],
+      "env": {
+        "FLAGSMITH_REVIEW_URL": "http://127.0.0.1:18317",
+        "FLAGSMITH_REVIEW_ENV_KEY": "<environment-api-key>",
+        "FLAGSMITH_REVIEW_API_KEY": "<master-api-key>"
+      }
     }
   }
 }
 ```
 
-For the Antigravity CLI, you can also register the server command with `agy mcp add release_reviewer /absolute/path/to/node /absolute/path/to/repo/mcp/reviewer.mjs /absolute/path/to/checkout.json` and confirm registration with `agy mcp list`. Open a new agent session after installing the skill or registering the server.
+For the Antigravity CLI, pass `--env` flags **before** the server name (or use a local wrapper script instead of inline secrets):
+
+```sh
+agy mcp add \
+  --env FLAGSMITH_REVIEW_URL=http://127.0.0.1:18317 \
+  --env FLAGSMITH_REVIEW_ENV_KEY=<environment-api-key> \
+  --env FLAGSMITH_REVIEW_API_KEY=<master-api-key> \
+  release_reviewer /absolute/path/to/node /absolute/path/to/repo/mcp/reviewer.mjs /absolute/path/to/checkout.json
+```
+
+Confirm registration with `agy mcp list`, and open a new agent session after installing the skill or registering the server.
 
 Ask the agent to call `review_contract` for `checkout` and explain each persona's projected and expected values. MCP only exposes review for the configured contracts and omits the approval digest. The operator can run the skill's CLI review to obtain a digest for the separate lab approval workflow. The Docker demo verifies both the held and corrected plans over MCP and checks that the flag is unchanged afterwards.
 

@@ -13,6 +13,7 @@ const scalar = value => value === null || typeof value === 'boolean' ||
   (typeof value === 'number' && Number.isFinite(value)) ||
   (typeof value === 'string' && value.length <= 512);
 const text = (value, pattern = safeName) => typeof value === 'string' && pattern.test(value);
+const targetText = value => typeof value === 'string' && value.trim().length > 0 && value.length <= 128 && !/[\r\n]/.test(value);
 const unique = values => new Set(values).size === values.length;
 
 function validTypedValue(value) {
@@ -182,19 +183,179 @@ async function apply(runtime, contract, prepared, approval) {
   }
 }
 
+function parseDraftArgs(args) {
+  let flag;
+  let env;
+  const segments = [];
+  for (let i = 0; i < args.length; i += 1) {
+    const arg = args[i];
+    const eq = arg.indexOf('=');
+    const key = eq === -1 ? arg : arg.slice(0, eq);
+    const next = () => {
+      if (eq !== -1) return arg.slice(eq + 1);
+      i += 1;
+      requireThat(i < args.length, 'invalid-command');
+      return args[i];
+    };
+    if (key === '--flag') {
+      requireThat(flag === undefined, 'invalid-command');
+      flag = next();
+      requireThat(targetText(flag), 'flag-target-required');
+    } else if (key === '--env') {
+      requireThat(env === undefined, 'invalid-command');
+      env = next();
+      requireThat(targetText(env), 'environment-target-required');
+    } else if (key === '--segment') {
+      const segment = next();
+      requireThat(targetText(segment), 'segment-target-required');
+      segments.push(segment);
+    } else {
+      throw new ReviewError('invalid-command');
+    }
+  }
+  requireThat(flag !== undefined, 'flag-target-required');
+  requireThat(segments.length > 0, 'segment-target-required');
+  requireThat(segments.length <= 16, 'unsupported-override-count');
+  return { flag, env, segments };
+}
+
+async function listEnvironments(api, projectId) {
+  const results = [];
+  let path = `api/v1/environments/?project=${projectId}&page_size=100`;
+  for (let page = 0; page < 10 && path; page += 1) {
+    const data = await api(path);
+    requireThat(Array.isArray(data.results), 'unsupported-environment-settings');
+    results.push(...data.results);
+    if (!data.next) {
+      path = null;
+    } else {
+      const nextUrl = new URL(data.next);
+      path = nextUrl.pathname.slice(1) + nextUrl.search;
+    }
+  }
+  return results;
+}
+
+async function draft(runtime, target) {
+  const { api, key } = runtime;
+  const envPath = 'api/v1/environments/' + key + '/';
+  const version = await api('version/');
+  requireThat(version.image_tag === serverVersion && version.is_saas === false, 'unsupported-server-version');
+  const environment = await api(envPath);
+  requireThat(environment.api_key === key &&
+    environment.use_v2_feature_versioning === false &&
+    environment.use_identity_composite_key_for_hashing === true &&
+    environment.hide_sensitive_data === false && !environment.is_creating, 'unsupported-environment-settings');
+  if (target.env !== undefined) {
+    const envs = await listEnvironments(api, environment.project);
+    const matches = envs.filter(item => item.name === target.env || String(item.id) === target.env);
+    requireThat(matches.length > 0, 'environment-not-found');
+    requireThat(matches.length === 1, 'ambiguous-environment');
+    requireThat(matches[0].id === environment.id, 'environment-scope-mismatch');
+  }
+  const doc = await api(envPath + 'document/');
+  requireThat(doc.api_key === key && doc.use_identity_composite_key_for_hashing === true, 'document-binding-mismatch');
+  requireThat(!doc.project.hide_disabled_flags && !doc.hide_disabled_flags, 'unsupported-visibility');
+  const featureMatches = doc.feature_states.filter(
+    row => row.feature.name === target.flag || String(row.feature.id) === target.flag);
+  requireThat(featureMatches.length > 0, 'flag-not-found');
+  requireThat(featureMatches.length === 1, 'ambiguous-flag');
+  const defaultState = featureMatches[0];
+  const feature = defaultState.feature;
+  requireThat(!doc.project.server_key_only_feature_ids.includes(feature.id), 'unsupported-visibility');
+  requireThat(['STANDARD', 'MULTIVARIATE'].includes(feature.type), 'unsupported-feature');
+
+  const resolvedSegments = target.segments.map(segTarget => {
+    const matches = doc.project.segments.filter(item => item.name === segTarget || String(item.id) === segTarget);
+    requireThat(matches.length > 0, 'segment-not-found');
+    requireThat(matches.length === 1, 'ambiguous-segment');
+    return matches[0];
+  });
+  requireThat(unique(resolvedSegments.map(item => item.id)), 'duplicate-segment');
+
+  const before = await api('api/__future__/environments/' + key + '/features/' + feature.id + '/');
+  requireThat(record(before.environment_default) && Array.isArray(before.segment_overrides), 'unsupported-flag-state');
+
+  const variants = feature.type === 'MULTIVARIATE'
+    ? defaultState.multivariate_feature_state_values
+      .map(item => ({ id: item.multivariate_feature_option.id, weight: 0 }))
+      .toSorted((left, right) => left.id - right.id)
+    : [];
+  const names = new Map(doc.project.segments.map(({ id, name }) => [id, name]));
+  const currentBySegment = new Map(before.segment_overrides.map(row => [row.segment.id, row]));
+
+  return {
+    decision: 'draft-incomplete',
+    flag: feature.name,
+    projectId: doc.project.id,
+    environmentId: environment.id,
+    featureId: feature.id,
+    environment: { id: environment.id, name: environment.name },
+    feature: {
+      id: feature.id,
+      name: feature.name,
+      type: feature.type,
+      environmentDefault: before.environment_default,
+    },
+    variants,
+    currentPriorities: before.segment_overrides.map(row => ({
+      segment: { id: row.segment.id, name: names.get(row.segment.id) },
+      priority: row.priority,
+      enabled: row.enabled,
+      value: row.value,
+    })),
+    segments: resolvedSegments.map(item => ({
+      id: item.id,
+      name: item.name,
+      currentPriority: currentBySegment.get(item.id)?.priority ?? null,
+    })),
+    contract: {
+      projectId: doc.project.id,
+      environmentId: environment.id,
+      featureId: feature.id,
+      flag: feature.name,
+      overrides: resolvedSegments.map(item => ({
+        segment: { id: item.id },
+        priority: null,
+        enabled: null,
+        value: { type: '__REQUIRED__', value: null },
+        variants,
+      })),
+      personas: [
+        {
+          id: null,
+          role: 'protected',
+          traits: {},
+          expected: null,
+        },
+      ],
+    },
+  };
+}
+
 let scratch;
 try {
-  const [mode, file, option, approval, extra] = process.argv.slice(2);
-  requireThat(file && !extra && ((mode === 'review' && !option) ||
-    (mode === 'apply' && option === '--approve' && text(approval, /^[a-f0-9]{64}$/))), 'invalid-command');
-  const contract = verifyContract(await readContract(file));
-  scratch = await mkdtemp(join(tmpdir(), 'flagsmith-release-review-'));
-  const config = join(scratch, 'flagsmith.json');
-  await writeFile(config, '{}', { mode: 0o600 });
-  const runtime = await createRuntime(config);
-  if (mode === 'apply') await runtime.requireDisposable();
-  const result = await inspect(runtime, contract);
-  console.log(JSON.stringify(mode === 'review' ? result.summary : await apply(runtime, contract, result, approval)));
+  const [mode, ...rest] = process.argv.slice(2);
+  if (mode === 'draft') {
+    const target = parseDraftArgs(rest);
+    scratch = await mkdtemp(join(tmpdir(), 'flagsmith-release-review-'));
+    const config = join(scratch, 'flagsmith.json');
+    await writeFile(config, '{}', { mode: 0o600 });
+    const runtime = await createRuntime(config);
+    console.log(JSON.stringify(await draft(runtime, target)));
+  } else {
+    const [file, option, approval, extra] = rest;
+    requireThat(file && !extra && ((mode === 'review' && !option) ||
+      (mode === 'apply' && option === '--approve' && text(approval, /^[a-f0-9]{64}$/))), 'invalid-command');
+    const contract = verifyContract(await readContract(file));
+    scratch = await mkdtemp(join(tmpdir(), 'flagsmith-release-review-'));
+    const config = join(scratch, 'flagsmith.json');
+    await writeFile(config, '{}', { mode: 0o600 });
+    const runtime = await createRuntime(config);
+    if (mode === 'apply') await runtime.requireDisposable();
+    const result = await inspect(runtime, contract);
+    console.log(JSON.stringify(mode === 'review' ? result.summary : await apply(runtime, contract, result, approval)));
+  }
 } catch (error) {
   const reason = error instanceof ReviewError ? error.code : 'invalid-input-or-runtime-failure';
   const blocked = ['stale-or-different-approval', 'approved-persona-expectations-failed',

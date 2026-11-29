@@ -7,6 +7,8 @@ description: Review selected Flagsmith segment override changes before release. 
 
 Use the caller's contract for one existing flag and the approved local destination. Read [the contract and setup](references/contract.md) if either is missing or ambiguous. Keep credentials in the execution environment.
 
+If IDs, current segment priorities, or zero-weight `variants` are not known yet, run `node <skill-dir>/scripts/review.mjs draft --flag <name|id> --segment <name|id> [--env <name|id>]`. It resolves targets read-only via `flagsmith api` and emits an incomplete `contract` skeleton (`decision: "draft-incomplete"`) that `review` strictly refuses until the caller fills in `overrides` values/priorities and `personas` expectations.
+
 Run `node <skill-dir>/scripts/review.mjs review <contract.json>`. This reads current Flagsmith state through the official CLI and evaluates the proposed patch in an isolated Flagsmith engine. It does not send the proposed patch to Flagsmith.
 
 If a local Release Reviewer MCP server is configured, use its `review_contract` tool for an operator-configured contract by name. It returns the same review without the approval digest. Use the CLI workflow for an operator who needs the digest.

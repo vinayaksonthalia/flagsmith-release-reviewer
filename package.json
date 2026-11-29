@@ -6,6 +6,7 @@
     "test": "node --test demo/replay.test.mjs",
     "demo": "node demo/live.mjs",
     "test:release-review": "node --test demo/release-review/release-review.test.mjs",
+    "test:release-review:draft": "node --test demo/release-review/draft.test.mjs",
     "demo:reviewer": "node demo/reviewer/run.mjs",
     "demo:reviewer:approval": "node demo/reviewer/run.mjs --human-demo"
   },
