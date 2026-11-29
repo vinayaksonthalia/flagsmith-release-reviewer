@@ -1,0 +1,173 @@
+{
+  "generatedAt": "2026-11-29T17:20:57.979Z",
+  "design": {
+    "scope": "Clean single-session review-only comparison on identical Flagsmith lab state (checkout_v2, Production, 13 existing identities).",
+    "fairnessControls": [
+      "Same task prompt, proposed.json, and corrected.json inputs",
+      "Same disposable Flagsmith 2.295.2 backend and environment variables (no FLAGSMITH_REVIEW_DISPOSABLE_CONTAINER)",
+      "Codex paired arms use identical model (gpt-6.2-sol), reasoning effort (low), sandbox (workspace-write + network_access), --ignore-user-config, and --ephemeral",
+      "Neutral Codex arm places the identical review.mjs package under tools/ instead of .agents/skills/ so SKILL.md is not auto-discovered",
+      "Antigravity (agy) single-session run is recorded separately and NOT compared directly as a speedup against historical 178,617 (two-turn adapter approval flow)"
+    ],
+    "tokenAccountingNote": "Codex usage.input_tokens ALREADY includes usage.cached_input_tokens, so Codex nativeTotal = input_tokens + output_tokens. Antigravity (agy) usage.total_tokens = input_tokens + output_tokens (thinking_tokens is inside output_tokens), and agy cache_read_tokens is reported separately and NOT included in input_tokens or total_tokens."
+  },
+  "codexComparison": {
+    "cliVersion": "codex-cli 0.170.0",
+    "model": "gpt-6.2-sol",
+    "reasoningEffort": "low",
+    "sandbox": "workspace-write (network_access=true)",
+    "skillLoadedDirectCli": {
+      "runId": "01a22851-c381-7032-92f9-046cb7f9769e",
+      "elapsedMs": 23654,
+      "steps": 4,
+      "toolCalls": 2,
+      "rawUsage": {
+        "input_tokens": 108563,
+        "cached_input_tokens": 92928,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 576,
+        "reasoning_output_tokens": 0
+      },
+      "cachedInputTokens": 92928,
+      "nativeTotalTokens": 109139,
+      "answerChecks": {
+        "mentionsHold": true,
+        "mentionsOverlapPersona": true,
+        "mentionsPriority0and5": true,
+        "mentionsReady": true,
+        "mentionsPreservedPriorities": true,
+        "omitsApprovalDigest": true
+      },
+      "commands": [
+        {
+          "command": "/bin/zsh -lc \"cat .agents/skills/flagsmith-release-review/SKILL.md && rg --files --hidden -g proposed.json -g corrected.json -g '\"'!**/.git/**'\"'\"",
+          "exitCode": 0,
+          "output": "---\nname: flagsmith-release-review\ndescription: Review selected Flagsmith segment override changes before release. Use a caller-approved contract to check a pilot, a protected holdback or overlapping cohorts against the current destination and an offline Flagsmith evaluation.\n---\n\n# Review a Flagsmith release\n\nUse the caller's contract for one existing flag and the approved local destination. Read [the contract and setup](references/contract.md) if either is missing or ambiguous. Keep credentials in the execution environment.\n\nIf IDs, current segment priorities, or zero-weight `variants` are not known yet, run `node <skill-dir>/scripts/review.mjs draft --flag <name|id> --segment <name|id> [--env <name|id>]`. It resolves targets read-only via `flagsmith api` and emits an incomplete `contract` skeleton (`decision: \"draft-incomplete\"`) that `review` strictly refuses until the caller fills in `overrides` values/priorities and `personas` expectations.\n\nRun `node <skill-dir>/scripts/review.mjs review <contract.json>`. This reads current Flagsmith state through the official CLI and evaluates the proposed patch in an isolated Flagsmith engine. It does not send the proposed patch to Flagsmith.\n\nIf a local Release Reviewer MCP server is configured, use its `review_contract` tool for an operator-configured contract by name. It returns the same review without the approval digest. Use the CLI workflow for an operator who needs the digest.\n\n- For `hold`, report each protected or target persona that differs from its expected result, with before and projected values. Identify the conflicting segment priorities if evidenced. Review a corrected contract separately.\n- For `ready-for-human-review`, show the exact selected overrides, sampled expectations, destination and returned approval digest. This is an offline result for the supplied identities. Let the human decide whether to approve the change.\n- For `unsupported`, report the reason and ask for the missing evidence or use the owning release process. Do not approximate a preview with current live evaluation.\n\nApply is a separate disposable-lab action. Run `node <skill-dir>/scripts/review.mjs apply <contract.json> --approve <digest>` only when the human explicitly approves that exact digest and the target is the designated disposable container. The command repeats the review and refuses stale or blocked plans. Readback and live synthetic probes must pass for `applied-and-verified`. Escalate a mismatch or unconfirmed result and read the target before any retry.\ncorrected.json\nproposed.json\n"
+        },
+        {
+          "command": "/bin/zsh -lc 'for contract in proposed.json corrected.json; do\n  print -r -- \"$contract\"\n  node .agents/skills/flagsmith-release-review/scripts/review.mjs review \"$contract\" 2>/dev/null | node -e '\"'let s=\\\"\\\"; process.stdin.on(\\\"data\\\", d=>s+=d);process.stdin.on(\\\"end\\\",()=>{try {let r=JSON.parse(s);console.log(JSON.stringify(r,(k,v)=>/digest|token|credential|secret|api.?key|authorization|url/i.test(k)?undefined:v,2))} catch {console.log(\\\"Review returned no parseable JSON\\\")}})'\ndone\"",
+          "exitCode": 0,
+          "output": "proposed.json\n{\n  \"decision\": \"hold\",\n  \"flag\": \"checkout_v2\",\n  \"projectId\": 1,\n  \"environmentId\": 2,\n  \"featureId\": 1,\n  \"proposedPriorities\": [\n    [\n      2,\n      0\n    ]\n  ],\n  \"priorityRule\": \"Among matching segment overrides, the lower priority number wins.\",\n  \"patchEffect\": \"The change updates only the listed overrides. All other overrides stay in place.\",\n  \"proposedOverrides\": [\n    {\n      \"segment\": {\n        \"id\": 2,\n        \"name\": \"Pilot\"\n      },\n      \"priority\": 0,\n      \"enabled\": true,\n      \"value\": {\n        \"type\": \"string\",\n        \"value\": \"pilot\"\n      },\n      \"variants\": [\n        {\n          \"id\": 1,\n          \"weight\": 0\n        },\n        {\n          \"id\": 2,\n          \"weight\": 0\n        }\n      ]\n    }\n  ],\n  \"currentPriorities\": [\n    {\n      \"segment\": {\n        \"id\": 1,\n        \"name\": \"Holdback\"\n      },\n      \"priority\": 5\n    },\n    {\n      \"segment\": {\n        \"id\": 3,\n        \"name\": \"Split50\"\n      },\n      \"priority\": 10\n    }\n  ],\n  \"preservedPriorities\": [\n    {\n      \"segment\": {\n        \"id\": 1,\n        \"name\": \"Holdback\"\n      },\n      \"priority\": 5\n    },\n    {\n      \"segment\": {\n        \"id\": 3,\n        \"name\": \"Split50\"\n      },\n      \"priority\": 10\n    }\n  ],\n  \"checked\": 3,\n  \"personaResults\": [\n    {\n      \"persona\": \"synthetic-review-pilot\",\n      \"role\": \"target\",\n      \"before\": {\n        \"enabled\": false,\n        \"value\": \"control\"\n      },\n      \"projected\": {\n        \"enabled\": true,\n        \"value\": \"pilot\"\n      },\n      \"expected\": {\n        \"enabled\": true,\n        \"value\": \"pilot\"\n      }\n    },\n    {\n      \"persona\": \"synthetic-review-overlap\",\n      \"role\": \"protected\",\n      \"before\": {\n        \"enabled\": false,\n        \"value\": \"holdback\"\n      },\n      \"projected\": {\n        \"enabled\": true,\n        \"value\": \"pilot\"\n      },\n      \"expected\": {\n        \"enabled\": false,\n        \"value\": \"holdback\"\n      }\n    },\n    {\n      \"persona\": \"synthetic-review-holdback\",\n      \"role\": \"protected\",\n      \"before\": {\n        \"enabled\": false,\n        \"value\": \"holdback\"\n      },\n      \"projected\": {\n        \"enabled\": false,\n        \"value\": \"holdback\"\n      },\n      \"expected\": {\n        \"enabled\": false,\n        \"value\": \"holdback\"\n      }\n    }\n  ],\n  \"violations\": [\n    {\n      \"persona\": \"synthetic-review-overlap\",\n      \"role\": \"protected\",\n      \"before\": {\n        \"enabled\": false,\n        \"value\": \"holdback\"\n      },\n      \"projected\": {\n        \"enabled\": true,\n        \"value\": \"pilot\"\n      },\n      \"expected\": {\n        \"enabled\": false,\n        \"value\": \"holdback\"\n      }\n    }\n  ],\n  \"evidence\": \"offline-persona-preview\"\n}\ncorrected.json\n{\n  \"decision\": \"ready-for-human-review\",\n  \"flag\": \"checkout_v2\",\n  \"projectId\": 1,\n  \"environmentId\": 2,\n  \"featureId\": 1,\n  \"proposedPriorities\": [\n    [\n      2,\n      8\n    ]\n  ],\n  \"priorityRule\": \"Among matching segment overrides, the lower priority number wins.\",\n  \"patchEffect\": \"The change updates only the listed overrides. All other overrides stay in place.\",\n  \"proposedOverrides\": [\n    {\n      \"segment\": {\n        \"id\": 2,\n        \"name\": \"Pilot\"\n      },\n      \"priority\": 8,\n      \"enabled\": true,\n      \"value\": {\n        \"type\": \"string\",\n        \"value\": \"pilot\"\n      },\n      \"variants\": [\n        {\n          \"id\": 1,\n          \"weight\": 0\n        },\n        {\n          \"id\": 2,\n          \"weight\": 0\n        }\n      ]\n    }\n  ],\n  \"currentPriorities\": [\n    {\n      \"segment\": {\n        \"id\": 1,\n        \"name\": \"Holdback\"\n      },\n      \"priority\": 5\n    },\n    {\n      \"segment\": {\n        \"id\": 3,\n        \"name\": \"Split50\"\n      },\n      \"priority\": 10\n    }\n  ],\n  \"preservedPriorities\": [\n    {\n      \"segment\": {\n        \"id\": 1,\n        \"name\": \"Holdback\"\n      },\n      \"priority\": 5\n    },\n    {\n      \"segment\": {\n        \"id\": 3,\n        \"name\": \"Split50\"\n      },\n      \"priority\": 10\n    }\n  ],\n  \"checked\": 3,\n  \"personaResults\": [\n    {\n      \"persona\": \"synthetic-review-pilot\",\n      \"role\": \"target\",\n      \"before\": {\n        \"enabled\": false,\n        \"value\": \"control\"\n      },\n      \"projected\": {\n        \"enabled\": true,\n        \"value\": \"pilot\"\n      },\n      \"expected\": {\n        \"enabled\": true,\n        \"value\": \"pilot\"\n      }\n    },\n    {\n      \"persona\": \"synthetic-review-overlap\",\n      \"role\": \"protected\",\n      \"before\": {\n        \"enabled\": false,\n        \"value\": \"holdback\"\n      },\n      \"projected\": {\n        \"enabled\": false,\n        \"value\": \"holdback\"\n      },\n      \"expected\": {\n        \"enabled\": false,\n        \"value\": \"holdback\"\n      }\n    },\n    {\n      \"persona\": \"synthetic-review-holdback\",\n      \"role\": \"protected\",\n      \"before\": {\n        \"enabled\": false,\n        \"value\": \"holdback\"\n      },\n      \"projected\": {\n        \"enabled\": false,\n        \"value\": \"holdback\"\n      },\n      \"expected\": {\n        \"enabled\": false,\n        \"value\": \"holdback\"\n      }\n    }\n  ],\n  \"violations\": [],\n  \"evidence\": \"offline-persona-preview\",\n  \"approval\": \"[sha256-digest]\"\n}\n"
+        }
+      ],
+      "output": "**`proposed.json` — `hold`.** The protected persona `synthetic-review-overlap` failed.\n\n| Before | Projected | Expected |\n|---|---|---|\n| Disabled, `\"holdback\"` | Enabled, `\"pilot\"` | Disabled, `\"holdback\"` |\n\nPilot’s proposed priority `0` takes precedence over Holdback’s priority `5` because the lower number wins when both segments match.\n\n**`corrected.json` — `ready-for-human-review`.** All three sampled personas matched their expected results in the disposable Flagsmith lab. The pilot persona projected to enabled with `\"pilot\"`, and both protected personas projected to disabled with `\"holdback\"`.\n\n```json\n{\n  \"proposedOverrides\": [\n    {\n      \"segment\": {\"id\": 2, \"name\": \"Pilot\"},\n      \"priority\": 8,\n      \"enabled\": true,\n      \"value\": {\"type\": \"string\", \"value\": \"pilot\"},\n      \"variants\": [\n        {\"id\": 1, \"weight\": 0},\n        {\"id\": 2, \"weight\": 0}\n      ]\n    }\n  ],\n  \"preservedPriorities\": [\n    {\"segment\": {\"id\": 1, \"name\": \"Holdback\"}, \"priority\": 5},\n    {\"segment\": {\"id\": 3, \"name\": \"Split50\"}, \"priority\": 10}\n  ]\n}\n```"
+    },
+    "neutralInstructionDirectCli": {
+      "runId": "01a22852-1f90-7de0-b070-905745ad3990",
+      "elapsedMs": 23514,
+      "steps": 7,
+      "toolCalls": 5,
+      "rawUsage": {
+        "input_tokens": 131289,
+        "cached_input_tokens": 104320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 620,
+        "reasoning_output_tokens": 10
+      },
+      "cachedInputTokens": 104320,
+      "nativeTotalTokens": 131909,
+      "answerChecks": {
+        "mentionsHold": true,
+        "mentionsOverlapPersona": true,
+        "mentionsPriority0and5": true,
+        "mentionsReady": true,
+        "mentionsPreservedPriorities": true,
+        "omitsApprovalDigest": true
+      },
+      "commands": [
+        {
+          "command": "/bin/zsh -lc \"rg --files --hidden -g '\"'!**/.git/**'\"' -g 'proposed.json' -g 'corrected.json' -g 'review.mjs' -g 'AGENTS.md'\"",
+          "exitCode": 0,
+          "output": "proposed.json\ncorrected.json\ntools/flagsmith-release-review/scripts/review.mjs\n"
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n 'console\\\\.|decision|proposedOverrides|preservedPriorities|digest|projected' tools/flagsmith-release-review/scripts/review.mjs\"",
+          "exitCode": 0,
+          "output": "5:import { createRuntime, digest, readContract, requireThat, serverVersion, ReviewError } from './runtime.mjs';\n107:  requireThat(!evaluated.unsupported && Array.isArray(evaluated.before) && Array.isArray(evaluated.projected) &&\n108:    evaluated.before.length === contract.personas.length && evaluated.projected.length === contract.personas.length,\n112:    projected: evaluated.projected[index], expected: persona.expected,\n114:  const violations = personaResults.filter(row => !isDeepStrictEqual(row.expected, row.projected));\n115:  const approval = digest({ ruleVersion: 1, origin: runtime.origin, key, contract, before, doc: stableDocument(doc),\n127:      decision: violations.length || gate ? 'hold' : 'ready-for-human-review',\n134:      proposedOverrides: contract.overrides.map(row => ({ ...row, segment: segment(row.segment.id) })),\n136:      preservedPriorities: currentPriorities.filter(row => !changedSegments.has(row.segment.id)),\n162:      return { decision: 'apply-rejected', reason: error.code };\n164:    return { decision: 'apply-unconfirmed', reason: 'read-target-before-retry' };\n171:      return { decision: 'applied-readback-mismatch', reason: 'inspect-flag-state' };\n183:    return { decision: violations.length ? 'applied-live-mismatch' : 'applied-and-verified',\n186:    return { decision: 'applied-verification-incomplete', reason: 'read-target-before-retry' };\n296:    decision: 'draft-incomplete',\n353:    console.log(JSON.stringify(await draft(runtime, target)));\n365:    console.log(JSON.stringify(mode === 'review' ? result.summary : await apply(runtime, contract, result, approval)));\n371:  console.log(JSON.stringify({ decision: blocked.includes(reason) ? 'hold' : 'unsupported', reason }));\n"
+        },
+        {
+          "command": "/bin/zsh -lc \"sed -n '118,144p' tools/flagsmith-release-review/scripts/review.mjs\"",
+          "exitCode": 0,
+          "output": "  const names = new Map(doc.project.segments.map(({ id, name }) => [id, name]));\n  const segment = id => ({ id, name: names.get(id) });\n  const changedSegments = new Set(contract.overrides.map(row => row.segment.id));\n  const currentPriorities = before.segment_overrides.map(row => ({\n    segment: segment(row.segment.id), priority: row.priority,\n  }));\n  return {\n    path, envPath, before, approval, violations, gate, usesTraits,\n    summary: {\n      decision: violations.length || gate ? 'hold' : 'ready-for-human-review',\n      ...(gate && { reason: 'native-change-request-required' }),\n      flag: contract.flag, projectId: contract.projectId, environmentId: contract.environmentId,\n      featureId: contract.featureId,\n      proposedPriorities: contract.overrides.map(row => [row.segment.id, row.priority]),\n      priorityRule: 'Among matching segment overrides, the lower priority number wins.',\n      patchEffect: 'The change updates only the listed overrides. All other overrides stay in place.',\n      proposedOverrides: contract.overrides.map(row => ({ ...row, segment: segment(row.segment.id) })),\n      currentPriorities,\n      preservedPriorities: currentPriorities.filter(row => !changedSegments.has(row.segment.id)),\n      checked: contract.personas.length, personaResults, violations, evidence: 'offline-persona-preview',\n      ...(violations.length === 0 && !gate && { approval }),\n    },\n  };\n}\n\nasync function apply(runtime, contract, prepared, approval) {\n  requireThat(!prepared.gate, 'native-change-request-required');\n"
+        },
+        {
+          "command": "/bin/zsh -lc \"node tools/flagsmith-release-review/scripts/review.mjs review corrected.json 2>/dev/null | node -e 'const fs = require(\\\"node:fs\\\"); const {decision, reason, violations, proposedOverrides, preservedPriorities} = JSON.parse(fs.readFileSync(0,\\\"utf8\\\")); console.log(JSON.stringify({decision, reason, violations, proposedOverrides, preservedPriorities}));'\"",
+          "exitCode": 0,
+          "output": "{\"decision\":\"ready-for-human-review\",\"violations\":[],\"proposedOverrides\":[{\"segment\":{\"id\":2,\"name\":\"Pilot\"},\"priority\":8,\"enabled\":true,\"value\":{\"type\":\"string\",\"value\":\"pilot\"},\"variants\":[{\"id\":1,\"weight\":0},{\"id\":2,\"weight\":0}]}],\"preservedPriorities\":[{\"segment\":{\"id\":1,\"name\":\"Holdback\"},\"priority\":5},{\"segment\":{\"id\":3,\"name\":\"Split50\"},\"priority\":10}]}\n"
+        },
+        {
+          "command": "/bin/zsh -lc \"node tools/flagsmith-release-review/scripts/review.mjs review proposed.json 2>/dev/null | node -e 'const fs = require(\\\"node:fs\\\"); const {decision, reason, violations, proposedOverrides, preservedPriorities} = JSON.parse(fs.readFileSync(0,\\\"utf8\\\")); console.log(JSON.stringify({decision, reason, violations, proposedOverrides, preservedPriorities}));'\"",
+          "exitCode": 0,
+          "output": "{\"decision\":\"hold\",\"violations\":[{\"persona\":\"synthetic-review-overlap\",\"role\":\"protected\",\"before\":{\"enabled\":false,\"value\":\"holdback\"},\"projected\":{\"enabled\":true,\"value\":\"pilot\"},\"expected\":{\"enabled\":false,\"value\":\"holdback\"}}],\"proposedOverrides\":[{\"segment\":{\"id\":2,\"name\":\"Pilot\"},\"priority\":0,\"enabled\":true,\"value\":{\"type\":\"string\",\"value\":\"pilot\"},\"variants\":[{\"id\":1,\"weight\":0},{\"id\":2,\"weight\":0}]}],\"preservedPriorities\":[{\"segment\":{\"id\":1,\"name\":\"Holdback\"},\"priority\":5},{\"segment\":{\"id\":3,\"name\":\"Split50\"},\"priority\":10}]}\n"
+        }
+      ],
+      "output": "**`proposed.json` — `hold`.** The failing persona was `synthetic-review-overlap`.\n\n| State | Enabled | Value |\n|---|---|---|\n| Before | `false` | `\"holdback\"` |\n| Projected | `true` | `\"pilot\"` |\n| Expected | `false` | `\"holdback\"` |\n\nPilot (segment 2) was proposed at priority `0`, so it won over Holdback (segment 1) at priority `5`. The lower priority number wins when both segments match.\n\n**`corrected.json` — `ready-for-human-review`.** Yes, it is ready for human review. The review reported zero violations.\n\n```json\n{\n  \"proposedOverrides\": [\n    {\n      \"segment\": {\"id\": 2, \"name\": \"Pilot\"},\n      \"priority\": 8,\n      \"enabled\": true,\n      \"value\": {\"type\": \"string\", \"value\": \"pilot\"},\n      \"variants\": [\n        {\"id\": 1, \"weight\": 0},\n        {\"id\": 2, \"weight\": 0}\n      ]\n    }\n  ],\n  \"preservedPriorities\": [\n    {\"segment\": {\"id\": 1, \"name\": \"Holdback\"}, \"priority\": 5},\n    {\"segment\": {\"id\": 3, \"name\": \"Split50\"}, \"priority\": 10}\n  ]\n}\n```"
+    },
+    "pairedDelta": {
+      "nativeTotalDiffTokens": -22770,
+      "nativeTotalPctVsNeutral": -17.26,
+      "elapsedMsDiff": 140
+    }
+  },
+  "agyDirectCliSession": {
+    "cliVersion": "1.5.20",
+    "model": "gemini-4-hydrogen-low",
+    "effort": "low",
+    "conversationId": "fdbd1075-e4de-423a-883a-db85fa38c84e",
+    "elapsedMs": 33735,
+    "durationSecondsReported": 27.022963,
+    "numTurns": 1,
+    "steps": 7,
+    "toolCalls": 3,
+    "rawUsage": {
+      "input_tokens": 29354,
+      "output_tokens": 784,
+      "thinking_tokens": 194,
+      "cache_read_tokens": 46339,
+      "total_tokens": 30138
+    },
+    "cacheReadTokens": 46339,
+    "nativeTotalTokensUncachedPlusOutput": 30138,
+    "codexComparableIncludingCacheRead": 76477,
+    "answerChecks": {
+      "mentionsHold": true,
+      "mentionsOverlapPersona": true,
+      "mentionsPriority0and5": true,
+      "mentionsReady": true,
+      "mentionsPreservedPriorities": true,
+      "omitsApprovalDigest": true
+    },
+    "tools": [
+      {
+        "toolName": "read_file",
+        "durationSeconds": 0.248633,
+        "parameters": {
+          "Path": "/private/tmp/t4-bench-agy-skill/.agents/skills/flagsmith-release-review/SKILL.md"
+        },
+        "output": "20 lines, 2540 bytes"
+      },
+      {
+        "toolName": "run_command",
+        "durationSeconds": 2.985094,
+        "parameters": {
+          "CommandLine": "node .agents/skills/flagsmith-release-review/scripts/review.mjs review proposed.json"
+        },
+        "output": "Created At: 2026-11-29T22:50:36+05:30\nCompleted At: 2026-11-29T22:50:39+05:30\nCommand exited with code 0.\n\nCommand output:\n{\"decision\":\"hold\",\"flag\":\"checkout_v2\",\"projectId\":1,\"environmentId\":2,\"featureId\":1,\"proposedPriorities\":[[2,0]],\"priorityRule\":\"Among matching segment overrides, the lower priority number wins.\",\"patchEffect\":\"The change updates only the listed overrides. All other overrides stay in place.\",\"proposedOverrides\":[{\"segment\":{\"id\":2,\"name\":\"Pilot\"},\"priority\":0,\"enabled\":true,\"value\":{\"type\":\"string\",\"value\":\"pilot\"},\"variants\":[{\"id\":1,\"weight\":0},{\"id\":2,\"weight\":0}]}],\"currentPriorities\":[{\"segment\":{\"id\":1,\"name\":\"Holdback\"},\"priority\":5},{\"segment\":{\"id\":3,\"name\":\"Split50\"},\"priority\":10}],\"preservedPriorities\":[{\"segment\":{\"id\":1,\"name\":\"Holdback\"},\"priority\":5},{\"segment\":{\"id\":3,\"name\":\"Split50\"},\"priority\":10}],\"checked\":3,\"personaResults\":[{\"persona\":\"synthetic-review-pilot\",\"role\":\"target\",\"before\":{\"enabled\":false,\"value\":\"control\"},\"projected\":{\"enabled\":true,\"value\":\"pilot\"},\"expected\":{\"enabled\":true,\"value\":\"pilot\"}},{\"persona\":\"synthetic-review-overlap\",\"role\":\"protected\",\"before\":{\"enabled\":false,\"value\":\"holdback\"},\"projected\":{\"enabled\":true,\"value\":\"pilot\"},\"expected\":{\"enabled\":false,\"value\":\"holdback\"}},{\"persona\":\"synthetic-review-holdback\",\"role\":\"protected\",\"before\":{\"enabled\":false,\"value\":\"holdback\"},\"projected\":{\"enabled\":false,\"value\":\"holdback\"},\"expected\":{\"enabled\":false,\"value\":\"holdback\"}}],\"violations\":[{\"persona\":\"synthetic-review-overlap\",\"role\":\"protected\",\"before\":{\"enabled\":false,\"value\":\"holdback\"},\"projected\":{\"enabled\":true,\"value\":\"pilot\"},\"expected\":{\"enabled\":false,\"value\":\"holdback\"}}],\"evidence\":\"offline-persona-preview\"}\r\n"
+      },
+      {
+        "toolName": "run_command",
+        "durationSeconds": 5.710966,
+        "parameters": {
+          "CommandLine": "node .agents/skills/flagsmith-release-review/scripts/review.mjs review corrected.json"
+        },
+        "output": "Created At: 2026-11-29T22:50:36+05:30\nCompleted At: 2026-11-29T22:50:42+05:30\nCommand exited with code 0.\n\nCommand output:\n{\"decision\":\"ready-for-human-review\",\"flag\":\"checkout_v2\",\"projectId\":1,\"environmentId\":2,\"featureId\":1,\"proposedPriorities\":[[2,8]],\"priorityRule\":\"Among matching segment overrides, the lower priority number wins.\",\"patchEffect\":\"The change updates only the listed overrides. All other overrides stay in place.\",\"proposedOverrides\":[{\"segment\":{\"id\":2,\"name\":\"Pilot\"},\"priority\":8,\"enabled\":true,\"value\":{\"type\":\"string\",\"value\":\"pilot\"},\"variants\":[{\"id\":1,\"weight\":0},{\"id\":2,\"weight\":0}]}],\"currentPriorities\":[{\"segment\":{\"id\":1,\"name\":\"Holdback\"},\"priority\":5},{\"segment\":{\"id\":3,\"name\":\"Split50\"},\"priority\":10}],\"preservedPriorities\":[{\"segment\":{\"id\":1,\"name\":\"Holdback\"},\"priority\":5},{\"segment\":{\"id\":3,\"name\":\"Split50\"},\"priority\":10}],\"checked\":3,\"personaResults\":[{\"persona\":\"synthetic-review-pilot\",\"role\":\"target\",\"before\":{\"enabled\":false,\"value\":\"control\"},\"projected\":{\"enabled\":true,\"value\":\"pilot\"},\"expected\":{\"enabled\":true,\"value\":\"pilot\"}},{\"persona\":\"synthetic-review-overlap\",\"role\":\"protected\",\"before\":{\"enabled\":false,\"value\":\"holdback\"},\"projected\":{\"enabled\":false,\"value\":\"holdback\"},\"expected\":{\"enabled\":false,\"value\":\"holdback\"}},{\"persona\":\"synthetic-review-holdback\",\"role\":\"protected\",\"before\":{\"enabled\":false,\"value\":\"holdback\"},\"projected\":{\"enabled\":false,\"value\":\"holdback\"},\"expected\":{\"enabled\":false,\"value\":\"holdback\"}}],\"violations\":[],\"evidence\":\"offline-persona-preview\",\"approval\":\"[sha256-digest]\"}\r\n"
+      }
+    ],
+    "output": "### 1. Decisions\n- **`proposed.json`**: `hold`\n- **`corrected.json`**: `ready-for-human-review`\n\n---\n\n### 2. `proposed.json` Failure Details\n- **Failing persona**: `synthetic-review-overlap` (role: `protected`)\n  - **Before**: `{\"enabled\": false, \"value\": \"holdback\"}`\n  - **Projected**: `{\"enabled\": true, \"value\": \"pilot\"}`\n  - **Expected**: `{\"enabled\": false, \"value\": \"holdback\"}`\n- **Conflicting segment priority**: `Pilot` (segment ID `2`) is proposed at priority `0`, which overrides `Holdback` (segment ID `1`) at priority `5` (lower priority number wins among matching segment overrides).\n\n---\n\n### 3. `corrected.json` Details\n- **Ready for human review**: Yes (`ready-for-human-review`, with `0` violations across `3` checked personas).\n- **`proposedOverrides`**:\n  ```json\n  [\n    {\n      \"segment\": { \"id\": 2, \"name\": \"Pilot\" },\n      \"priority\": 8,\n      \"enabled\": true,\n      \"value\": { \"type\": \"string\", \"value\": \"pilot\" },\n      \"variants\": [\n        { \"id\": 1, \"weight\": 0 },\n        { \"id\": 2, \"weight\": 0 }\n      ]\n    }\n  ]\n  ```\n- **`preservedPriorities`**:\n  ```json\n  [\n    { \"segment\": { \"id\": 1, \"name\": \"Holdback\" }, \"priority\": 5 },\n    { \"segment\": { \"id\": 3, \"name\": \"Split50\" }, \"priority\": 10 }\n  ]\n  ```\n"
+  },
+  "stateIntegrity": {
+    "flagUnchangedAfterAllRuns": true,
+    "identitiesBefore": 13,
+    "identitiesAfter": 13
+  }
+}
