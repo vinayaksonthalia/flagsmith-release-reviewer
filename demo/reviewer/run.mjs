@@ -134,6 +134,8 @@ try {
     })));
     assert.deepEqual(ready.currentPriorities.find(row => row.segment.id === fixture.segments.holdback),
       { segment: { id: fixture.segments.holdback, name: 'Holdback' }, priority: 5 });
+    assert.deepEqual(ready.preservedPriorities, ready.currentPriorities);
+    assert.match(ready.patchEffect, /All other overrides stay in place/);
     const mcpContracts = [join(scratch, 'proposed.json'), join(scratch, 'corrected.json')];
     await writeFile(mcpContracts[0], JSON.stringify(contract), { mode: 0o600 });
     await writeFile(mcpContracts[1], JSON.stringify(corrected), { mode: 0o600 });

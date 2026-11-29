@@ -262,7 +262,8 @@ test('draft refuses missing or mismatched targets cleanly', async () => {
     { code: 2, json: { decision: 'unsupported', reason: 'duplicate-segment' } });
 });
 
-test('draft refuses ambiguous flag, environment, and segment names', async t => {
+test('draft refuses ambiguous targets and incomplete environment searches', async t => {
+  let repeatPage = false;
   const server = createServer((req, res) => {
     const json = body => res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(body));
     if (req.url === '/version/') return json({ image_tag: serverVersion, is_saas: false });
@@ -275,8 +276,8 @@ test('draft refuses ambiguous flag, environment, and segment names', async t => 
     }
     if (req.url === '/api/v1/environments/?project=1&page_size=100') {
       return json({
-        count: 2, next: null,
-        results: [{ id: 2, name: 'Prod' }, { id: 3, name: 'Prod' }],
+        next: repeatPage ? 'http://localhost/api/v1/environments/?project=1&page_size=100' : null,
+        results: repeatPage ? [{ id: 2, name: 'Prod' }] : [{ id: 2, name: 'Prod' }, { id: 3, name: 'Prod' }],
       });
     }
     if (req.url === '/api/v1/environments/mock-env-key/document/') {
@@ -318,6 +319,9 @@ test('draft refuses ambiguous flag, environment, and segment names', async t => 
     { code: 2, json: { decision: 'unsupported', reason: 'ambiguous-flag' } });
   assert.deepEqual(await runReviewer(['draft', '--flag', 'unique_flag', '--segment', 'dup_seg'], mockEnv),
     { code: 2, json: { decision: 'unsupported', reason: 'ambiguous-segment' } });
+  repeatPage = true;
+  assert.deepEqual(await runReviewer(['draft', '--env', 'Prod', '--flag', 'unique_flag', '--segment', 'unique_seg'], mockEnv),
+    { code: 2, json: { decision: 'unsupported', reason: 'environment-search-incomplete' } });
 });
 
 test('review strictly refuses incomplete drafts and verifies safe vs unsafe plans with live SDK', async () => {

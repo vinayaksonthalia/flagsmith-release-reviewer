@@ -117,6 +117,10 @@ async function inspect(runtime, contract) {
   const gate = environment.minimum_change_request_approvals !== null;
   const names = new Map(doc.project.segments.map(({ id, name }) => [id, name]));
   const segment = id => ({ id, name: names.get(id) });
+  const changedSegments = new Set(contract.overrides.map(row => row.segment.id));
+  const currentPriorities = before.segment_overrides.map(row => ({
+    segment: segment(row.segment.id), priority: row.priority,
+  }));
   return {
     path, envPath, before, approval, violations, gate, usesTraits,
     summary: {
@@ -126,10 +130,10 @@ async function inspect(runtime, contract) {
       featureId: contract.featureId,
       proposedPriorities: contract.overrides.map(row => [row.segment.id, row.priority]),
       priorityRule: 'Among matching segment overrides, the lower priority number wins.',
+      patchEffect: 'The change updates only the listed overrides. All other overrides stay in place.',
       proposedOverrides: contract.overrides.map(row => ({ ...row, segment: segment(row.segment.id) })),
-      currentPriorities: before.segment_overrides.map(row => ({
-        segment: segment(row.segment.id), priority: row.priority,
-      })),
+      currentPriorities,
+      preservedPriorities: currentPriorities.filter(row => !changedSegments.has(row.segment.id)),
       checked: contract.personas.length, personaResults, violations, evidence: 'offline-persona-preview',
       ...(violations.length === 0 && !gate && { approval }),
     },
@@ -230,9 +234,12 @@ async function listEnvironments(api, projectId) {
       path = null;
     } else {
       const nextUrl = new URL(data.next);
+      requireThat(nextUrl.pathname === '/api/v1/environments/' &&
+        nextUrl.searchParams.get('project') === String(projectId), 'unexpected-environment-page');
       path = nextUrl.pathname.slice(1) + nextUrl.search;
     }
   }
+  requireThat(!path, 'environment-search-incomplete');
   return results;
 }
 
@@ -254,7 +261,8 @@ async function draft(runtime, target) {
     requireThat(matches[0].id === environment.id, 'environment-scope-mismatch');
   }
   const doc = await api(envPath + 'document/');
-  requireThat(doc.api_key === key && doc.use_identity_composite_key_for_hashing === true, 'document-binding-mismatch');
+  requireThat(doc.api_key === key && doc.id === environment.id && doc.project.id === environment.project &&
+    doc.use_identity_composite_key_for_hashing === true, 'document-binding-mismatch');
   requireThat(!doc.project.hide_disabled_flags && !doc.hide_disabled_flags, 'unsupported-visibility');
   const featureMatches = doc.feature_states.filter(
     row => row.feature.name === target.flag || String(row.feature.id) === target.flag);

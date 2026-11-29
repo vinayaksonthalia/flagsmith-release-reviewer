@@ -69,13 +69,13 @@ tool_timeout_sec = 120
 }
 ```
 
-For the Antigravity CLI, pass `--env` flags **before** the server name (or use a local wrapper script instead of inline secrets):
+For a disposable lab, the Antigravity CLI also accepts `--env` flags **before** the server name. It stores these values in local configuration. Use a wrapper backed by your secret store for reusable credentials.
 
 ```sh
 agy mcp add \
   --env FLAGSMITH_REVIEW_URL=http://127.0.0.1:18317 \
-  --env FLAGSMITH_REVIEW_ENV_KEY=<environment-api-key> \
-  --env FLAGSMITH_REVIEW_API_KEY=<master-api-key> \
+  --env "FLAGSMITH_REVIEW_ENV_KEY=$FLAGSMITH_REVIEW_ENV_KEY" \
+  --env "FLAGSMITH_REVIEW_API_KEY=$FLAGSMITH_REVIEW_API_KEY" \
   release_reviewer /absolute/path/to/node /absolute/path/to/repo/mcp/reviewer.mjs /absolute/path/to/checkout.json
 ```
 
