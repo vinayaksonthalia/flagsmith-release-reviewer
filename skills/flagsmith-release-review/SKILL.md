@@ -9,6 +9,8 @@ Use the caller's contract for one existing flag and the approved local destinati
 
 Run `node <skill-dir>/scripts/review.mjs review <contract.json>`. This reads current Flagsmith state through the official CLI and evaluates the proposed patch in an isolated Flagsmith engine. It does not send the proposed patch to Flagsmith.
 
+If a local Release Reviewer MCP server is configured, use its `review_contract` tool for an operator-configured contract by name. It returns the same review without the approval digest. Use the CLI workflow for an operator who needs the digest.
+
 - For `hold`, report each protected or target persona that differs from its expected result, with before and projected values. Identify the conflicting segment priorities if evidenced. Review a corrected contract separately.
 - For `ready-for-human-review`, show the exact selected overrides, sampled expectations, destination and returned approval digest. This is an offline result for the supplied identities. Let the human decide whether to approve the change.
 - For `unsupported`, report the reason and ask for the missing evidence or use the owning release process. Do not approximate a preview with current live evaluation.

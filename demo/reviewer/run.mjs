@@ -5,6 +5,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { model, runCodex } from '../codex-run.mjs';
 import { approvalDemo } from './approval-demo.mjs';
 import { localDocker } from '../../skills/flagsmith-release-review/scripts/runtime.mjs';
@@ -127,6 +129,29 @@ try {
     assert.deepEqual(ready.personaResults.map(({ persona, projected }) => [persona, projected]),
       corrected.personas.map(({ id, expected }) => [id, expected]));
     assert.equal(ready.personaResults[1].before.value, 'holdback');
+    const mcpContracts = [join(scratch, 'proposed.json'), join(scratch, 'corrected.json')];
+    await writeFile(mcpContracts[0], JSON.stringify(contract), { mode: 0o600 });
+    await writeFile(mcpContracts[1], JSON.stringify(corrected), { mode: 0o600 });
+    const client = new Client({ name: 'reviewer-demo', version: '1.0.0' });
+    try {
+      await client.connect(new StdioClientTransport({
+        command: process.execPath, args: [join(root, 'mcp/reviewer.mjs'), ...mcpContracts],
+        env: { PATH: process.env.PATH, DOCKER_HOST: docker.args[1], ...fixtureEnv },
+      }));
+      const { tools } = await client.listTools();
+      assert.deepEqual(tools.map(tool => tool.name), ['review_contract']);
+      for (const [name, expected] of [['proposed', hold], ['corrected', ready]]) {
+        const result = await client.callTool({ name: 'review_contract', arguments: { contract: name } });
+        assert.equal(result.isError ?? false, false);
+        assert.deepEqual(JSON.parse(result.content[0].text), redact(expected));
+      }
+      const rejected = await client.callTool({ name: 'review_contract', arguments: { contract: 'other' } });
+      assert.equal(rejected.isError, true);
+      assert.deepEqual(await api(path), initialState);
+      evidence.mcp = { reviews: 2, unconfiguredContractRejected: true, previewStateUnchanged: true };
+    } finally {
+      await client.close();
+    }
     const { priority, ...omitted } = contract.overrides[0];
     assert.equal((await check('review', { ...contract, overrides: [omitted] })).reason, 'explicit-priority-required');
     const positive = { ...corrected.overrides[0], variants: [{ id: fixture.variants.express, weight: 20 }] };

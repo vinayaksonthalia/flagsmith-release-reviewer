@@ -25,6 +25,45 @@ Use `TRACK04_REVIEW_PORT=18318 npm run demo:reviewer` if the default port is bus
 
 Install the [release review skill](skills/flagsmith-release-review/SKILL.md) by copying its folder to an agent skill location and running `npm ci` there. See [contract and setup](skills/flagsmith-release-review/references/contract.md) for the supported patch shape and how to bind a review to the explicit local destination. The apply action is restricted to the labeled disposable lab. [Track 04 notes](NOTES.md)
 
+## Use it from a coding agent
+
+The skill teaches the workflow. The optional local MCP server lets an agent call the same CLI-backed reviewer directly. Both use Node and the same supported local Flagsmith backend.
+
+| Agent | Copy the skill folder into | Invoke |
+| --- | --- | --- |
+| Codex | `.agents/skills/` | `$flagsmith-release-review` |
+| Claude Code | `.claude/skills/` | `/flagsmith-release-review` |
+| Antigravity | `.agents/skills/` | `/flagsmith-release-review` |
+
+Copy the whole `skills/flagsmith-release-review` folder and run `npm ci` inside the copy. For MCP, run `npm ci` at the repository root and give your client the absolute paths to Node.js, `mcp/reviewer.mjs` and one or more trusted [contract files](skills/flagsmith-release-review/references/contract.md). Each filename stem becomes an available name, so `checkout.json` appears as `checkout`. Keep those files under operator control.
+
+**Codex.** Add the following to your Codex configuration and set the named environment variables in the local execution environment.
+
+```toml
+[mcp_servers.release_reviewer]
+command = "/absolute/path/to/node"
+args = ["/absolute/path/to/repo/mcp/reviewer.mjs", "/absolute/path/to/checkout.json"]
+env_vars = ["FLAGSMITH_REVIEW_URL", "FLAGSMITH_REVIEW_ENV_KEY", "FLAGSMITH_REVIEW_API_KEY"]
+tool_timeout_sec = 120
+```
+
+**Claude Code and Antigravity.** Add this local server to Claude Code's `.mcp.json` or Antigravity's `.agents/mcp_config.json`. Supply the same three variables in the server's local execution environment. Keep keys out of shared client settings.
+
+```json
+{
+  "mcpServers": {
+    "release_reviewer": {
+      "command": "/absolute/path/to/node",
+      "args": ["/absolute/path/to/repo/mcp/reviewer.mjs", "/absolute/path/to/checkout.json"]
+    }
+  }
+}
+```
+
+For the Antigravity CLI, you can also register it with `agy mcp add release_reviewer /absolute/path/to/node /absolute/path/to/repo/mcp/reviewer.mjs /absolute/path/to/checkout.json` and confirm with `agy mcp list`.
+
+Ask the agent to call `review_contract` for `checkout` and explain each persona's projected and expected values. MCP only exposes review for the configured contracts and omits the approval digest. The operator can run the skill's CLI review to obtain a digest for the separate lab approval workflow. The Docker demo verifies both the held and corrected plans over MCP and checks that the flag is unchanged afterwards.
+
 ## Record the approval flow
 
 Run `npm run demo:reviewer:approval` from a terminal with an authenticated Codex CLI. It installs a fresh copy of the standalone skill and opens a disposable Flagsmith lab. The agent can only request the two fixed reviews or read a receipt. A separate controller owns apply.
