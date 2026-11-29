@@ -1,0 +1,128 @@
+{
+  "backend": "Flagsmith 2.295.2",
+  "cli": "2.0.0",
+  "sdk": "12.6.0",
+  "retainedBeforeRefresh": "classic",
+  "afterRefresh": "express",
+  "evidence": [
+    {
+      "label": "held app SDK state",
+      "result": {
+        "status": "response-difference-reproduced",
+        "flag": "checkout_copy",
+        "capturedAt": "2026-11-27T06:58:59.894Z",
+        "acquisition": "retained",
+        "responseAt": "2026-11-27T06:58:59.724Z",
+        "observed": {
+          "enabled": true,
+          "value": "classic"
+        },
+        "replayed": {
+          "enabled": true,
+          "value": "classic"
+        },
+        "currentCli": {
+          "enabled": true,
+          "value": "express"
+        },
+        "currentSdk": {
+          "enabled": true,
+          "value": "express"
+        }
+      }
+    },
+    {
+      "label": "fresh app SDK state",
+      "result": {
+        "status": "matches-current",
+        "flag": "checkout_copy",
+        "capturedAt": "2026-11-27T06:59:00.104Z",
+        "acquisition": "server",
+        "responseAt": "2026-11-27T06:59:00.104Z",
+        "observed": {
+          "enabled": true,
+          "value": "express"
+        },
+        "replayed": {
+          "enabled": true,
+          "value": "express"
+        },
+        "currentCli": {
+          "enabled": true,
+          "value": "express"
+        },
+        "currentSdk": {
+          "enabled": true,
+          "value": "express"
+        }
+      }
+    },
+    {
+      "label": "wrong environment",
+      "result": {
+        "status": "capture-target-mismatch"
+      }
+    },
+    {
+      "label": "offline reproduction",
+      "result": {
+        "status": "observation-reproduced-offline",
+        "flag": "checkout_copy",
+        "capturedAt": "2026-11-27T06:58:59.894Z",
+        "acquisition": "retained",
+        "responseAt": "2026-11-27T06:58:59.724Z",
+        "observed": {
+          "enabled": true,
+          "value": "classic"
+        },
+        "replayed": {
+          "enabled": true,
+          "value": "classic"
+        }
+      }
+    },
+    {
+      "label": "inconsistent ticket",
+      "result": {
+        "status": "observation-not-reproduced",
+        "flag": "checkout_copy",
+        "capturedAt": "2026-11-27T06:58:59.894Z",
+        "acquisition": "retained",
+        "responseAt": "2026-11-27T06:58:59.724Z",
+        "observed": {
+          "enabled": true,
+          "value": "unknown"
+        },
+        "replayed": {
+          "enabled": true,
+          "value": "classic"
+        }
+      }
+    },
+    {
+      "label": "captured startup HTTP failure",
+      "result": {
+        "status": "fallback-difference-reproduced",
+        "flag": "checkout_copy",
+        "capturedAt": "2026-11-27T06:59:00.367Z",
+        "acquisition": "defaults",
+        "observed": {
+          "enabled": false,
+          "value": "safe"
+        },
+        "replayed": {
+          "enabled": false,
+          "value": "safe"
+        },
+        "currentCli": {
+          "enabled": true,
+          "value": "express"
+        },
+        "currentSdk": {
+          "enabled": true,
+          "value": "express"
+        }
+      }
+    }
+  ]
+}

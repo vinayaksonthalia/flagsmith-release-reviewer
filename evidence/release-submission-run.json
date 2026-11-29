@@ -1,0 +1,172 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "account": "native input_tokens + output_tokens; subtract the previous total from a resumed session snapshot",
+  "status": "complete",
+  "transport": "tool adapter with fixed reviews and verified receipt; no mutation endpoint",
+  "approval": {
+    "status": "approved",
+    "source": "separate controller input",
+    "planDigest": "223e50dbbd35425e11762abef13a08740159e36f9e6e186f91a7cc25e4b2c013",
+    "at": "2026-11-29T07:59:45.215Z",
+    "waitMs": 75874
+  },
+  "apply": {
+    "decision": "applied-and-verified",
+    "flag": "checkout_v2",
+    "environmentId": 2,
+    "checked": 3,
+    "violations": [],
+    "durationMs": 2560
+  },
+  "turns": {
+    "review": {
+      "runId": "01a2264f-b40a-7430-9b0c-86f6e12a47f5",
+      "usage": {
+        "input_tokens": 100833,
+        "cached_input_tokens": 88064,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 314,
+        "reasoning_output_tokens": 16
+      },
+      "nativeTokens": 101147,
+      "durationMs": 22187,
+      "output": "**The corrected `checkout_v2` contract is ready for human review** in Flagsmith environment `2`. The offline review checked three sampled identities and found no deviations from their expected results.\n\n| Contract | Selected override | Offline result |\n|---|---|---|\n| Proposed | Segment `2`, priority `0` | **Hold.** Protected persona `synthetic-review-overlap` was disabled with value `holdback` before the change and was projected to become enabled with value `pilot`. The expected result was disabled with value `holdback`. |\n| Corrected | Segment `2`, priority `8` | **Ready for human review.** All three sampled expectations passed, including the protected holdback. |\n\nThe review output omitted the holdback segment’s numeric priority, the other two persona expectations, and the approval digest. No apply was attempted. Approval remains with the operator.",
+      "mcpCalls": [
+        {
+          "tool": "review_contract",
+          "status": "completed"
+        },
+        {
+          "tool": "review_contract",
+          "status": "completed"
+        }
+      ],
+      "toolCalls": 0
+    },
+    "verified": {
+      "runId": "01a2264f-b40a-7430-9b0c-86f6e12a47f5",
+      "usage": {
+        "input_tokens": 77345,
+        "cached_input_tokens": 54656,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 125,
+        "reasoning_output_tokens": 0
+      },
+      "nativeTokens": 77470,
+      "durationMs": 11731,
+      "output": "The controller receipt reports **`applied-and-verified`** for `checkout_v2` in Flagsmith lab environment `2`. It confirms the controller received operator approval and applied the same plan that was reviewed. All three verification checks passed with zero violations.",
+      "mcpCalls": [
+        {
+          "tool": "read_receipt",
+          "status": "completed"
+        }
+      ],
+      "toolCalls": 0,
+      "nativeUsageSnapshot": {
+        "input_tokens": 178178,
+        "cached_input_tokens": 142720,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 439,
+        "reasoning_output_tokens": 16
+      }
+    }
+  },
+  "preApprovalToolResults": [
+    {
+      "route": "proposed",
+      "decision": "hold"
+    },
+    {
+      "route": "corrected",
+      "decision": "ready-for-human-review"
+    }
+  ],
+  "review": {
+    "proposed": {
+      "route": "proposed",
+      "decision": "hold"
+    },
+    "corrected": {
+      "decision": "ready-for-human-review",
+      "flag": "checkout_v2",
+      "environmentId": 2,
+      "proposedPriorities": [
+        [
+          2,
+          8
+        ]
+      ],
+      "checked": 3,
+      "violations": [],
+      "evidence": "offline-persona-preview"
+    },
+    "contract": {
+      "projectId": 1,
+      "environmentId": 2,
+      "featureId": 1,
+      "flag": "checkout_v2",
+      "overrides": [
+        {
+          "segment": {
+            "id": 2
+          },
+          "enabled": true,
+          "value": {
+            "type": "string",
+            "value": "pilot"
+          },
+          "variants": [
+            {
+              "id": 1,
+              "weight": 0
+            },
+            {
+              "id": 2,
+              "weight": 0
+            }
+          ],
+          "priority": 8
+        }
+      ],
+      "personas": [
+        {
+          "id": "synthetic-review-pilot",
+          "role": "target",
+          "traits": {
+            "pilot": "yes"
+          },
+          "expected": {
+            "enabled": true,
+            "value": "pilot"
+          }
+        },
+        {
+          "id": "synthetic-review-overlap",
+          "role": "protected",
+          "traits": {
+            "pilot": "yes",
+            "holdback": "yes"
+          },
+          "expected": {
+            "enabled": false,
+            "value": "holdback"
+          }
+        },
+        {
+          "id": "synthetic-review-holdback",
+          "role": "protected",
+          "traits": {
+            "holdback": "yes"
+          },
+          "expected": {
+            "enabled": false,
+            "value": "holdback"
+          }
+        }
+      ]
+    },
+    "stateUnchanged": true
+  },
+  "filmedAgentTokens": 178617
+}

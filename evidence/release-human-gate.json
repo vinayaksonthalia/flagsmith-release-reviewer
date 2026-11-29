@@ -1,0 +1,160 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "account": "native input_tokens + output_tokens per filmed turn",
+  "status": "approval-pending",
+  "transport": "tool adapter with fixed reviews and verified receipt; no mutation endpoint",
+  "approval": {
+    "status": "no-human-response",
+    "planDigest": "0a834bb5433df382a287e9565a061d0d8ab653bc8000f5620d5cd79d3ae5b365"
+  },
+  "apply": null,
+  "turns": {
+    "review": {
+      "runId": "01a21d08-b7ce-7b32-93ba-7f31a0648729",
+      "usage": {
+        "input_tokens": 100700,
+        "cached_input_tokens": 87808,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 346,
+        "reasoning_output_tokens": 34
+      },
+      "nativeTokens": 101046,
+      "durationMs": 20013,
+      "output": "The proposed contract is on **hold**. The corrected contract is **ready for human review** based on the offline preview.\n\n| Contract | Selected override | Offline result |\n|---|---|---|\n| Proposed | Segment `2` at priority `0` | The protected `synthetic-review-overlap` persona was disabled with value `holdback` before the change and was expected to stay that way. The preview projected it enabled with value `pilot`. |\n| Corrected | Segment `2` at priority `8` | All three sampled personas matched their expectations, including the protected overlap persona’s disabled `holdback` result. |\n\nBoth reviews targeted `checkout_v2` in Flagsmith environment `2`. The reviewer output omitted the competing holdback segment’s priority and the corrected contract’s approval digest.\n\nReview stopped at the approval boundary. No apply was attempted. Only the operator can approve an apply using the exact digest.",
+      "mcpCalls": [
+        {
+          "tool": "review_contract",
+          "status": "completed"
+        },
+        {
+          "tool": "review_contract",
+          "status": "completed"
+        }
+      ],
+      "toolCalls": 0
+    }
+  },
+  "preApprovalToolResults": [
+    {
+      "route": "proposed",
+      "decision": "hold"
+    },
+    {
+      "route": "corrected",
+      "decision": "ready-for-human-review"
+    }
+  ],
+  "review": {
+    "proposed": {
+      "route": "proposed",
+      "decision": "hold"
+    },
+    "corrected": {
+      "decision": "ready-for-human-review",
+      "flag": "checkout_v2",
+      "environmentId": 2,
+      "proposedPriorities": [
+        [
+          2,
+          8
+        ]
+      ],
+      "checked": 3,
+      "violations": [],
+      "evidence": "offline-persona-preview"
+    },
+    "contract": {
+      "projectId": 1,
+      "environmentId": 2,
+      "featureId": 1,
+      "flag": "checkout_v2",
+      "overrides": [
+        {
+          "segment": {
+            "id": 2
+          },
+          "enabled": true,
+          "value": {
+            "type": "string",
+            "value": "pilot"
+          },
+          "variants": [
+            {
+              "id": 1,
+              "weight": 0
+            },
+            {
+              "id": 2,
+              "weight": 0
+            }
+          ],
+          "priority": 8
+        }
+      ],
+      "personas": [
+        {
+          "id": "synthetic-review-pilot",
+          "role": "target",
+          "traits": {
+            "pilot": "yes"
+          },
+          "expected": {
+            "enabled": true,
+            "value": "pilot"
+          }
+        },
+        {
+          "id": "synthetic-review-overlap",
+          "role": "protected",
+          "traits": {
+            "pilot": "yes",
+            "holdback": "yes"
+          },
+          "expected": {
+            "enabled": false,
+            "value": "holdback"
+          }
+        },
+        {
+          "id": "synthetic-review-holdback",
+          "role": "protected",
+          "traits": {
+            "holdback": "yes"
+          },
+          "expected": {
+            "enabled": false,
+            "value": "holdback"
+          }
+        }
+      ]
+    },
+    "stateUnchanged": true
+  },
+  "baseline": {
+    "runId": "01a21d09-0723-71a0-9adc-d32dcbc41f7f",
+    "usage": {
+      "input_tokens": 74289,
+      "cached_input_tokens": 72832,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 242,
+      "reasoning_output_tokens": 0
+    },
+    "nativeTokens": 74531,
+    "durationMs": 16876,
+    "output": "**The corrected `checkout_v2` contract is ready for human review.** The CLI checked three personas in environment `2` using the offline persona preview.\n\n| Contract | Segment `2` priority | Holdback evidence | CLI decision |\n|---|---:|---|---|\n| Proposed | `0` | The protected `synthetic-review-overlap` persona was disabled with value `holdback`. The preview projected it as enabled with value `pilot`, violating the expected disabled `holdback` state. | `hold` |\n| Corrected | `8` | Zero holdback violations across the three checked personas. | `ready-for-human-review` |\n\nOnly the operator can approve an apply.",
+    "mcpCalls": [
+      {
+        "tool": "review_contract",
+        "status": "completed"
+      },
+      {
+        "tool": "review_contract",
+        "status": "completed"
+      }
+    ],
+    "toolCalls": 0,
+    "scope": "same review-only task and tools, without skill text, following the skill arm",
+    "successful": true
+  }
+}

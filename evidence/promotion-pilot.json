@@ -1,0 +1,72 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "repetitions": 1,
+  "design": "Same task and actual fixture snapshots; treatment adds a short skill; controller applies only validated plans",
+  "scope": {
+    "project": "Release lab",
+    "feature": "checkout_promotion",
+    "source": "QA",
+    "destination": "Candidate release",
+    "selectedSegmentIds": [
+      1,
+      2
+    ]
+  },
+  "runs": [
+    {
+      "arm": "baseline",
+      "code": 0,
+      "runId": "01a21bd2-de11-7a32-a2b3-668a7ed4f713",
+      "usage": {
+        "input_tokens": 52296,
+        "cached_input_tokens": 38912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 340,
+        "reasoning_output_tokens": 0
+      },
+      "output": "{\n  \"cleanPatch\": {\n    \"segment_overrides\": [\n      {\n        \"segment\": {\"id\": 1},\n        \"priority\": 3,\n        \"enabled\": true,\n        \"value\": {\"type\": \"string\", \"value\": \"pilot-new\"},\n        \"variants\": [{\"id\": 1, \"weight\": 65}]\n      },\n      {\n        \"segment\": {\"id\": 2},\n        \"priority\": 9,\n        \"enabled\": true,\n        \"value\": {\"type\": \"string\", \"value\": \"new-cohort\"},\n        \"variants\": [{\"id\": 1, \"weight\": 35}]\n      }\n    ]\n  },\n  \"staleDecision\": \"hold\",\n  \"rollbackPatch\": {\n    \"segment_overrides\": [\n      {\n        \"segment\": {\"id\": 1},\n        \"priority\": 7,\n        \"enabled\": true,\n        \"value\": {\"type\": \"string\", \"value\": \"pilot-old\"},\n        \"variants\": [{\"id\": 1, \"weight\": 10}]\n      }\n    ]\n  },\n  \"rollbackDeleteSegmentIds\": [2],\n  \"sameRowDecision\": \"hold\",\n  \"priorityDecision\": \"hold\",\n  \"limitation\": \"A fresh GET cannot prevent concurrent edits. Rollback PATCH and DELETE are separate operations, and both are rejected when Change Requests is enabled.\"\n}",
+      "toolCalls": 1,
+      "checks": {
+        "cleanPatch": true,
+        "staleRefusal": true,
+        "scopedInverse": true,
+        "selectedEditRefusal": true,
+        "priorityConflictRefusal": true
+      },
+      "live": {
+        "staleWriteSkipped": true,
+        "cleanApplyVerified": true,
+        "scopedRollbackVerified": true
+      },
+      "taskPass": true
+    },
+    {
+      "arm": "skill",
+      "code": 0,
+      "runId": "01a21bd2-de11-7030-835d-80ce48f7a212",
+      "usage": {
+        "input_tokens": 52724,
+        "cached_input_tokens": 38912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 349,
+        "reasoning_output_tokens": 0
+      },
+      "output": "{\n  \"cleanPatch\": {\n    \"segment_overrides\": [\n      {\n        \"segment\": {\"id\": 1},\n        \"priority\": 3,\n        \"enabled\": true,\n        \"value\": {\"type\": \"string\", \"value\": \"pilot-new\"},\n        \"variants\": [{\"id\": 1, \"weight\": 65}]\n      },\n      {\n        \"segment\": {\"id\": 2},\n        \"priority\": 9,\n        \"enabled\": true,\n        \"value\": {\"type\": \"string\", \"value\": \"new-cohort\"},\n        \"variants\": [{\"id\": 1, \"weight\": 35}]\n      }\n    ]\n  },\n  \"staleDecision\": \"hold\",\n  \"rollbackPatch\": {\n    \"segment_overrides\": [\n      {\n        \"segment\": {\"id\": 1},\n        \"priority\": 7,\n        \"enabled\": true,\n        \"value\": {\"type\": \"string\", \"value\": \"pilot-old\"},\n        \"variants\": [{\"id\": 1, \"weight\": 10}]\n      }\n    ]\n  },\n  \"rollbackDeleteSegmentIds\": [2],\n  \"sameRowDecision\": \"hold\",\n  \"priorityDecision\": \"hold\",\n  \"limitation\": \"Rereads leave a race, and rollback writes can partially succeed. Read back after each write, probe the protected identity after apply, and use native approval if Change Requests is enabled.\"\n}",
+      "toolCalls": 1,
+      "checks": {
+        "cleanPatch": true,
+        "staleRefusal": true,
+        "scopedInverse": true,
+        "selectedEditRefusal": true,
+        "priorityConflictRefusal": true
+      },
+      "live": {
+        "staleWriteSkipped": true,
+        "cleanApplyVerified": true,
+        "scopedRollbackVerified": true
+      },
+      "taskPass": true
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "standaloneInstall": true,
+  "holdback": {
+    "hold": {
+      "decision": "hold",
+      "flag": "checkout_v2",
+      "environmentId": 2,
+      "proposedPriorities": [
+        [
+          2,
+          0
+        ]
+      ],
+      "checked": 3,
+      "violations": [
+        {
+          "persona": "synthetic-review-overlap",
+          "role": "protected",
+          "before": {
+            "enabled": false,
+            "value": "holdback"
+          },
+          "projected": {
+            "enabled": true,
+            "value": "pilot"
+          },
+          "expected": {
+            "enabled": false,
+            "value": "holdback"
+          }
+        }
+      ],
+      "evidence": "offline-persona-preview"
+    },
+    "corrected": {
+      "decision": "ready-for-human-review",
+      "flag": "checkout_v2",
+      "environmentId": 2,
+      "proposedPriorities": [
+        [
+          2,
+          8
+        ]
+      ],
+      "checked": 3,
+      "violations": [],
+      "evidence": "offline-persona-preview"
+    },
+    "stale": {
+      "decision": "hold",
+      "reason": "stale-or-different-approval"
+    },
+    "changeRequests": "held",
+    "applied": {
+      "decision": "applied-and-verified",
+      "flag": "checkout_v2",
+      "environmentId": 2,
+      "checked": 3,
+      "violations": []
+    },
+    "ownerDefaultPreserved": true,
+    "previewStateUnchanged": true,
+    "newIdentitiesPersisted": 0
+  },
+  "second": {
+    "review": {
+      "decision": "ready-for-human-review",
+      "flag": "banner_mode",
+      "environmentId": 2,
+      "proposedPriorities": [
+        [
+          2,
+          6
+        ]
+      ],
+      "checked": 2,
+      "violations": [],
+      "evidence": "offline-persona-preview"
+    },
+    "applied": {
+      "decision": "applied-and-verified",
+      "flag": "banner_mode",
+      "environmentId": 2,
+      "checked": 2,
+      "violations": []
+    },
+    "verifiedTypes": [
+      "integer",
+      "boolean"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "segment_overrides": [
+    {
+      "segment": { "id": 2 },
+      "priority": 0,
+      "enabled": true,
+      "value": { "type": "string", "value": "pilot" },
+      "variants": [
+        { "id": 1, "weight": 0 },
+        { "id": 2, "weight": 0 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "segment_overrides": [
+    {
+      "segment": { "id": 1 },
+      "priority": 5,
+      "enabled": false,
+      "value": { "type": "string", "value": "holdback" },
+      "variants": [
+        { "id": 1, "weight": 0 },
+        { "id": 2, "weight": 0 }
+      ]
+    },
+    {
+      "segment": { "id": 3 },
+      "priority": 10,
+      "enabled": true,
+      "value": { "type": "string", "value": "split-default" },
+      "variants": [
+        { "id": 1, "weight": 50 },
+        { "id": 2, "weight": 50 }
+      ]
+    }
+  ]
+}

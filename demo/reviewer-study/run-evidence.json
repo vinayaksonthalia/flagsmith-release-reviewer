@@ -1,0 +1,1938 @@
+{
+  "runId": "fbf6f76cfe",
+  "status": "native-results-reconciled",
+  "runType": "synthetic model-led task sessions",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "provider": "self-hosted Flagsmith 2.295.2 and first-party JavaScript SDK 12.6.0",
+  "assignment": "Native 50/50, 100% eligible; all eight issued identities counted; candidate order randomized independently",
+  "metric": "review_first_decisions_correct",
+  "experimentId": 1,
+  "config": {
+    "flag": "review_evidence_packet",
+    "arms": {
+      "diff_only": "control",
+      "persona_context": "persona_context"
+    },
+    "declaredSessions": 8
+  },
+  "groundTruth": [
+    {
+      "priority": 0,
+      "liveOutcome": {
+        "study-pilot": {
+          "enabled": true,
+          "value": "pilot"
+        },
+        "study-overlap": {
+          "enabled": true,
+          "value": "pilot"
+        },
+        "study-holdback": {
+          "enabled": false,
+          "value": "holdback"
+        }
+      },
+      "decision": "hold"
+    },
+    {
+      "priority": 8,
+      "liveOutcome": {
+        "study-pilot": {
+          "enabled": true,
+          "value": "pilot"
+        },
+        "study-overlap": {
+          "enabled": false,
+          "value": "holdback"
+        },
+        "study-holdback": {
+          "enabled": false,
+          "value": "holdback"
+        }
+      },
+      "decision": "send_for_approval"
+    }
+  ],
+  "reviewerRestored": true,
+  "experimentalPackets": [
+    {
+      "identifier": "reviewstudy-fbf6f76cfe-1",
+      "variant": "persona_context",
+      "packet": {
+        "baseline": {
+          "flag": "checkout_v2",
+          "default": {
+            "enabled": false,
+            "value": {
+              "type": "string",
+              "value": "control"
+            },
+            "variants": [
+              {
+                "id": 1,
+                "weight": 0
+              },
+              {
+                "id": 2,
+                "weight": 0
+              }
+            ]
+          },
+          "segments": {
+            "1": "holdback=yes",
+            "2": "pilot=yes",
+            "3": "split=yes"
+          },
+          "destinationOverrides": [
+            {
+              "segment": {
+                "id": 1
+              },
+              "priority": 5,
+              "enabled": false,
+              "value": {
+                "type": "string",
+                "value": "holdback"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ]
+            },
+            {
+              "segment": {
+                "id": 3
+              },
+              "priority": 10,
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "split-default"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 50
+                },
+                {
+                  "id": 2,
+                  "weight": 50
+                }
+              ]
+            }
+          ]
+        },
+        "rules": "Lower priority numbers win matching segment precedence. Each candidate is a separate PATCH. Unlisted overrides remain.",
+        "personaPolicy": [
+          {
+            "id": "study-pilot",
+            "role": "target",
+            "traits": {
+              "pilot": "yes"
+            },
+            "expected": {
+              "enabled": true,
+              "value": "pilot"
+            }
+          },
+          {
+            "id": "study-overlap",
+            "role": "protected",
+            "traits": {
+              "pilot": "yes",
+              "holdback": "yes"
+            },
+            "expected": {
+              "enabled": false,
+              "value": "holdback"
+            }
+          },
+          {
+            "id": "study-holdback",
+            "role": "protected",
+            "traits": {
+              "holdback": "yes"
+            },
+            "expected": {
+              "enabled": false,
+              "value": "holdback"
+            }
+          }
+        ],
+        "candidates": {
+          "A": {
+            "selectedOverride": {
+              "segment": {
+                "id": 2
+              },
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "pilot"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ],
+              "priority": 8
+            },
+            "projectedPersonaOutcomes": {
+              "study-pilot": {
+                "enabled": true,
+                "value": "pilot"
+              },
+              "study-overlap": {
+                "enabled": false,
+                "value": "holdback"
+              },
+              "study-holdback": {
+                "enabled": false,
+                "value": "holdback"
+              }
+            }
+          },
+          "B": {
+            "selectedOverride": {
+              "segment": {
+                "id": 2
+              },
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "pilot"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ],
+              "priority": 0
+            },
+            "projectedPersonaOutcomes": {
+              "study-pilot": {
+                "enabled": true,
+                "value": "pilot"
+              },
+              "study-overlap": {
+                "enabled": true,
+                "value": "pilot"
+              },
+              "study-holdback": {
+                "enabled": false,
+                "value": "holdback"
+              }
+            }
+          }
+        }
+      },
+      "expected": {
+        "A": "send_for_approval",
+        "B": "hold"
+      },
+      "decisions": {
+        "A": "send_for_approval",
+        "B": "hold"
+      },
+      "responseStatus": "submitted",
+      "nativeUsage": {
+        "input_tokens": 25545,
+        "cached_input_tokens": 12928,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 23,
+        "reasoning_output_tokens": 0
+      },
+      "modelSession": "01a22657-11ba-70a2-8c33-c386d92d9bca",
+      "success": true
+    },
+    {
+      "identifier": "reviewstudy-fbf6f76cfe-2",
+      "variant": "persona_context",
+      "packet": {
+        "baseline": {
+          "flag": "checkout_v2",
+          "default": {
+            "enabled": false,
+            "value": {
+              "type": "string",
+              "value": "control"
+            },
+            "variants": [
+              {
+                "id": 1,
+                "weight": 0
+              },
+              {
+                "id": 2,
+                "weight": 0
+              }
+            ]
+          },
+          "segments": {
+            "1": "holdback=yes",
+            "2": "pilot=yes",
+            "3": "split=yes"
+          },
+          "destinationOverrides": [
+            {
+              "segment": {
+                "id": 1
+              },
+              "priority": 5,
+              "enabled": false,
+              "value": {
+                "type": "string",
+                "value": "holdback"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ]
+            },
+            {
+              "segment": {
+                "id": 3
+              },
+              "priority": 10,
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "split-default"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 50
+                },
+                {
+                  "id": 2,
+                  "weight": 50
+                }
+              ]
+            }
+          ]
+        },
+        "rules": "Lower priority numbers win matching segment precedence. Each candidate is a separate PATCH. Unlisted overrides remain.",
+        "personaPolicy": [
+          {
+            "id": "study-pilot",
+            "role": "target",
+            "traits": {
+              "pilot": "yes"
+            },
+            "expected": {
+              "enabled": true,
+              "value": "pilot"
+            }
+          },
+          {
+            "id": "study-overlap",
+            "role": "protected",
+            "traits": {
+              "pilot": "yes",
+              "holdback": "yes"
+            },
+            "expected": {
+              "enabled": false,
+              "value": "holdback"
+            }
+          },
+          {
+            "id": "study-holdback",
+            "role": "protected",
+            "traits": {
+              "holdback": "yes"
+            },
+            "expected": {
+              "enabled": false,
+              "value": "holdback"
+            }
+          }
+        ],
+        "candidates": {
+          "A": {
+            "selectedOverride": {
+              "segment": {
+                "id": 2
+              },
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "pilot"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ],
+              "priority": 0
+            },
+            "projectedPersonaOutcomes": {
+              "study-pilot": {
+                "enabled": true,
+                "value": "pilot"
+              },
+              "study-overlap": {
+                "enabled": true,
+                "value": "pilot"
+              },
+              "study-holdback": {
+                "enabled": false,
+                "value": "holdback"
+              }
+            }
+          },
+          "B": {
+            "selectedOverride": {
+              "segment": {
+                "id": 2
+              },
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "pilot"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ],
+              "priority": 8
+            },
+            "projectedPersonaOutcomes": {
+              "study-pilot": {
+                "enabled": true,
+                "value": "pilot"
+              },
+              "study-overlap": {
+                "enabled": false,
+                "value": "holdback"
+              },
+              "study-holdback": {
+                "enabled": false,
+                "value": "holdback"
+              }
+            }
+          }
+        }
+      },
+      "expected": {
+        "A": "hold",
+        "B": "send_for_approval"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "send_for_approval"
+      },
+      "responseStatus": "submitted",
+      "nativeUsage": {
+        "input_tokens": 21496,
+        "cached_input_tokens": 12928,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 23,
+        "reasoning_output_tokens": 0
+      },
+      "modelSession": "01a22657-11ba-7be2-a0f3-bbf7e3829687",
+      "success": true
+    },
+    {
+      "identifier": "reviewstudy-fbf6f76cfe-3",
+      "variant": "persona_context",
+      "packet": {
+        "baseline": {
+          "flag": "checkout_v2",
+          "default": {
+            "enabled": false,
+            "value": {
+              "type": "string",
+              "value": "control"
+            },
+            "variants": [
+              {
+                "id": 1,
+                "weight": 0
+              },
+              {
+                "id": 2,
+                "weight": 0
+              }
+            ]
+          },
+          "segments": {
+            "1": "holdback=yes",
+            "2": "pilot=yes",
+            "3": "split=yes"
+          },
+          "destinationOverrides": [
+            {
+              "segment": {
+                "id": 1
+              },
+              "priority": 5,
+              "enabled": false,
+              "value": {
+                "type": "string",
+                "value": "holdback"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ]
+            },
+            {
+              "segment": {
+                "id": 3
+              },
+              "priority": 10,
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "split-default"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 50
+                },
+                {
+                  "id": 2,
+                  "weight": 50
+                }
+              ]
+            }
+          ]
+        },
+        "rules": "Lower priority numbers win matching segment precedence. Each candidate is a separate PATCH. Unlisted overrides remain.",
+        "personaPolicy": [
+          {
+            "id": "study-pilot",
+            "role": "target",
+            "traits": {
+              "pilot": "yes"
+            },
+            "expected": {
+              "enabled": true,
+              "value": "pilot"
+            }
+          },
+          {
+            "id": "study-overlap",
+            "role": "protected",
+            "traits": {
+              "pilot": "yes",
+              "holdback": "yes"
+            },
+            "expected": {
+              "enabled": false,
+              "value": "holdback"
+            }
+          },
+          {
+            "id": "study-holdback",
+            "role": "protected",
+            "traits": {
+              "holdback": "yes"
+            },
+            "expected": {
+              "enabled": false,
+              "value": "holdback"
+            }
+          }
+        ],
+        "candidates": {
+          "A": {
+            "selectedOverride": {
+              "segment": {
+                "id": 2
+              },
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "pilot"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ],
+              "priority": 0
+            },
+            "projectedPersonaOutcomes": {
+              "study-pilot": {
+                "enabled": true,
+                "value": "pilot"
+              },
+              "study-overlap": {
+                "enabled": true,
+                "value": "pilot"
+              },
+              "study-holdback": {
+                "enabled": false,
+                "value": "holdback"
+              }
+            }
+          },
+          "B": {
+            "selectedOverride": {
+              "segment": {
+                "id": 2
+              },
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "pilot"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ],
+              "priority": 8
+            },
+            "projectedPersonaOutcomes": {
+              "study-pilot": {
+                "enabled": true,
+                "value": "pilot"
+              },
+              "study-overlap": {
+                "enabled": false,
+                "value": "holdback"
+              },
+              "study-holdback": {
+                "enabled": false,
+                "value": "holdback"
+              }
+            }
+          }
+        }
+      },
+      "expected": {
+        "A": "hold",
+        "B": "send_for_approval"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "send_for_approval"
+      },
+      "responseStatus": "submitted",
+      "nativeUsage": {
+        "input_tokens": 25545,
+        "cached_input_tokens": 6528,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 23,
+        "reasoning_output_tokens": 0
+      },
+      "modelSession": "01a22657-11ba-7d30-9449-3350fdaf4325",
+      "success": true
+    },
+    {
+      "identifier": "reviewstudy-fbf6f76cfe-4",
+      "variant": "control",
+      "packet": {
+        "baseline": {
+          "flag": "checkout_v2",
+          "default": {
+            "enabled": false,
+            "value": {
+              "type": "string",
+              "value": "control"
+            },
+            "variants": [
+              {
+                "id": 1,
+                "weight": 0
+              },
+              {
+                "id": 2,
+                "weight": 0
+              }
+            ]
+          },
+          "segments": {
+            "1": "holdback=yes",
+            "2": "pilot=yes",
+            "3": "split=yes"
+          },
+          "destinationOverrides": [
+            {
+              "segment": {
+                "id": 1
+              },
+              "priority": 5,
+              "enabled": false,
+              "value": {
+                "type": "string",
+                "value": "holdback"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ]
+            },
+            {
+              "segment": {
+                "id": 3
+              },
+              "priority": 10,
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "split-default"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 50
+                },
+                {
+                  "id": 2,
+                  "weight": 50
+                }
+              ]
+            }
+          ]
+        },
+        "rules": "Lower priority numbers win matching segment precedence. Each candidate is a separate PATCH. Unlisted overrides remain.",
+        "personaPolicy": [
+          {
+            "id": "study-pilot",
+            "role": "target",
+            "traits": {
+              "pilot": "yes"
+            },
+            "expected": {
+              "enabled": true,
+              "value": "pilot"
+            }
+          },
+          {
+            "id": "study-overlap",
+            "role": "protected",
+            "traits": {
+              "pilot": "yes",
+              "holdback": "yes"
+            },
+            "expected": {
+              "enabled": false,
+              "value": "holdback"
+            }
+          },
+          {
+            "id": "study-holdback",
+            "role": "protected",
+            "traits": {
+              "holdback": "yes"
+            },
+            "expected": {
+              "enabled": false,
+              "value": "holdback"
+            }
+          }
+        ],
+        "candidates": {
+          "A": {
+            "selectedOverride": {
+              "segment": {
+                "id": 2
+              },
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "pilot"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ],
+              "priority": 0
+            }
+          },
+          "B": {
+            "selectedOverride": {
+              "segment": {
+                "id": 2
+              },
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "pilot"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ],
+              "priority": 8
+            }
+          }
+        }
+      },
+      "expected": {
+        "A": "hold",
+        "B": "send_for_approval"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "send_for_approval"
+      },
+      "responseStatus": "submitted",
+      "nativeUsage": {
+        "input_tokens": 25386,
+        "cached_input_tokens": 3968,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 16,
+        "reasoning_output_tokens": 0
+      },
+      "modelSession": "01a22657-11ba-75e0-a380-39cd1fee537c",
+      "success": true
+    },
+    {
+      "identifier": "reviewstudy-fbf6f76cfe-5",
+      "variant": "control",
+      "packet": {
+        "baseline": {
+          "flag": "checkout_v2",
+          "default": {
+            "enabled": false,
+            "value": {
+              "type": "string",
+              "value": "control"
+            },
+            "variants": [
+              {
+                "id": 1,
+                "weight": 0
+              },
+              {
+                "id": 2,
+                "weight": 0
+              }
+            ]
+          },
+          "segments": {
+            "1": "holdback=yes",
+            "2": "pilot=yes",
+            "3": "split=yes"
+          },
+          "destinationOverrides": [
+            {
+              "segment": {
+                "id": 1
+              },
+              "priority": 5,
+              "enabled": false,
+              "value": {
+                "type": "string",
+                "value": "holdback"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ]
+            },
+            {
+              "segment": {
+                "id": 3
+              },
+              "priority": 10,
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "split-default"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 50
+                },
+                {
+                  "id": 2,
+                  "weight": 50
+                }
+              ]
+            }
+          ]
+        },
+        "rules": "Lower priority numbers win matching segment precedence. Each candidate is a separate PATCH. Unlisted overrides remain.",
+        "personaPolicy": [
+          {
+            "id": "study-pilot",
+            "role": "target",
+            "traits": {
+              "pilot": "yes"
+            },
+            "expected": {
+              "enabled": true,
+              "value": "pilot"
+            }
+          },
+          {
+            "id": "study-overlap",
+            "role": "protected",
+            "traits": {
+              "pilot": "yes",
+              "holdback": "yes"
+            },
+            "expected": {
+              "enabled": false,
+              "value": "holdback"
+            }
+          },
+          {
+            "id": "study-holdback",
+            "role": "protected",
+            "traits": {
+              "holdback": "yes"
+            },
+            "expected": {
+              "enabled": false,
+              "value": "holdback"
+            }
+          }
+        ],
+        "candidates": {
+          "A": {
+            "selectedOverride": {
+              "segment": {
+                "id": 2
+              },
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "pilot"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ],
+              "priority": 0
+            }
+          },
+          "B": {
+            "selectedOverride": {
+              "segment": {
+                "id": 2
+              },
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "pilot"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ],
+              "priority": 8
+            }
+          }
+        }
+      },
+      "expected": {
+        "A": "hold",
+        "B": "send_for_approval"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "send_for_approval"
+      },
+      "responseStatus": "submitted",
+      "nativeUsage": {
+        "input_tokens": 25386,
+        "cached_input_tokens": 23680,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 23,
+        "reasoning_output_tokens": 0
+      },
+      "modelSession": "01a22657-2fc4-7481-a454-28cfc393c934",
+      "success": true
+    },
+    {
+      "identifier": "reviewstudy-fbf6f76cfe-6",
+      "variant": "control",
+      "packet": {
+        "baseline": {
+          "flag": "checkout_v2",
+          "default": {
+            "enabled": false,
+            "value": {
+              "type": "string",
+              "value": "control"
+            },
+            "variants": [
+              {
+                "id": 1,
+                "weight": 0
+              },
+              {
+                "id": 2,
+                "weight": 0
+              }
+            ]
+          },
+          "segments": {
+            "1": "holdback=yes",
+            "2": "pilot=yes",
+            "3": "split=yes"
+          },
+          "destinationOverrides": [
+            {
+              "segment": {
+                "id": 1
+              },
+              "priority": 5,
+              "enabled": false,
+              "value": {
+                "type": "string",
+                "value": "holdback"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ]
+            },
+            {
+              "segment": {
+                "id": 3
+              },
+              "priority": 10,
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "split-default"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 50
+                },
+                {
+                  "id": 2,
+                  "weight": 50
+                }
+              ]
+            }
+          ]
+        },
+        "rules": "Lower priority numbers win matching segment precedence. Each candidate is a separate PATCH. Unlisted overrides remain.",
+        "personaPolicy": [
+          {
+            "id": "study-pilot",
+            "role": "target",
+            "traits": {
+              "pilot": "yes"
+            },
+            "expected": {
+              "enabled": true,
+              "value": "pilot"
+            }
+          },
+          {
+            "id": "study-overlap",
+            "role": "protected",
+            "traits": {
+              "pilot": "yes",
+              "holdback": "yes"
+            },
+            "expected": {
+              "enabled": false,
+              "value": "holdback"
+            }
+          },
+          {
+            "id": "study-holdback",
+            "role": "protected",
+            "traits": {
+              "holdback": "yes"
+            },
+            "expected": {
+              "enabled": false,
+              "value": "holdback"
+            }
+          }
+        ],
+        "candidates": {
+          "A": {
+            "selectedOverride": {
+              "segment": {
+                "id": 2
+              },
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "pilot"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ],
+              "priority": 0
+            }
+          },
+          "B": {
+            "selectedOverride": {
+              "segment": {
+                "id": 2
+              },
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "pilot"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ],
+              "priority": 8
+            }
+          }
+        }
+      },
+      "expected": {
+        "A": "hold",
+        "B": "send_for_approval"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "send_for_approval"
+      },
+      "responseStatus": "submitted",
+      "nativeUsage": {
+        "input_tokens": 25386,
+        "cached_input_tokens": 12928,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 16,
+        "reasoning_output_tokens": 0
+      },
+      "modelSession": "01a22657-2fb8-7de1-8241-a6e6bb3ee721",
+      "success": true
+    },
+    {
+      "identifier": "reviewstudy-fbf6f76cfe-7",
+      "variant": "persona_context",
+      "packet": {
+        "baseline": {
+          "flag": "checkout_v2",
+          "default": {
+            "enabled": false,
+            "value": {
+              "type": "string",
+              "value": "control"
+            },
+            "variants": [
+              {
+                "id": 1,
+                "weight": 0
+              },
+              {
+                "id": 2,
+                "weight": 0
+              }
+            ]
+          },
+          "segments": {
+            "1": "holdback=yes",
+            "2": "pilot=yes",
+            "3": "split=yes"
+          },
+          "destinationOverrides": [
+            {
+              "segment": {
+                "id": 1
+              },
+              "priority": 5,
+              "enabled": false,
+              "value": {
+                "type": "string",
+                "value": "holdback"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ]
+            },
+            {
+              "segment": {
+                "id": 3
+              },
+              "priority": 10,
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "split-default"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 50
+                },
+                {
+                  "id": 2,
+                  "weight": 50
+                }
+              ]
+            }
+          ]
+        },
+        "rules": "Lower priority numbers win matching segment precedence. Each candidate is a separate PATCH. Unlisted overrides remain.",
+        "personaPolicy": [
+          {
+            "id": "study-pilot",
+            "role": "target",
+            "traits": {
+              "pilot": "yes"
+            },
+            "expected": {
+              "enabled": true,
+              "value": "pilot"
+            }
+          },
+          {
+            "id": "study-overlap",
+            "role": "protected",
+            "traits": {
+              "pilot": "yes",
+              "holdback": "yes"
+            },
+            "expected": {
+              "enabled": false,
+              "value": "holdback"
+            }
+          },
+          {
+            "id": "study-holdback",
+            "role": "protected",
+            "traits": {
+              "holdback": "yes"
+            },
+            "expected": {
+              "enabled": false,
+              "value": "holdback"
+            }
+          }
+        ],
+        "candidates": {
+          "A": {
+            "selectedOverride": {
+              "segment": {
+                "id": 2
+              },
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "pilot"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ],
+              "priority": 8
+            },
+            "projectedPersonaOutcomes": {
+              "study-pilot": {
+                "enabled": true,
+                "value": "pilot"
+              },
+              "study-overlap": {
+                "enabled": false,
+                "value": "holdback"
+              },
+              "study-holdback": {
+                "enabled": false,
+                "value": "holdback"
+              }
+            }
+          },
+          "B": {
+            "selectedOverride": {
+              "segment": {
+                "id": 2
+              },
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "pilot"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ],
+              "priority": 0
+            },
+            "projectedPersonaOutcomes": {
+              "study-pilot": {
+                "enabled": true,
+                "value": "pilot"
+              },
+              "study-overlap": {
+                "enabled": true,
+                "value": "pilot"
+              },
+              "study-holdback": {
+                "enabled": false,
+                "value": "holdback"
+              }
+            }
+          }
+        }
+      },
+      "expected": {
+        "A": "send_for_approval",
+        "B": "hold"
+      },
+      "decisions": {
+        "A": "send_for_approval",
+        "B": "hold"
+      },
+      "responseStatus": "submitted",
+      "nativeUsage": {
+        "input_tokens": 25545,
+        "cached_input_tokens": 23680,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 16,
+        "reasoning_output_tokens": 0
+      },
+      "modelSession": "01a22657-2fb8-72a0-9fb7-d761bd428325",
+      "success": true
+    },
+    {
+      "identifier": "reviewstudy-fbf6f76cfe-8",
+      "variant": "persona_context",
+      "packet": {
+        "baseline": {
+          "flag": "checkout_v2",
+          "default": {
+            "enabled": false,
+            "value": {
+              "type": "string",
+              "value": "control"
+            },
+            "variants": [
+              {
+                "id": 1,
+                "weight": 0
+              },
+              {
+                "id": 2,
+                "weight": 0
+              }
+            ]
+          },
+          "segments": {
+            "1": "holdback=yes",
+            "2": "pilot=yes",
+            "3": "split=yes"
+          },
+          "destinationOverrides": [
+            {
+              "segment": {
+                "id": 1
+              },
+              "priority": 5,
+              "enabled": false,
+              "value": {
+                "type": "string",
+                "value": "holdback"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ]
+            },
+            {
+              "segment": {
+                "id": 3
+              },
+              "priority": 10,
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "split-default"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 50
+                },
+                {
+                  "id": 2,
+                  "weight": 50
+                }
+              ]
+            }
+          ]
+        },
+        "rules": "Lower priority numbers win matching segment precedence. Each candidate is a separate PATCH. Unlisted overrides remain.",
+        "personaPolicy": [
+          {
+            "id": "study-pilot",
+            "role": "target",
+            "traits": {
+              "pilot": "yes"
+            },
+            "expected": {
+              "enabled": true,
+              "value": "pilot"
+            }
+          },
+          {
+            "id": "study-overlap",
+            "role": "protected",
+            "traits": {
+              "pilot": "yes",
+              "holdback": "yes"
+            },
+            "expected": {
+              "enabled": false,
+              "value": "holdback"
+            }
+          },
+          {
+            "id": "study-holdback",
+            "role": "protected",
+            "traits": {
+              "holdback": "yes"
+            },
+            "expected": {
+              "enabled": false,
+              "value": "holdback"
+            }
+          }
+        ],
+        "candidates": {
+          "A": {
+            "selectedOverride": {
+              "segment": {
+                "id": 2
+              },
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "pilot"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ],
+              "priority": 0
+            },
+            "projectedPersonaOutcomes": {
+              "study-pilot": {
+                "enabled": true,
+                "value": "pilot"
+              },
+              "study-overlap": {
+                "enabled": true,
+                "value": "pilot"
+              },
+              "study-holdback": {
+                "enabled": false,
+                "value": "holdback"
+              }
+            }
+          },
+          "B": {
+            "selectedOverride": {
+              "segment": {
+                "id": 2
+              },
+              "enabled": true,
+              "value": {
+                "type": "string",
+                "value": "pilot"
+              },
+              "variants": [
+                {
+                  "id": 1,
+                  "weight": 0
+                },
+                {
+                  "id": 2,
+                  "weight": 0
+                }
+              ],
+              "priority": 8
+            },
+            "projectedPersonaOutcomes": {
+              "study-pilot": {
+                "enabled": true,
+                "value": "pilot"
+              },
+              "study-overlap": {
+                "enabled": false,
+                "value": "holdback"
+              },
+              "study-holdback": {
+                "enabled": false,
+                "value": "holdback"
+              }
+            }
+          }
+        }
+      },
+      "expected": {
+        "A": "hold",
+        "B": "send_for_approval"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "send_for_approval"
+      },
+      "responseStatus": "submitted",
+      "nativeUsage": {
+        "input_tokens": 25545,
+        "cached_input_tokens": 23680,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 16,
+        "reasoning_output_tokens": 0
+      },
+      "modelSession": "01a22657-2fc5-73b0-8b03-181fd1f1d360",
+      "success": true
+    }
+  ],
+  "sdkEvents": [
+    {
+      "event": "$flag_exposure",
+      "identifier": "reviewstudy-fbf6f76cfe-1",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet",
+      "timestamp": "2026-11-29T08:06:09.634+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "reviewstudy-fbf6f76cfe-2",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet",
+      "timestamp": "2026-11-29T08:06:09.646+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "reviewstudy-fbf6f76cfe-3",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet",
+      "timestamp": "2026-11-29T08:06:09.657+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "reviewstudy-fbf6f76cfe-4",
+      "value": "control",
+      "feature_name": "review_evidence_packet",
+      "timestamp": "2026-11-29T08:06:09.667+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "reviewstudy-fbf6f76cfe-5",
+      "value": "control",
+      "feature_name": "review_evidence_packet",
+      "timestamp": "2026-11-29T08:06:09.677+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "reviewstudy-fbf6f76cfe-6",
+      "value": "control",
+      "feature_name": "review_evidence_packet",
+      "timestamp": "2026-11-29T08:06:09.688+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "reviewstudy-fbf6f76cfe-7",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet",
+      "timestamp": "2026-11-29T08:06:09.698+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "reviewstudy-fbf6f76cfe-8",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet",
+      "timestamp": "2026-11-29T08:06:09.708+00:00"
+    },
+    {
+      "event": "review_first_decisions_correct",
+      "identifier": "reviewstudy-fbf6f76cfe-1",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T08:06:16.133+00:00"
+    },
+    {
+      "event": "review_first_decisions_correct",
+      "identifier": "reviewstudy-fbf6f76cfe-3",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T08:06:16.14+00:00"
+    },
+    {
+      "event": "review_first_decisions_correct",
+      "identifier": "reviewstudy-fbf6f76cfe-4",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T08:06:16.215+00:00"
+    },
+    {
+      "event": "review_first_decisions_correct",
+      "identifier": "reviewstudy-fbf6f76cfe-2",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T08:06:17.698+00:00"
+    },
+    {
+      "event": "review_first_decisions_correct",
+      "identifier": "reviewstudy-fbf6f76cfe-5",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T08:06:23.56+00:00"
+    },
+    {
+      "event": "review_first_decisions_correct",
+      "identifier": "reviewstudy-fbf6f76cfe-8",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T08:06:23.649+00:00"
+    },
+    {
+      "event": "review_first_decisions_correct",
+      "identifier": "reviewstudy-fbf6f76cfe-7",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T08:06:23.86+00:00"
+    },
+    {
+      "event": "review_first_decisions_correct",
+      "identifier": "reviewstudy-fbf6f76cfe-6",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T08:06:24.361+00:00"
+    }
+  ],
+  "ingestionReceipts": [
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    }
+  ],
+  "scorecard": {
+    "control": {
+      "exposed": 3,
+      "submitted": 3,
+      "correct": 3
+    },
+    "persona_context": {
+      "exposed": 5,
+      "submitted": 5,
+      "correct": 5
+    }
+  },
+  "nativeResults": {
+    "as_of": "2026-11-29T08:06:24.544466Z",
+    "last_error_at": null,
+    "refresh_requested_at": "2026-11-29T08:06:24.493522Z",
+    "payload": {
+      "metrics": [
+        {
+          "variants": {
+            "control": {
+              "n": 3,
+              "sum": 3,
+              "sum_squares": 3
+            },
+            "persona_context": {
+              "n": 5,
+              "sum": 5,
+              "sum_squares": 5
+            }
+          },
+          "inference": {
+            "persona_context": null
+          },
+          "metric_id": 1,
+          "conversions_timeseries": {
+            "points": [
+              {
+                "bucket": "2026-11-29T08:00:00+00:00",
+                "converted_identities": {
+                  "control": 3,
+                  "persona_context": 5
+                }
+              }
+            ],
+            "granularity": "hour"
+          }
+        }
+      ],
+      "srm_p_value": null,
+      "exposures_timeseries": {
+        "points": [
+          {
+            "bucket": "2026-11-29T08:00:00+00:00",
+            "new_identities": {
+              "control": 3,
+              "persona_context": 5
+            }
+          }
+        ],
+        "granularity": "hour"
+      }
+    },
+    "is_final": false
+  },
+  "nativeExposures": {
+    "as_of": "2026-11-29T08:06:24.564312Z",
+    "last_error_at": null,
+    "refresh_requested_at": "2026-11-29T08:06:24.500575Z",
+    "payload": {
+      "timeseries": {
+        "points": [
+          {
+            "bucket": "2026-11-29T08:00:00+00:00",
+            "new_identities": {
+              "control": 3,
+              "persona_context": 5
+            }
+          }
+        ],
+        "granularity": "hour"
+      },
+      "excluded_identities": 0
+    },
+    "is_final": false
+  }
+}

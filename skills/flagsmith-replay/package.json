@@ -1,0 +1,13 @@
+{
+  "name": "flagsmith-replay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@flagsmith/cli": "2.0.0",
+    "@flagsmith/flagsmith": "12.6.0"
+  }
+}

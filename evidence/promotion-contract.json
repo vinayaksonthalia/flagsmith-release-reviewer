@@ -1,0 +1,42 @@
+{
+  "backend": "Flagsmith 2.295.2",
+  "cli": "2.0.0",
+  "promotion": {
+    "prioritiesAfterApply": [
+      1,
+      3,
+      9,
+      12
+    ],
+    "selectedWeights": [
+      65,
+      35
+    ],
+    "destinationOnlyStatePreserved": true,
+    "overlapStillProtected": true,
+    "sourceUnchanged": true,
+    "invalidCombinedPatchRejectedWithoutMutation": true,
+    "exactPreimageRestored": true,
+    "staleSnapshotDetectedBeforeApply": true,
+    "changeRequestGate": {
+      "readsAllowed": true,
+      "patchPutAndDeleteRejected": true
+    },
+    "scopedInverse": {
+      "ownerDefaultAndOverridePreserved": true,
+      "interveningUntargetedEditPreserved": true,
+      "sameRowConflictRefused": true,
+      "savedPriorityConflictDetected": true
+    },
+    "nativeApprovalCompletionAndCompareAndSwap": "not exercised"
+  },
+  "rollout": {
+    "percentage": 20,
+    "identities": 48,
+    "enabled": 11,
+    "anonymousDisabled": true,
+    "allDisabledAfterRollback": true,
+    "exactPreimageRestored": true,
+    "applicationBranchTestsAndWideningApproval": "not exercised"
+  }
+}

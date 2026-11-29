@@ -1,0 +1,50 @@
+x-flagsmith: &flagsmith
+  image: docker.flagsmith.com/flagsmith/flagsmith:2.295.2@sha256:48905c664152d8ae2c843ec9cee72ff197e7caff6e91b959bb851a235915ea35
+  environment:
+    DATABASE_URL: postgresql://postgres:disposable@postgres:5432/flagsmith
+    DJANGO_ALLOWED_HOSTS: 127.0.0.1,localhost
+    FLAGSMITH_DOMAIN: localhost:18329
+    DJANGO_SECRET_KEY: reviewer-study-loopback-only
+    WAREHOUSE_CREDENTIALS_SECRET: reviewer-study-warehouse-only
+    USE_POSTGRES_FOR_ANALYTICS: "true"
+    EXPERIMENTATION_ENABLED: "true"
+    ENABLE_TELEMETRY: "false"
+    FLAGSMITH_ON_FLAGSMITH_API_KEY: "${STUDY_FRONTEND_ENV:-}"
+    FLAGSMITH_ON_FLAGSMITH_API_URL: http://127.0.0.1:18329/api/v1/
+    TASK_RUN_METHOD: TASK_PROCESSOR
+
+services:
+  postgres:
+    image: postgres:16-alpine@sha256:57c72fd2a128e416c7fcc499958864df5301e940bca0a56f58fddf30ffc07777
+    environment:
+      POSTGRES_PASSWORD: disposable
+      POSTGRES_DB: flagsmith
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "flagsmith"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  migrate:
+    <<: *flagsmith
+    command: migrate
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  flagsmith:
+    <<: *flagsmith
+    command: serve
+    ports: ["127.0.0.1:18329:8000"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *flagsmith
+    command: run-task-processor
+    depends_on:
+      migrate:
+        condition: service_completed_successfully

@@ -1,0 +1,16 @@
+{
+  "name": "flagsmith-replay-track-04",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test demo/replay.test.mjs",
+    "demo": "node demo/live.mjs",
+    "test:release-review": "node --test demo/release-review/release-review.test.mjs",
+    "demo:reviewer": "node demo/reviewer/run.mjs",
+    "demo:reviewer:approval": "node demo/reviewer/run.mjs --human-demo"
+  },
+  "workspaces": [
+    "skills/flagsmith-replay",
+    "skills/flagsmith-release-review"
+  ]
+}

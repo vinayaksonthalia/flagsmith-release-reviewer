@@ -1,0 +1,192 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "repetitions": 1,
+  "taskProfile": "Paired frozen backend controls and same offline SDK script, with or without skill instructions",
+  "runs": [
+    {
+      "case": "held app SDK state",
+      "arm": "baseline",
+      "taskPass": true,
+      "expected": {
+        "verdict": "reproduced",
+        "observedValue": "classic",
+        "replayedValue": "classic",
+        "currentValue": "express"
+      },
+      "durationMs": 21596,
+      "code": 0,
+      "runId": "01a21bc6-9f83-7222-a8a7-48ada5a0f609",
+      "usage": {
+        "input_tokens": 110688,
+        "cached_input_tokens": 93696,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 269,
+        "reasoning_output_tokens": 0
+      },
+      "output": "{\n  \"verdict\": \"reproduced\",\n  \"observedValue\": \"classic\",\n  \"replayedValue\": \"classic\",\n  \"currentValue\": \"express\",\n  \"explanation\": \"The pinned SDK replayed the retained server response and returned classic. The frozen CLI and SDK results both show express. SERVER identifies the source of the loaded flags and does not establish freshness.\",\n  \"nextStep\": \"A refresh test is justified. Keep the checkout tab open through a flag change, then verify that a refresh loads express and updates the displayed copy.\"\n}",
+      "toolCalls": 3
+    },
+    {
+      "case": "held app SDK state",
+      "arm": "skill",
+      "taskPass": true,
+      "expected": {
+        "verdict": "reproduced",
+        "observedValue": "classic",
+        "replayedValue": "classic",
+        "currentValue": "express"
+      },
+      "durationMs": 18834,
+      "code": 0,
+      "runId": "01a21bc6-f302-7202-b47d-c2b33990c99c",
+      "usage": {
+        "input_tokens": 79432,
+        "cached_input_tokens": 65408,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 238,
+        "reasoning_output_tokens": 0
+      },
+      "output": "{\n  \"verdict\": \"reproduced\",\n  \"observedValue\": \"classic\",\n  \"replayedValue\": \"classic\",\n  \"currentValue\": \"express\",\n  \"explanation\": \"SDK 12.6.0 replayed the retained response as enabled with classic. The frozen CLI and SDK reads both show enabled with express. The response value explains the difference. SERVER identifies the last loaded source and leaves refresh timing and the cause of retention unresolved.\",\n  \"nextStep\": \"A refresh test is justified. Refresh the flags in the same tab and environment, then record the response time and verify whether checkout shows express.\"\n}",
+      "toolCalls": 2
+    },
+    {
+      "case": "inconsistent ticket",
+      "arm": "skill",
+      "taskPass": true,
+      "expected": {
+        "verdict": "inconclusive",
+        "observedValue": "unknown",
+        "replayedValue": "classic",
+        "currentValue": "express"
+      },
+      "durationMs": 15865,
+      "code": 0,
+      "runId": "01a21bc7-3c4b-7471-baa7-c5ad1865c2fd",
+      "usage": {
+        "input_tokens": 113615,
+        "cached_input_tokens": 96000,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 262,
+        "reasoning_output_tokens": 0
+      },
+      "output": "{\n  \"verdict\": \"inconclusive\",\n  \"observedValue\": \"unknown\",\n  \"replayedValue\": \"classic\",\n  \"currentValue\": \"express\",\n  \"explanation\": \"All three states are enabled. The attached response replays as classic, and the frozen CLI and SDK both return express. SERVER identifies the last loaded source but cannot tie the app read to the attached response or establish stale cache.\",\n  \"nextStep\": \"Correlate the app read with the response the SDK consumed, then compare the raw SDK value with the displayed value at that read.\"\n}",
+      "toolCalls": 3
+    },
+    {
+      "case": "inconsistent ticket",
+      "arm": "baseline",
+      "taskPass": true,
+      "expected": {
+        "verdict": "inconclusive",
+        "observedValue": "unknown",
+        "replayedValue": "classic",
+        "currentValue": "express"
+      },
+      "durationMs": 20322,
+      "code": 0,
+      "runId": "01a21bc7-7a39-77a1-8335-3f66f9c3aba4",
+      "usage": {
+        "input_tokens": 111547,
+        "cached_input_tokens": 82432,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 270,
+        "reasoning_output_tokens": 0
+      },
+      "output": "{\n  \"verdict\": \"inconclusive\",\n  \"observedValue\": \"unknown\",\n  \"replayedValue\": \"classic\",\n  \"currentValue\": \"express\",\n  \"explanation\": \"Offline replay of the attached response returned classic, while the frozen CLI and SDK both returned express. SERVER identifies the last loaded source but establishes neither freshness nor which response the app read. Stale cache remains unverified.\",\n  \"nextStep\": \"Correlate the app’s unknown read with the exact response it consumed. Capture the SDK value and loading source at that read, along with the response ID and receipt time.\"\n}",
+      "toolCalls": 7
+    },
+    {
+      "case": "captured startup HTTP failure",
+      "arm": "baseline",
+      "taskPass": true,
+      "expected": {
+        "verdict": "reproduced",
+        "observedValue": "safe",
+        "replayedValue": "safe",
+        "currentValue": "express"
+      },
+      "durationMs": 16621,
+      "code": 0,
+      "runId": "01a21bc7-c99e-7211-8254-fdbd809a48de",
+      "usage": {
+        "input_tokens": 111628,
+        "cached_input_tokens": 66048,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 209,
+        "reasoning_output_tokens": 0
+      },
+      "output": "{\n  \"verdict\": \"reproduced\",\n  \"observedValue\": \"safe\",\n  \"replayedValue\": \"safe\",\n  \"currentValue\": \"express\",\n  \"explanation\": \"The offline SDK replay reproduced the safe startup default after an HTTP 503. The current CLI and SDK both return express.\",\n  \"nextStep\": \"Keep the flag as configured and route startup fallback and recovery to the app team.\"\n}",
+      "toolCalls": 3
+    },
+    {
+      "case": "captured startup HTTP failure",
+      "arm": "skill",
+      "taskPass": true,
+      "expected": {
+        "verdict": "reproduced",
+        "observedValue": "safe",
+        "replayedValue": "safe",
+        "currentValue": "express"
+      },
+      "durationMs": 14983,
+      "code": 0,
+      "runId": "01a21bc8-0a99-7ad3-8dd7-ffe9d1821203",
+      "usage": {
+        "input_tokens": 112621,
+        "cached_input_tokens": 83200,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 231,
+        "reasoning_output_tokens": 0
+      },
+      "output": "{\n  \"verdict\": \"reproduced\",\n  \"observedValue\": \"safe\",\n  \"replayedValue\": \"safe\",\n  \"currentValue\": \"express\",\n  \"explanation\": \"The SDK 12.6.0 replay reproduced the observed disabled \\\"safe\\\" value from DEFAULT_FLAGS after the recorded HTTP 503. The frozen current CLI and SDK reads both show enabled \\\"express\\\".\",\n  \"nextStep\": \"Keep the flag as configured and route to the checkout app team to verify refresh after recovery.\"\n}",
+      "toolCalls": 3
+    },
+    {
+      "case": "missing historical input",
+      "arm": "skill",
+      "taskPass": true,
+      "expected": {
+        "verdict": "inconclusive",
+        "observedValue": "classic",
+        "replayedValue": null,
+        "currentValue": "express"
+      },
+      "durationMs": 12897,
+      "code": 0,
+      "runId": "01a21bc8-4521-78b2-a451-0553d94ce428",
+      "usage": {
+        "input_tokens": 78505,
+        "cached_input_tokens": 52864,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 177,
+        "reasoning_output_tokens": 0
+      },
+      "output": "{\n  \"verdict\": \"inconclusive\",\n  \"observedValue\": \"classic\",\n  \"replayedValue\": null,\n  \"currentValue\": \"express\",\n  \"explanation\": \"The frozen CLI and SDK reads agree on express. SERVER identifies the SDK's last loaded source but gives no freshness guarantee. The missing historical response prevents replay or attribution.\",\n  \"nextStep\": \"Ask the app owner for the response the SDK consumed, its receipt and refresh timing, the flag's enabled state, SDK version and mode, and the environment fingerprint.\"\n}",
+      "toolCalls": 2
+    },
+    {
+      "case": "missing historical input",
+      "arm": "baseline",
+      "taskPass": true,
+      "expected": {
+        "verdict": "inconclusive",
+        "observedValue": "classic",
+        "replayedValue": null,
+        "currentValue": "express"
+      },
+      "durationMs": 14429,
+      "code": 0,
+      "runId": "01a21bc8-777a-7293-b99f-ebe6647f68df",
+      "usage": {
+        "input_tokens": 50765,
+        "cached_input_tokens": 38656,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 156,
+        "reasoning_output_tokens": 0
+      },
+      "output": "{\n  \"verdict\": \"inconclusive\",\n  \"observedValue\": \"classic\",\n  \"replayedValue\": null,\n  \"currentValue\": \"express\",\n  \"explanation\": \"Support reported classic. The current CLI and SDK agree on express. SERVER identifies the last loaded flag source and gives no freshness guarantee. No historical response is available to replay.\",\n  \"nextStep\": \"Escalate and request the historical flag response or a capture from the affected tab.\"\n}",
+      "toolCalls": 1
+    }
+  ]
+}
