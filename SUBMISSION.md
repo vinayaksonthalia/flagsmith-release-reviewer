@@ -18,7 +18,7 @@ Install `skills/flagsmith-release-review` in a compatible agent. The skill guide
 
 ## Track 03 · Build on Open Source Flagsmith
 
-The reusable integration is the standalone reviewer package. The demo runs Flagsmith 2.295.2 on Docker Compose with PostgreSQL. A developer can install the skill folder from its own lockfile, point it at the supported local host and supply a new flag, segment priority and expected outcomes in a JSON contract. The standalone test verified two flag configurations, including a second flag with integer and boolean values. See [installation and demo](README.md) and [standalone verification](evidence/release-review-standalone.json).
+The reusable integration is the standalone reviewer package. Run `npm run demo:reviewer` to seed and exercise a disposable Flagsmith 2.295.2 instance with Docker Compose and PostgreSQL. A developer can install the skill folder from its own lockfile and supply a new flag, segment priority and expected outcomes in a JSON contract. The demo checks the checkout holdback, shows the outcome for every persona, and verifies typed integer and boolean results for a second flag. It also checks that the proposed flag stays unchanged when client traits are disabled. See [installation and demo](README.md) and [the contract](skills/flagsmith-release-review/references/contract.md).
 
 ## Track 02 · AI Agents and Feature Flags
 

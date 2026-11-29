@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { model, runCodex } from '../codex-run.mjs';
 import { approvalDemo } from './approval-demo.mjs';
+import { localDocker } from '../../skills/flagsmith-release-review/scripts/runtime.mjs';
 
 const run = promisify(execFile);
 const here = dirname(fileURLToPath(import.meta.url));
@@ -19,7 +20,9 @@ const port = process.env.TRACK04_REVIEW_PORT ?? '18317';
 assert.match(port, /^(?:18[3-9][0-9]{2}|19[0-9]{3})$/, 'Choose a disposable lab port from 18300 through 19999');
 const host = 'http://127.0.0.1:' + port;
 const project = port === '18317' ? 'track04-reviewer' : 'track04-reviewer-' + port;
-const compose = ['compose', '-p', project, '-f', join(here, 'compose.yml')];
+const docker = await localDocker();
+const compose = [...docker.args, 'compose', '-p', project, '-f', join(here, 'compose.yml')];
+const lab = (args, timeout) => run('docker', [...compose, ...args], { env: docker.env, timeout });
 const scratch = await mkdtemp(join(tmpdir(), 'track04-reviewer-run-'));
 const evidence = {};
 let ownsProject = false;
@@ -32,10 +35,10 @@ try {
     command = join(installed, 'scripts/review.mjs');
     evidence.standaloneInstall = true;
   }
-  const existing = await run('docker', [...compose, 'ps', '-a', '-q']);
+  const existing = await lab(['ps', '-a', '-q']);
   assert.equal(existing.stdout.trim(), '', 'Use an unused track04-reviewer Compose project');
   ownsProject = true;
-  await run('docker', [...compose, 'up', '-d'], { timeout: 90_000 });
+  await lab(['up', '-d'], 90_000);
   let healthy = false;
   for (let attempt = 0; attempt < 60 && !healthy; attempt += 1) {
     healthy = await fetch(host + '/health', { signal: AbortSignal.timeout(1000) })
@@ -43,7 +46,7 @@ try {
     if (!healthy) await new Promise(resolve => setTimeout(resolve, 1000));
   }
   assert.ok(healthy, 'Disposable Flagsmith failed health check');
-  const django = code => run('docker', [...compose, 'exec', '-T', 'flagsmith', 'python', 'manage.py', 'shell', '-c', code]);
+  const django = code => lab(['exec', '-T', 'flagsmith', 'python', 'manage.py', 'shell', '-c', code]);
   const seed = await django(await readFile(join(original, 'seed.py'), 'utf8'));
   const fixture = JSON.parse(seed.stdout.split('\n').find(line => line.startsWith('REPRO_FIXTURE ')).slice(14));
   const fixtureEnv = {
@@ -75,7 +78,7 @@ try {
     await writeFile(path, JSON.stringify(contract), { mode: 0o600 });
     const args = [command, mode, path, ...(approval ? ['--approve', approval] : [])];
     const invocation = await run(process.execPath, args, {
-      env: { PATH: process.env.PATH, ...fixtureEnv, ...extraEnv }, timeout: 90_000,
+      env: { PATH: process.env.PATH, DOCKER_HOST: docker.args[1], ...fixtureEnv, ...extraEnv }, timeout: 90_000,
     }).catch(error => {
       if (error.code !== 2) throw error;
       return error;
@@ -104,8 +107,11 @@ try {
   if (humanDemo) {
     const directory = join(scratch, 'human-agent');
     await mkdir(directory);
+    const evidencePath = process.env.TRACK04_APPROVAL_EVIDENCE ??
+      join(await mkdtemp(join(tmpdir(), 'flagsmith-approval-evidence-')), 'approval.json');
+    console.log('Approval evidence: ' + evidencePath);
     await approvalDemo({ directory, skill: join(skill, 'SKILL.md'),
-      evidencePath: process.env.TRACK04_APPROVAL_EVIDENCE ?? join(root, 'evidence/release-human-gate.json'),
+      evidencePath,
       contract, corrected, check,
       before: initialState, readCurrent: () => api(path), beforeIdentities,
       identityCount: async () => (await api(envPath + 'identities/')).count,
@@ -118,6 +124,9 @@ try {
     assert.equal(hold.violations[0].projected.value, 'pilot');
     const ready = await check('review', corrected);
     assert.equal(ready.decision, 'ready-for-human-review');
+    assert.deepEqual(ready.personaResults.map(({ persona, projected }) => [persona, projected]),
+      corrected.personas.map(({ id, expected }) => [id, expected]));
+    assert.equal(ready.personaResults[1].before.value, 'holdback');
     const { priority, ...omitted } = contract.overrides[0];
     assert.equal((await check('review', { ...contract, overrides: [omitted] })).reason, 'explicit-priority-required');
     const positive = { ...corrected.overrides[0], variants: [{ id: fixture.variants.express, weight: 20 }] };
@@ -166,6 +175,16 @@ try {
 
     assert.equal((await check('apply', corrected, ready.approval, { FLAGSMITH_REVIEW_DISPOSABLE_CONTAINER: '' })).reason,
       'disposable-container-required');
+    assert.equal((await check('apply', corrected, ready.approval, { DOCKER_HOST: 'tcp://127.0.0.1:9' })).reason,
+      'local-docker-socket-required');
+    const clientTraits = value => django('from environments.models import Environment; ' +
+      'Environment.objects.filter(id=' + env.id + ').update(allow_client_traits=' + value + ')');
+    await clientTraits('False');
+    const traitsDisabled = await check('review', corrected);
+    assert.deepEqual(traitsDisabled, { decision: 'unsupported', reason: 'client-traits-required' });
+    assert.deepEqual(await check('apply', corrected, ready.approval), traitsDisabled);
+    assert.deepEqual(await api(path), initialState);
+    await clientTraits('True');
     const ownerDefault = { type: 'string', value: 'owner-edit' };
     await api(path, 'PATCH', { environment_default: { value: ownerDefault } });
     const ownerState = await api(path);
@@ -190,6 +209,7 @@ try {
     assert.equal(appliedState.segment_overrides.find(row => row.segment.id === fixture.segments.pilot).priority, 8);
     assert.equal((await api(envPath + 'identities/')).count, beforeIdentities);
     evidence.holdback = { hold, corrected: redact(ready), stale, changeRequests: 'held', applied,
+      nonLocalDocker: 'refused', clientTraitsDisabled: 'refused-before-write',
       ownerDefaultPreserved: true, previewStateUnchanged: true, newIdentitiesPersisted: 0 };
 
     const secondSeed = await django('from features.models import Feature; f=Feature.objects.create(name="banner_mode", ' +
@@ -219,5 +239,5 @@ try {
   }
 } finally {
   await rm(scratch, { recursive: true, force: true });
-  if (ownsProject) await run('docker', [...compose, 'down', '--volumes'], { timeout: 60_000 });
+  if (ownsProject) await lab(['down', '--volumes'], 60_000);
 }

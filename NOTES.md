@@ -132,7 +132,7 @@ The alternate-port run installed from the skill folder's own lockfile and verifi
 
 The optional controlled baseline receives the same read-only tools and task with the skill instructions omitted. It runs after the reviewer and covers only the pre-approval task. Compare its result and native timing to the matching review turn only. Keep the human pause, controller apply, follow-up turn and any separately recorded clips out of that comparison.
 
-The approval demo reached the real operator pause in Codex session `01a21d08-b7ce-7b32-93ba-7f31a0648729`. The agent held priority 0, marked priority 8 ready, and made no shell calls. The controller verified that the flag and identity count stayed unchanged. It received no human response before timeout, recorded approval as pending with no apply receipt, and removed the lab. Same-session resume was smoke-tested separately. The human-approved combined run remains pending.
+The initial approval demo reached the operator pause in Codex session `01a21d08-b7ce-7b32-93ba-7f31a0648729`. It timed out without approval, left the flag and identity count unchanged, and removed the lab. A subsequent run completed approval, apply, and same-session receipt review. [Completed run](evidence/release-submission-run.json)
 
 | Matched review-only arm | Correct decisions | Native input + output | Wall time |
 | --- | --- | ---: | ---: |

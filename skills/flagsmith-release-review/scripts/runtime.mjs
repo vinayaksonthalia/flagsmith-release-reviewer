@@ -58,6 +58,22 @@ function nativeCli() {
   return join(dirname(module), platform === 'windows' ? 'flagsmith.exe' : 'flagsmith');
 }
 
+export async function localDocker() {
+  const { DOCKER_HOST: host, DOCKER_CONTEXT: context, ...env } = process.env;
+  let endpoint = host;
+  try {
+    if (context || !endpoint) {
+      const name = context || (await run('docker', ['context', 'show'], { env })).trim();
+      endpoint = (await run('docker', ['context', 'inspect', '--format', '{{.Endpoints.docker.Host}}', name],
+        { env })).trim();
+    }
+  } catch {
+    throw new ReviewError('docker-context-unavailable');
+  }
+  requireThat(/^unix:\/\/\/[^\r\n]+$/.test(endpoint), 'local-docker-socket-required');
+  return { args: ['--host', endpoint], env };
+}
+
 async function bounded(response) {
   const reader = response.body.getReader();
   let size = 0;
@@ -142,9 +158,11 @@ export async function createRuntime(config) {
     }
   }
 
+  let docker;
   async function dockerInspection(args) {
+    docker ??= await localDocker();
     try {
-      return JSON.parse(await run('docker', args));
+      return JSON.parse(await run('docker', [...docker.args, ...args], { env: docker.env }));
     } catch {
       throw new ReviewError('pinned-docker-runtime-unavailable');
     }
@@ -160,8 +178,9 @@ export async function createRuntime(config) {
   async function offline(payload) {
     const localImageId = await pinnedImage();
     const code = await readFile(new URL('./evaluate.py', import.meta.url), 'utf8');
-    const stdout = await run('docker', ['run', '--rm', '--pull', 'never', '--network', 'none', '-i',
-      '--entrypoint', 'python', localImageId, '-c', code], { input: JSON.stringify(payload), timeout: 45_000 });
+    const stdout = await run('docker', [...docker.args, 'run', '--rm', '--pull', 'never', '--network', 'none', '-i',
+      '--entrypoint', 'python', localImageId, '-c', code],
+    { env: docker.env, input: JSON.stringify(payload), timeout: 45_000 });
     return JSON.parse(stdout);
   }
 

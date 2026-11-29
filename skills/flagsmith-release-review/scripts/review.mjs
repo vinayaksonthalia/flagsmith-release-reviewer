@@ -85,6 +85,8 @@ async function inspect(runtime, contract) {
   requireThat(environment.use_v2_feature_versioning === false &&
     environment.use_identity_composite_key_for_hashing === true &&
     environment.hide_sensitive_data === false && !environment.is_creating, 'unsupported-environment-settings');
+  const usesTraits = contract.personas.some(persona => Object.keys(persona.traits).length > 0);
+  requireThat(!usesTraits || environment.allow_client_traits === true, 'client-traits-required');
   for (const change of contract.overrides) {
     const segment = await api('api/v1/projects/' + contract.projectId + '/segments/' + change.segment.id + '/');
     requireThat(segment.id === change.segment.id, 'segment-not-in-project');
@@ -104,22 +106,22 @@ async function inspect(runtime, contract) {
   requireThat(!evaluated.unsupported && Array.isArray(evaluated.before) && Array.isArray(evaluated.projected) &&
     evaluated.before.length === contract.personas.length && evaluated.projected.length === contract.personas.length,
     evaluated.unsupported ?? 'offline-evaluation-failed');
-  const violations = contract.personas.flatMap((persona, index) =>
-    isDeepStrictEqual(persona.expected, evaluated.projected[index]) ? [] : [{
-      persona: persona.id, role: persona.role, before: evaluated.before[index],
-      projected: evaluated.projected[index], expected: persona.expected,
-    }]);
+  const personaResults = contract.personas.map((persona, index) => ({
+    persona: persona.id, role: persona.role, before: evaluated.before[index],
+    projected: evaluated.projected[index], expected: persona.expected,
+  }));
+  const violations = personaResults.filter(row => !isDeepStrictEqual(row.expected, row.projected));
   const approval = digest({ ruleVersion: 1, origin: runtime.origin, key, contract, before, doc: stableDocument(doc),
-    changeRequests: environment.minimum_change_request_approvals });
+    allowClientTraits: environment.allow_client_traits, changeRequests: environment.minimum_change_request_approvals });
   const gate = environment.minimum_change_request_approvals !== null;
   return {
-    path, envPath, before, approval, violations, gate,
+    path, envPath, before, approval, violations, gate, usesTraits,
     summary: {
       decision: violations.length || gate ? 'hold' : 'ready-for-human-review',
       ...(gate && { reason: 'native-change-request-required' }),
       flag: contract.flag, environmentId: contract.environmentId,
       proposedPriorities: contract.overrides.map(row => [row.segment.id, row.priority]),
-      checked: contract.personas.length, violations, evidence: 'offline-persona-preview',
+      checked: contract.personas.length, personaResults, violations, evidence: 'offline-persona-preview',
       ...(violations.length === 0 && !gate && { approval }),
     },
   };
@@ -134,6 +136,7 @@ async function apply(runtime, contract, prepared, approval) {
   requireThat(environment.api_key === runtime.key && environment.id === contract.environmentId &&
     environment.project === contract.projectId && environment.minimum_change_request_approvals === null,
     'environment-or-approval-policy-changed');
+  requireThat(!prepared.usesTraits || environment.allow_client_traits === true, 'client-traits-required');
   const current = await runtime.api(prepared.path);
   requireThat(isDeepStrictEqual(current, prepared.before), 'flag-state-changed-before-apply');
 
