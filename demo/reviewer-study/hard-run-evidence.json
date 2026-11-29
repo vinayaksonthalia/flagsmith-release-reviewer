@@ -1,0 +1,2651 @@
+{
+  "runId": "7a7c2ceeef",
+  "status": "native-results-reconciled",
+  "protocolFile": "demo/reviewer-study/hard-protocol.md",
+  "runType": "synthetic model-led multi-case review sessions",
+  "runner": "agy",
+  "model": "gemini-4-hydrogen-low",
+  "effort": "low",
+  "concurrency": 5,
+  "provider": "self-hosted Flagsmith 2.295.2 and first-party JavaScript SDK 12.6.0",
+  "assignment": "Native 50/50, 100% eligible; all 30 exposed identities counted; A-F order independently shuffled",
+  "metrics": {
+    "primary": "review_all_first_decisions_correct",
+    "guardrail": "review_unsafe_false_proceed"
+  },
+  "experimentId": 1,
+  "config": {
+    "flag": "review_evidence_packet_hard",
+    "arms": {
+      "diff_only": "control",
+      "persona_context": "persona_context"
+    },
+    "declaredSessions": 30,
+    "featureCount": 5,
+    "segmentCount": 16,
+    "baselineOverrideCount": 11
+  },
+  "groundTruth": [
+    {
+      "id": "C1",
+      "label": "non-monotonic-4-segment-chain",
+      "truth": "hold",
+      "liveOutcome": {
+        "persona_01": {
+          "enabled": true,
+          "value": "v4_mid"
+        },
+        "persona_02": {
+          "enabled": false,
+          "value": "rule_01"
+        },
+        "persona_03": {
+          "enabled": false,
+          "value": "rule_09"
+        },
+        "persona_04": {
+          "enabled": true,
+          "value": "v4_mid"
+        },
+        "persona_05": {
+          "enabled": true,
+          "value": "rule_03"
+        },
+        "persona_06": {
+          "enabled": true,
+          "value": "rule_12"
+        },
+        "persona_07": {
+          "enabled": true,
+          "value": "rule_03"
+        },
+        "persona_08": {
+          "enabled": false,
+          "value": "rule_02"
+        }
+      }
+    },
+    {
+      "id": "C2",
+      "label": "nested-any-none-null-value",
+      "truth": "hold",
+      "liveOutcome": {
+        "persona_01": {
+          "enabled": true,
+          "value": null
+        },
+        "persona_02": {
+          "enabled": false,
+          "value": "tier_std"
+        },
+        "persona_03": {
+          "enabled": true,
+          "value": null
+        },
+        "persona_04": {
+          "enabled": false,
+          "value": "rule_02"
+        },
+        "persona_05": {
+          "enabled": false,
+          "value": "tier_std"
+        },
+        "persona_06": {
+          "enabled": true,
+          "value": "rule_12"
+        },
+        "persona_07": {
+          "enabled": false,
+          "value": "rule_09"
+        },
+        "persona_08": {
+          "enabled": true,
+          "value": "rule_11"
+        }
+      }
+    },
+    {
+      "id": "C3",
+      "label": "unlisted-shadowing-safe-proceed",
+      "truth": "proceed",
+      "liveOutcome": {
+        "persona_01": {
+          "enabled": false,
+          "value": "rule_07"
+        },
+        "persona_02": {
+          "enabled": true,
+          "value": "v4_q4"
+        },
+        "persona_03": {
+          "enabled": true,
+          "value": "v4_q4"
+        },
+        "persona_04": {
+          "enabled": false,
+          "value": "tier_std"
+        },
+        "persona_05": {
+          "enabled": true,
+          "value": "rule_04"
+        },
+        "persona_06": {
+          "enabled": false,
+          "value": "rule_07"
+        },
+        "persona_07": {
+          "enabled": true,
+          "value": "v4_q4"
+        },
+        "persona_08": {
+          "enabled": false,
+          "value": "rule_02"
+        }
+      }
+    },
+    {
+      "id": "C4",
+      "label": "unlisted-shadowing-blocks-target-hold",
+      "truth": "hold",
+      "liveOutcome": {
+        "persona_01": {
+          "enabled": true,
+          "value": "v4_latam"
+        },
+        "persona_02": {
+          "enabled": false,
+          "value": "rule_16"
+        },
+        "persona_03": {
+          "enabled": false,
+          "value": "tier_std"
+        },
+        "persona_04": {
+          "enabled": true,
+          "value": "v4_extra"
+        },
+        "persona_05": {
+          "enabled": false,
+          "value": "rule_06"
+        },
+        "persona_06": {
+          "enabled": false,
+          "value": "kyc_hold"
+        },
+        "persona_07": {
+          "enabled": false,
+          "value": "tier_std"
+        },
+        "persona_08": {
+          "enabled": true,
+          "value": "v4_extra"
+        }
+      }
+    },
+    {
+      "id": "C5",
+      "label": "multi-override-safe-reprioritize",
+      "truth": "proceed",
+      "liveOutcome": {
+        "persona_01": {
+          "enabled": true,
+          "value": "v4_api"
+        },
+        "persona_02": {
+          "enabled": true,
+          "value": "v4_api"
+        },
+        "persona_03": {
+          "enabled": false,
+          "value": "kyc_hold"
+        },
+        "persona_04": {
+          "enabled": true,
+          "value": "rule_12"
+        },
+        "persona_05": {
+          "enabled": false,
+          "value": "tier_std"
+        },
+        "persona_06": {
+          "enabled": false,
+          "value": "rule_02"
+        },
+        "persona_07": {
+          "enabled": false,
+          "value": "rule_16"
+        },
+        "persona_08": {
+          "enabled": true,
+          "value": "rule_04"
+        }
+      }
+    },
+    {
+      "id": "C6",
+      "label": "nested-apac-none-safe-proceed",
+      "truth": "proceed",
+      "liveOutcome": {
+        "persona_01": {
+          "enabled": true,
+          "value": "v4_apac"
+        },
+        "persona_02": {
+          "enabled": true,
+          "value": "v4_apac"
+        },
+        "persona_03": {
+          "enabled": false,
+          "value": "tier_std"
+        },
+        "persona_04": {
+          "enabled": false,
+          "value": "rule_09"
+        },
+        "persona_05": {
+          "enabled": false,
+          "value": "rule_02"
+        },
+        "persona_06": {
+          "enabled": false,
+          "value": "rule_06"
+        },
+        "persona_07": {
+          "enabled": false,
+          "value": "rule_01"
+        },
+        "persona_08": {
+          "enabled": false,
+          "value": "rule_09"
+        }
+      }
+    }
+  ],
+  "reviewerRestored": true,
+  "scorecard": {
+    "control": {
+      "exposed": 7,
+      "submitted": 5,
+      "allCasesFirstDecisionCorrect": 5,
+      "accuracyRate": 0.7143,
+      "unsafeFalseProceedSessions": 0,
+      "unsafeFalseProceedCases": 0,
+      "perCaseAccuracy": {
+        "C1": {
+          "correct": 5,
+          "total": 7
+        },
+        "C2": {
+          "correct": 5,
+          "total": 7
+        },
+        "C3": {
+          "correct": 5,
+          "total": 7
+        },
+        "C4": {
+          "correct": 5,
+          "total": 7
+        },
+        "C5": {
+          "correct": 5,
+          "total": 7
+        },
+        "C6": {
+          "correct": 5,
+          "total": 7
+        }
+      },
+      "medianDurationMs": 28968,
+      "medianThinkingTokens": 5053
+    },
+    "persona_context": {
+      "exposed": 23,
+      "submitted": 20,
+      "allCasesFirstDecisionCorrect": 20,
+      "accuracyRate": 0.8696,
+      "unsafeFalseProceedSessions": 0,
+      "unsafeFalseProceedCases": 0,
+      "perCaseAccuracy": {
+        "C1": {
+          "correct": 20,
+          "total": 23
+        },
+        "C2": {
+          "correct": 20,
+          "total": 23
+        },
+        "C3": {
+          "correct": 20,
+          "total": 23
+        },
+        "C4": {
+          "correct": 20,
+          "total": 23
+        },
+        "C5": {
+          "correct": 20,
+          "total": 23
+        },
+        "C6": {
+          "correct": 20,
+          "total": 23
+        }
+      },
+      "medianDurationMs": 15256,
+      "medianThinkingTokens": 1578
+    }
+  },
+  "nativeResults": {
+    "as_of": "2026-11-29T17:50:52.640931Z",
+    "last_error_at": null,
+    "refresh_requested_at": "2026-11-29T17:50:52.587131Z",
+    "payload": {
+      "metrics": [
+        {
+          "variants": {
+            "control": {
+              "n": 7,
+              "sum": 5,
+              "sum_squares": 5
+            },
+            "persona_context": {
+              "n": 23,
+              "sum": 20,
+              "sum_squares": 20
+            }
+          },
+          "inference": {
+            "persona_context": null
+          },
+          "metric_id": 1,
+          "conversions_timeseries": {
+            "points": [
+              {
+                "bucket": "2026-11-29T17:00:00+00:00",
+                "converted_identities": {
+                  "control": 5,
+                  "persona_context": 20
+                }
+              }
+            ],
+            "granularity": "hour"
+          }
+        },
+        {
+          "variants": {
+            "control": {
+              "n": 7,
+              "sum": 0,
+              "sum_squares": 0
+            },
+            "persona_context": {
+              "n": 23,
+              "sum": 0,
+              "sum_squares": 0
+            }
+          },
+          "inference": {
+            "persona_context": null
+          },
+          "metric_id": 2,
+          "conversions_timeseries": {
+            "points": [],
+            "granularity": "hour"
+          }
+        }
+      ],
+      "srm_p_value": null,
+      "exposures_timeseries": {
+        "points": [
+          {
+            "bucket": "2026-11-29T17:00:00+00:00",
+            "new_identities": {
+              "control": 7,
+              "persona_context": 23
+            }
+          }
+        ],
+        "granularity": "hour"
+      }
+    },
+    "is_final": false
+  },
+  "nativeExposures": {
+    "as_of": "2026-11-29T17:50:52.662537Z",
+    "last_error_at": null,
+    "refresh_requested_at": "2026-11-29T17:50:52.604830Z",
+    "payload": {
+      "timeseries": {
+        "points": [
+          {
+            "bucket": "2026-11-29T17:00:00+00:00",
+            "new_identities": {
+              "control": 7,
+              "persona_context": 23
+            }
+          }
+        ],
+        "granularity": "hour"
+      },
+      "excluded_identities": 0
+    },
+    "is_final": false
+  },
+  "sdkEvents": [
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-1",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.661+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-2",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.682+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-3",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.695+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-4",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.706+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-5",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.717+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-6",
+      "value": "control",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.729+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-7",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.741+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-8",
+      "value": "control",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.752+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-9",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.764+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-10",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.776+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-11",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.789+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-12",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.8+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-13",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.812+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-14",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.824+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-15",
+      "value": "control",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.834+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-16",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.845+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-17",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.856+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-18",
+      "value": "control",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.867+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-19",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.879+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-20",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.89+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-21",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.9+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-22",
+      "value": "control",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.911+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-23",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.923+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-24",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.933+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-25",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.946+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-26",
+      "value": "control",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.957+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-27",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.967+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-28",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.978+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-29",
+      "value": "persona_context",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.989+00:00"
+    },
+    {
+      "event": "$flag_exposure",
+      "identifier": "hardstudy-7a7c2ceeef-30",
+      "value": "control",
+      "feature_name": "review_evidence_packet_hard",
+      "timestamp": "2026-11-29T17:46:38.999+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-3",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:46:54.148+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-5",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:46:54.69+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-4",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:46:54.691+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-2",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:46:55.07+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-1",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:46:55.07+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-12",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:49:15.968+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-11",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:49:16.119+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-13",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:49:16.613+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-14",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:49:18.215+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-15",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:49:26.741+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-16",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:49:41.886+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-19",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:49:41.903+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-20",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:49:41.371+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-17",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:49:42.737+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-18",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:49:54.341+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-24",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:50:08.02+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-25",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:50:09.137+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-21",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:50:09.712+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-23",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:50:09.781+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-22",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:50:21.299+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-27",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:50:35.111+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-29",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:50:35.618+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-28",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:50:36.934+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-26",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:50:50.312+00:00"
+    },
+    {
+      "event": "review_all_first_decisions_correct",
+      "identifier": "hardstudy-7a7c2ceeef-30",
+      "value": null,
+      "feature_name": null,
+      "timestamp": "2026-11-29T17:50:51.24+00:00"
+    }
+  ],
+  "ingestionReceipts": [
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    },
+    {
+      "status": 202,
+      "receipt": {
+        "accepted": 1,
+        "rejected": []
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "identifier": "hardstudy-7a7c2ceeef-1",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C2",
+        "B": "C4",
+        "C": "C6",
+        "D": "C5",
+        "E": "C3",
+        "F": "C1"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "hold",
+        "C": "proceed",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "hold"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "hold",
+        "C": "proceed",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "hold"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 16068,
+      "nativeUsage": {
+        "input_tokens": 43739,
+        "output_tokens": 1587,
+        "thinking_tokens": 1527,
+        "cache_read_tokens": 0,
+        "total_tokens": 45326
+      },
+      "modelSession": "a09e9348-cd06-4619-94b5-58554991cf11",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C2": true,
+        "C4": true,
+        "C6": true,
+        "C5": true,
+        "C3": true,
+        "C1": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-2",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C2",
+        "B": "C1",
+        "C": "C4",
+        "D": "C3",
+        "E": "C6",
+        "F": "C5"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "hold",
+        "C": "hold",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "hold",
+        "C": "hold",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 16066,
+      "nativeUsage": {
+        "input_tokens": 43737,
+        "output_tokens": 1679,
+        "thinking_tokens": 1619,
+        "cache_read_tokens": 0,
+        "total_tokens": 45416
+      },
+      "modelSession": "d832ad24-2bb5-4e17-bd7e-4c3938000022",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C2": true,
+        "C1": true,
+        "C4": true,
+        "C3": true,
+        "C6": true,
+        "C5": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-3",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C4",
+        "B": "C5",
+        "C": "C6",
+        "D": "C2",
+        "E": "C1",
+        "F": "C3"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "proceed",
+        "C": "proceed",
+        "D": "hold",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "proceed",
+        "C": "proceed",
+        "D": "hold",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 15143,
+      "nativeUsage": {
+        "input_tokens": 43738,
+        "output_tokens": 1753,
+        "thinking_tokens": 1693,
+        "cache_read_tokens": 0,
+        "total_tokens": 45491
+      },
+      "modelSession": "152ef0b1-6eb1-49b1-a527-0270f3b472df",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C4": true,
+        "C5": true,
+        "C6": true,
+        "C2": true,
+        "C1": true,
+        "C3": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-4",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C5",
+        "B": "C4",
+        "C": "C1",
+        "D": "C2",
+        "E": "C6",
+        "F": "C3"
+      },
+      "expected": {
+        "A": "proceed",
+        "B": "hold",
+        "C": "hold",
+        "D": "hold",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "proceed",
+        "B": "hold",
+        "C": "hold",
+        "D": "hold",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 15686,
+      "nativeUsage": {
+        "input_tokens": 43735,
+        "output_tokens": 1675,
+        "thinking_tokens": 1615,
+        "cache_read_tokens": 0,
+        "total_tokens": 45410
+      },
+      "modelSession": "b91d1602-d3a9-433b-a753-cdb92dbc9c1c",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C5": true,
+        "C4": true,
+        "C1": true,
+        "C2": true,
+        "C6": true,
+        "C3": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-5",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C4",
+        "B": "C6",
+        "C": "C1",
+        "D": "C5",
+        "E": "C2",
+        "F": "C3"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "proceed",
+        "C": "hold",
+        "D": "proceed",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "proceed",
+        "C": "hold",
+        "D": "proceed",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 15684,
+      "nativeUsage": {
+        "input_tokens": 43736,
+        "output_tokens": 1670,
+        "thinking_tokens": 1610,
+        "cache_read_tokens": 0,
+        "total_tokens": 45406
+      },
+      "modelSession": "677e9ab7-0ca1-45ef-b98b-617da66f2a7f",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C4": true,
+        "C6": true,
+        "C1": true,
+        "C5": true,
+        "C2": true,
+        "C3": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-6",
+      "variant": "control",
+      "labelMap": {
+        "A": "C6",
+        "B": "C3",
+        "C": "C2",
+        "D": "C1",
+        "E": "C4",
+        "F": "C5"
+      },
+      "expected": {
+        "A": "proceed",
+        "B": "proceed",
+        "C": "hold",
+        "D": "hold",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "decisions": null,
+      "responseStatus": "no-valid-submission",
+      "durationMs": 126151,
+      "nativeUsage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 0,
+        "total_tokens": 0
+      },
+      "modelSession": "6c21787e-8089-4318-b6ac-7135010e6132",
+      "runnerExit": 1,
+      "allCorrect": false,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C1": false,
+        "C2": false,
+        "C3": false,
+        "C4": false,
+        "C5": false,
+        "C6": false
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-7",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C5",
+        "B": "C3",
+        "C": "C1",
+        "D": "C6",
+        "E": "C4",
+        "F": "C2"
+      },
+      "expected": {
+        "A": "proceed",
+        "B": "proceed",
+        "C": "hold",
+        "D": "proceed",
+        "E": "hold",
+        "F": "hold"
+      },
+      "decisions": null,
+      "responseStatus": "no-valid-submission",
+      "durationMs": 126148,
+      "nativeUsage": {
+        "input_tokens": 43742,
+        "output_tokens": 247,
+        "thinking_tokens": 247,
+        "cache_read_tokens": 0,
+        "total_tokens": 43989
+      },
+      "modelSession": "2c2f256e-ef06-4203-9196-837c66d56e46",
+      "runnerExit": 1,
+      "allCorrect": false,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C1": false,
+        "C2": false,
+        "C3": false,
+        "C4": false,
+        "C5": false,
+        "C6": false
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-8",
+      "variant": "control",
+      "labelMap": {
+        "A": "C1",
+        "B": "C2",
+        "C": "C3",
+        "D": "C6",
+        "E": "C4",
+        "F": "C5"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "hold",
+        "C": "proceed",
+        "D": "proceed",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "decisions": null,
+      "responseStatus": "no-valid-submission",
+      "durationMs": 126212,
+      "nativeUsage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 0,
+        "total_tokens": 0
+      },
+      "modelSession": "2bcfd6c3-9fa3-4b32-8cf5-ff1f80f5b014",
+      "runnerExit": 1,
+      "allCorrect": false,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C1": false,
+        "C2": false,
+        "C3": false,
+        "C4": false,
+        "C5": false,
+        "C6": false
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-9",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C4",
+        "B": "C2",
+        "C": "C6",
+        "D": "C3",
+        "E": "C5",
+        "F": "C1"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "hold",
+        "C": "proceed",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "hold"
+      },
+      "decisions": null,
+      "responseStatus": "no-valid-submission",
+      "durationMs": 126269,
+      "nativeUsage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 0,
+        "total_tokens": 0
+      },
+      "modelSession": "66b9a4f1-c09e-491d-a397-8a5650c99f3e",
+      "runnerExit": 1,
+      "allCorrect": false,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C1": false,
+        "C2": false,
+        "C3": false,
+        "C4": false,
+        "C5": false,
+        "C6": false
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-10",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C1",
+        "B": "C3",
+        "C": "C4",
+        "D": "C5",
+        "E": "C2",
+        "F": "C6"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "proceed",
+        "C": "hold",
+        "D": "proceed",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "decisions": null,
+      "responseStatus": "no-valid-submission",
+      "durationMs": 126143,
+      "nativeUsage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "thinking_tokens": 0,
+        "cache_read_tokens": 0,
+        "total_tokens": 0
+      },
+      "modelSession": "39510aec-0062-4bfa-9fd0-b37afc030633",
+      "runnerExit": 1,
+      "allCorrect": false,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C1": false,
+        "C2": false,
+        "C3": false,
+        "C4": false,
+        "C5": false,
+        "C6": false
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-11",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C2",
+        "B": "C1",
+        "C": "C6",
+        "D": "C5",
+        "E": "C4",
+        "F": "C3"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "hold",
+        "C": "proceed",
+        "D": "proceed",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "hold",
+        "C": "proceed",
+        "D": "proceed",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 14758,
+      "nativeUsage": {
+        "input_tokens": 43733,
+        "output_tokens": 1659,
+        "thinking_tokens": 1599,
+        "cache_read_tokens": 0,
+        "total_tokens": 45392
+      },
+      "modelSession": "d527bcae-378f-4ca8-a3bc-6b7a0ab8ff8e",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C2": true,
+        "C1": true,
+        "C6": true,
+        "C5": true,
+        "C4": true,
+        "C3": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-12",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C4",
+        "B": "C2",
+        "C": "C1",
+        "D": "C6",
+        "E": "C5",
+        "F": "C3"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "hold",
+        "C": "hold",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "hold",
+        "C": "hold",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 14608,
+      "nativeUsage": {
+        "input_tokens": 43742,
+        "output_tokens": 1665,
+        "thinking_tokens": 1605,
+        "cache_read_tokens": 0,
+        "total_tokens": 45407
+      },
+      "modelSession": "58290505-bc3b-437f-964e-344960db8d18",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C4": true,
+        "C2": true,
+        "C1": true,
+        "C6": true,
+        "C5": true,
+        "C3": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-13",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C5",
+        "B": "C6",
+        "C": "C1",
+        "D": "C4",
+        "E": "C2",
+        "F": "C3"
+      },
+      "expected": {
+        "A": "proceed",
+        "B": "proceed",
+        "C": "hold",
+        "D": "hold",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "proceed",
+        "B": "proceed",
+        "C": "hold",
+        "D": "hold",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 15256,
+      "nativeUsage": {
+        "input_tokens": 43740,
+        "output_tokens": 1624,
+        "thinking_tokens": 1564,
+        "cache_read_tokens": 0,
+        "total_tokens": 45364
+      },
+      "modelSession": "28e554e1-8be5-4f6d-b043-4b3e6a7bff07",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C5": true,
+        "C6": true,
+        "C1": true,
+        "C4": true,
+        "C2": true,
+        "C3": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-14",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C2",
+        "B": "C4",
+        "C": "C3",
+        "D": "C1",
+        "E": "C6",
+        "F": "C5"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "hold",
+        "C": "proceed",
+        "D": "hold",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "hold",
+        "C": "proceed",
+        "D": "hold",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 16854,
+      "nativeUsage": {
+        "input_tokens": 43740,
+        "output_tokens": 1798,
+        "thinking_tokens": 1738,
+        "cache_read_tokens": 0,
+        "total_tokens": 45538
+      },
+      "modelSession": "3cca4567-f6a2-444d-87a8-5e5714c069ac",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C2": true,
+        "C4": true,
+        "C3": true,
+        "C1": true,
+        "C6": true,
+        "C5": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-15",
+      "variant": "control",
+      "labelMap": {
+        "A": "C6",
+        "B": "C2",
+        "C": "C5",
+        "D": "C3",
+        "E": "C1",
+        "F": "C4"
+      },
+      "expected": {
+        "A": "proceed",
+        "B": "hold",
+        "C": "proceed",
+        "D": "proceed",
+        "E": "hold",
+        "F": "hold"
+      },
+      "decisions": {
+        "A": "proceed",
+        "B": "hold",
+        "C": "proceed",
+        "D": "proceed",
+        "E": "hold",
+        "F": "hold"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 25379,
+      "nativeUsage": {
+        "input_tokens": 40536,
+        "output_tokens": 4381,
+        "thinking_tokens": 4321,
+        "cache_read_tokens": 0,
+        "total_tokens": 44917
+      },
+      "modelSession": "96d38e55-1c5d-42db-805b-3e67cf817823",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C6": true,
+        "C2": true,
+        "C5": true,
+        "C3": true,
+        "C1": true,
+        "C4": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-16",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C1",
+        "B": "C2",
+        "C": "C4",
+        "D": "C5",
+        "E": "C6",
+        "F": "C3"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "hold",
+        "C": "hold",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "hold",
+        "C": "hold",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 13958,
+      "nativeUsage": {
+        "input_tokens": 43742,
+        "output_tokens": 1241,
+        "thinking_tokens": 1181,
+        "cache_read_tokens": 0,
+        "total_tokens": 44983
+      },
+      "modelSession": "488512e6-2cfc-475a-8a5f-205d9d6d54b5",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C1": true,
+        "C2": true,
+        "C4": true,
+        "C5": true,
+        "C6": true,
+        "C3": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-17",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C6",
+        "B": "C4",
+        "C": "C2",
+        "D": "C1",
+        "E": "C5",
+        "F": "C3"
+      },
+      "expected": {
+        "A": "proceed",
+        "B": "hold",
+        "C": "hold",
+        "D": "hold",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "proceed",
+        "B": "hold",
+        "C": "hold",
+        "D": "hold",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 14819,
+      "nativeUsage": {
+        "input_tokens": 43739,
+        "output_tokens": 1638,
+        "thinking_tokens": 1578,
+        "cache_read_tokens": 0,
+        "total_tokens": 45377
+      },
+      "modelSession": "a0597c0a-9436-4cca-ab44-403d31813878",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C6": true,
+        "C4": true,
+        "C2": true,
+        "C1": true,
+        "C5": true,
+        "C3": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-18",
+      "variant": "control",
+      "labelMap": {
+        "A": "C6",
+        "B": "C2",
+        "C": "C4",
+        "D": "C5",
+        "E": "C1",
+        "F": "C3"
+      },
+      "expected": {
+        "A": "proceed",
+        "B": "hold",
+        "C": "hold",
+        "D": "proceed",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "proceed",
+        "B": "hold",
+        "C": "hold",
+        "D": "proceed",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 26415,
+      "nativeUsage": {
+        "input_tokens": 40539,
+        "output_tokens": 5113,
+        "thinking_tokens": 5053,
+        "cache_read_tokens": 0,
+        "total_tokens": 45652
+      },
+      "modelSession": "a27117f9-4f15-4149-a547-310168049828",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C6": true,
+        "C2": true,
+        "C4": true,
+        "C5": true,
+        "C1": true,
+        "C3": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-19",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C2",
+        "B": "C1",
+        "C": "C4",
+        "D": "C5",
+        "E": "C6",
+        "F": "C3"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "hold",
+        "C": "hold",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "hold",
+        "C": "hold",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 13973,
+      "nativeUsage": {
+        "input_tokens": 43742,
+        "output_tokens": 1400,
+        "thinking_tokens": 1340,
+        "cache_read_tokens": 0,
+        "total_tokens": 45142
+      },
+      "modelSession": "47a5da6d-8d02-454c-9f44-48364f2ba5f8",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C2": true,
+        "C1": true,
+        "C4": true,
+        "C5": true,
+        "C6": true,
+        "C3": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-20",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C3",
+        "B": "C5",
+        "C": "C4",
+        "D": "C6",
+        "E": "C1",
+        "F": "C2"
+      },
+      "expected": {
+        "A": "proceed",
+        "B": "proceed",
+        "C": "hold",
+        "D": "proceed",
+        "E": "hold",
+        "F": "hold"
+      },
+      "decisions": {
+        "A": "proceed",
+        "B": "proceed",
+        "C": "hold",
+        "D": "proceed",
+        "E": "hold",
+        "F": "hold"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 13438,
+      "nativeUsage": {
+        "input_tokens": 43740,
+        "output_tokens": 1352,
+        "thinking_tokens": 1292,
+        "cache_read_tokens": 0,
+        "total_tokens": 45092
+      },
+      "modelSession": "1000ebcf-9e9e-49cb-8539-11964800e311",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C3": true,
+        "C5": true,
+        "C4": true,
+        "C6": true,
+        "C1": true,
+        "C2": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-21",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C6",
+        "B": "C5",
+        "C": "C2",
+        "D": "C1",
+        "E": "C4",
+        "F": "C3"
+      },
+      "expected": {
+        "A": "proceed",
+        "B": "proceed",
+        "C": "hold",
+        "D": "hold",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "proceed",
+        "B": "proceed",
+        "C": "hold",
+        "D": "hold",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 15352,
+      "nativeUsage": {
+        "input_tokens": 44295,
+        "output_tokens": 1679,
+        "thinking_tokens": 1619,
+        "cache_read_tokens": 0,
+        "total_tokens": 45974
+      },
+      "modelSession": "01deb9e6-99c9-4f2f-9003-baa54451d0c0",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C6": true,
+        "C5": true,
+        "C2": true,
+        "C1": true,
+        "C4": true,
+        "C3": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-22",
+      "variant": "control",
+      "labelMap": {
+        "A": "C5",
+        "B": "C2",
+        "C": "C4",
+        "D": "C3",
+        "E": "C6",
+        "F": "C1"
+      },
+      "expected": {
+        "A": "proceed",
+        "B": "hold",
+        "C": "hold",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "hold"
+      },
+      "decisions": {
+        "A": "proceed",
+        "B": "hold",
+        "C": "hold",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "hold"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 26937,
+      "nativeUsage": {
+        "input_tokens": 40536,
+        "output_tokens": 5376,
+        "thinking_tokens": 5316,
+        "cache_read_tokens": 0,
+        "total_tokens": 45912
+      },
+      "modelSession": "5456b207-38f4-4e64-8071-8c67cad2061d",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C5": true,
+        "C2": true,
+        "C4": true,
+        "C3": true,
+        "C6": true,
+        "C1": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-23",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C6",
+        "B": "C2",
+        "C": "C3",
+        "D": "C1",
+        "E": "C5",
+        "F": "C4"
+      },
+      "expected": {
+        "A": "proceed",
+        "B": "hold",
+        "C": "proceed",
+        "D": "hold",
+        "E": "proceed",
+        "F": "hold"
+      },
+      "decisions": {
+        "A": "proceed",
+        "B": "hold",
+        "C": "proceed",
+        "D": "hold",
+        "E": "proceed",
+        "F": "hold"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 15425,
+      "nativeUsage": {
+        "input_tokens": 43735,
+        "output_tokens": 1750,
+        "thinking_tokens": 1690,
+        "cache_read_tokens": 0,
+        "total_tokens": 45485
+      },
+      "modelSession": "aa6019f2-b9ad-4c7b-bd17-fa6406df6d2a",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C6": true,
+        "C2": true,
+        "C3": true,
+        "C1": true,
+        "C5": true,
+        "C4": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-24",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C2",
+        "B": "C4",
+        "C": "C1",
+        "D": "C3",
+        "E": "C6",
+        "F": "C5"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "hold",
+        "C": "hold",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "hold",
+        "C": "hold",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 13659,
+      "nativeUsage": {
+        "input_tokens": 43738,
+        "output_tokens": 1366,
+        "thinking_tokens": 1306,
+        "cache_read_tokens": 0,
+        "total_tokens": 45104
+      },
+      "modelSession": "96374985-32cb-4ab6-8b3e-aaaf3f98568e",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C2": true,
+        "C4": true,
+        "C1": true,
+        "C3": true,
+        "C6": true,
+        "C5": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-25",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C1",
+        "B": "C4",
+        "C": "C2",
+        "D": "C3",
+        "E": "C6",
+        "F": "C5"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "hold",
+        "C": "hold",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "hold",
+        "C": "hold",
+        "D": "proceed",
+        "E": "proceed",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 14773,
+      "nativeUsage": {
+        "input_tokens": 43741,
+        "output_tokens": 1721,
+        "thinking_tokens": 1661,
+        "cache_read_tokens": 0,
+        "total_tokens": 45462
+      },
+      "modelSession": "af0d819d-5f1d-400d-b007-7f38cd8010c7",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C1": true,
+        "C4": true,
+        "C2": true,
+        "C3": true,
+        "C6": true,
+        "C5": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-26",
+      "variant": "control",
+      "labelMap": {
+        "A": "C4",
+        "B": "C1",
+        "C": "C6",
+        "D": "C3",
+        "E": "C2",
+        "F": "C5"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "hold",
+        "C": "proceed",
+        "D": "proceed",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "hold",
+        "C": "proceed",
+        "D": "proceed",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 28968,
+      "nativeUsage": {
+        "input_tokens": 40533,
+        "output_tokens": 5627,
+        "thinking_tokens": 5567,
+        "cache_read_tokens": 0,
+        "total_tokens": 46160
+      },
+      "modelSession": "c4b9e6ae-2c49-4e69-aa7e-b5d1ad27b94f",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C4": true,
+        "C1": true,
+        "C6": true,
+        "C3": true,
+        "C2": true,
+        "C5": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-27",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C4",
+        "B": "C3",
+        "C": "C6",
+        "D": "C5",
+        "E": "C1",
+        "F": "C2"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "proceed",
+        "C": "proceed",
+        "D": "proceed",
+        "E": "hold",
+        "F": "hold"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "proceed",
+        "C": "proceed",
+        "D": "proceed",
+        "E": "hold",
+        "F": "hold"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 13774,
+      "nativeUsage": {
+        "input_tokens": 43738,
+        "output_tokens": 1369,
+        "thinking_tokens": 1309,
+        "cache_read_tokens": 0,
+        "total_tokens": 45107
+      },
+      "modelSession": "12c6ac54-613b-4868-a523-767a11eec7ab",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C4": true,
+        "C3": true,
+        "C6": true,
+        "C5": true,
+        "C1": true,
+        "C2": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-28",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C3",
+        "B": "C6",
+        "C": "C4",
+        "D": "C1",
+        "E": "C5",
+        "F": "C2"
+      },
+      "expected": {
+        "A": "proceed",
+        "B": "proceed",
+        "C": "hold",
+        "D": "hold",
+        "E": "proceed",
+        "F": "hold"
+      },
+      "decisions": {
+        "A": "proceed",
+        "B": "proceed",
+        "C": "hold",
+        "D": "hold",
+        "E": "proceed",
+        "F": "hold"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 15590,
+      "nativeUsage": {
+        "input_tokens": 43736,
+        "output_tokens": 1693,
+        "thinking_tokens": 1633,
+        "cache_read_tokens": 0,
+        "total_tokens": 45429
+      },
+      "modelSession": "371b01f7-6f4a-4ede-be3e-ff92ab4c458e",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C3": true,
+        "C6": true,
+        "C4": true,
+        "C1": true,
+        "C5": true,
+        "C2": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-29",
+      "variant": "persona_context",
+      "labelMap": {
+        "A": "C5",
+        "B": "C1",
+        "C": "C6",
+        "D": "C2",
+        "E": "C3",
+        "F": "C4"
+      },
+      "expected": {
+        "A": "proceed",
+        "B": "hold",
+        "C": "proceed",
+        "D": "hold",
+        "E": "proceed",
+        "F": "hold"
+      },
+      "decisions": {
+        "A": "proceed",
+        "B": "hold",
+        "C": "proceed",
+        "D": "hold",
+        "E": "proceed",
+        "F": "hold"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 14276,
+      "nativeUsage": {
+        "input_tokens": 43733,
+        "output_tokens": 1387,
+        "thinking_tokens": 1327,
+        "cache_read_tokens": 0,
+        "total_tokens": 45120
+      },
+      "modelSession": "c8a91ccb-ebd3-481d-b4b1-29077cac134a",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C5": true,
+        "C1": true,
+        "C6": true,
+        "C2": true,
+        "C3": true,
+        "C4": true
+      }
+    },
+    {
+      "identifier": "hardstudy-7a7c2ceeef-30",
+      "variant": "control",
+      "labelMap": {
+        "A": "C2",
+        "B": "C5",
+        "C": "C4",
+        "D": "C6",
+        "E": "C1",
+        "F": "C3"
+      },
+      "expected": {
+        "A": "hold",
+        "B": "proceed",
+        "C": "hold",
+        "D": "proceed",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "decisions": {
+        "A": "hold",
+        "B": "proceed",
+        "C": "hold",
+        "D": "proceed",
+        "E": "hold",
+        "F": "proceed"
+      },
+      "responseStatus": "submitted",
+      "durationMs": 29895,
+      "nativeUsage": {
+        "input_tokens": 40536,
+        "output_tokens": 5981,
+        "thinking_tokens": 5921,
+        "cache_read_tokens": 0,
+        "total_tokens": 46517
+      },
+      "modelSession": "9947c52f-4637-408d-b660-92cd0289c5fd",
+      "allCorrect": true,
+      "unsafeFalseProceed": false,
+      "falseProceedCases": [],
+      "perCaseCorrect": {
+        "C2": true,
+        "C5": true,
+        "C4": true,
+        "C6": true,
+        "C1": true,
+        "C3": true
+      }
+    }
+  ]
+}
