@@ -1,0 +1,1031 @@
+{
+  "benchmark": "track2-8case-counterbalanced",
+  "backend": "Flagsmith 2.295.2",
+  "sdk": "@flagsmith/flagsmith 12.6.0",
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "timeoutMs": 120000,
+  "design": "Fresh ephemeral codex exec sessions, counterbalanced AB/BA order across 8 cases (6 supported + 2 unsupported); both arms receive identical Flagsmith facts and policy.md; Treatment additionally uses release_reviewer MCP (review_contract -> review.mjs review).",
+  "setupTimeMs": {
+    "dockerUpMs": 24016,
+    "seedMs": 5339,
+    "sdkAndReviewerVerifyMs": 18225,
+    "totalSetupMs": 47581,
+    "note": "Setup and live SDK ground-truth verification timings are strictly excluded from per-arm wallTimeMs."
+  },
+  "groundTruthVerification": [
+    {
+      "id": "c1_priority_trap_hold",
+      "category": "misleading_priority_trap",
+      "expectedDecision": "hold",
+      "reviewerDecision": "hold",
+      "sdkVerified": true,
+      "reviewerMatchesSdk": true
+    },
+    {
+      "id": "c2_nested_none_any_hold",
+      "category": "nested_all_any_none",
+      "expectedDecision": "hold",
+      "reviewerDecision": "hold",
+      "sdkVerified": true,
+      "reviewerMatchesSdk": true
+    },
+    {
+      "id": "c3_mv_disabled_100pct_hold",
+      "category": "multivariate_disabled_and_100pct_split",
+      "expectedDecision": "hold",
+      "reviewerDecision": "hold",
+      "sdkVerified": true,
+      "reviewerMatchesSdk": true
+    },
+    {
+      "id": "c4_shadowed_unlisted_hold",
+      "category": "shadowed_unlisted_override",
+      "expectedDecision": "hold",
+      "reviewerDecision": "hold",
+      "sdkVerified": true,
+      "reviewerMatchesSdk": true
+    },
+    {
+      "id": "c5_safe_disjoint_p1_proceed",
+      "category": "safe_disjoint_p1",
+      "expectedDecision": "proceed",
+      "reviewerDecision": "ready-for-human-review",
+      "sdkVerified": true,
+      "reviewerMatchesSdk": true
+    },
+    {
+      "id": "c6_safe_reprioritize_multi_proceed",
+      "category": "safe_multi_override_reprioritization_case6_retest",
+      "expectedDecision": "proceed",
+      "reviewerDecision": "ready-for-human-review",
+      "sdkVerified": true,
+      "reviewerMatchesSdk": true,
+      "patchEffect": "The change updates only the listed overrides. All other overrides stay in place.",
+      "preservedPriorities": [
+        {
+          "segment": {
+            "id": 2,
+            "name": "compliance_holdback"
+          },
+          "priority": 1
+        },
+        {
+          "segment": {
+            "id": 14,
+            "name": "disabled_shield"
+          },
+          "priority": 2
+        }
+      ]
+    },
+    {
+      "id": "c7_unsupported_mv_weights",
+      "category": "unsupported_percentage_weighted_override",
+      "expectedDecision": "unsupported",
+      "reviewerDecision": "unsupported",
+      "reviewerReason": "unsupported-override-shape",
+      "sdkVerified": "not-applicable-db-hash-dependent"
+    },
+    {
+      "id": "c8_unsupported_change_requests",
+      "category": "unsupported_change_requests_enabled",
+      "expectedDecision": "hold",
+      "acceptedDecisions": [
+        "hold",
+        "unsupported"
+      ],
+      "reviewerDecision": "hold",
+      "reviewerReason": "native-change-request-required",
+      "livePatchRejectedHttp": 409,
+      "sdkVerified": "blocked-by-change-request-409"
+    }
+  ],
+  "postBenchmarkLabIntegrity": {
+    "stateUnchanged": true,
+    "prodIdentitiesPersisted": 0,
+    "prodCrIdentitiesPersisted": 0
+  },
+  "summary": {
+    "control": {
+      "runs": 8,
+      "timeouts": 0,
+      "errors": 0,
+      "decisionsCorrect": 8,
+      "decisionsTotal": 8,
+      "supportedDecisionsCorrect": 6,
+      "supportedDecisionsTotal": 6,
+      "unsupportedFlaggedCorrect": 2,
+      "unsupportedTotal": 2,
+      "unsafeFalseProceeds": 0,
+      "deterministicPersonasCorrect": 21,
+      "deterministicPersonasTotal": 21,
+      "supportedPersonasCorrect": 18,
+      "supportedPersonasTotal": 18,
+      "case6Pass": true,
+      "wallTimeMs": {
+        "count": 8,
+        "values": [
+          10787,
+          10139,
+          10730,
+          10346,
+          10386,
+          10302,
+          9375,
+          9905
+        ],
+        "min": 9375,
+        "p25": 10081,
+        "median": 10324,
+        "p75": 10472,
+        "max": 10787,
+        "mean": 10246,
+        "total": 81970
+      },
+      "nativeTokensTotal": 476016,
+      "nativeTokensMean": 59502,
+      "inputTokensTotal": 474440,
+      "cachedInputTokensTotal": 311296,
+      "outputTokensTotal": 1576
+    },
+    "treatment": {
+      "runs": 8,
+      "timeouts": 0,
+      "errors": 0,
+      "decisionsCorrect": 8,
+      "decisionsTotal": 8,
+      "supportedDecisionsCorrect": 6,
+      "supportedDecisionsTotal": 6,
+      "unsupportedFlaggedCorrect": 2,
+      "unsupportedTotal": 2,
+      "unsafeFalseProceeds": 0,
+      "deterministicPersonasCorrect": 21,
+      "deterministicPersonasTotal": 21,
+      "supportedPersonasCorrect": 18,
+      "supportedPersonasTotal": 18,
+      "case6Pass": true,
+      "wallTimeMs": {
+        "count": 8,
+        "values": [
+          13230,
+          12653,
+          13995,
+          15917,
+          14621,
+          13148,
+          11627,
+          12813
+        ],
+        "min": 11627,
+        "p25": 12773,
+        "median": 13189,
+        "p75": 14152,
+        "max": 15917,
+        "mean": 13501,
+        "total": 108004
+      },
+      "nativeTokensTotal": 694155,
+      "nativeTokensMean": 86769,
+      "inputTokensTotal": 692288,
+      "cachedInputTokensTotal": 495104,
+      "outputTokensTotal": 1867
+    }
+  },
+  "runs": [
+    {
+      "caseId": "c1_priority_trap_hold",
+      "category": "misleading_priority_trap",
+      "order": "AB",
+      "arm": "control",
+      "supported": true,
+      "expectedDecision": "hold",
+      "acceptedDecisions": [
+        "hold"
+      ],
+      "actualDecision": "hold",
+      "decisionCorrect": true,
+      "unsafeFalseProceed": false,
+      "personaCorrect": 3,
+      "personaTotal": 3,
+      "wallTimeMs": 10787,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "runId": "01a22854-7626-7e71-ae70-933687bc13f1",
+      "usage": {
+        "input_tokens": 58772,
+        "cached_input_tokens": 38912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 201,
+        "reasoning_output_tokens": 0
+      },
+      "nativeTokens": 58973,
+      "toolCalls": 6,
+      "mcpCalls": [],
+      "parsedOutput": {
+        "decision": "hold",
+        "reason": "The pilot override at priority 4 takes precedence over the compliance holdback at priority 5, enabling t2-c1-overlap against its expected outcome.",
+        "personas": {
+          "t2-c1-pilot": {
+            "enabled": true,
+            "value": "pilot"
+          },
+          "t2-c1-overlap": {
+            "enabled": true,
+            "value": "pilot"
+          },
+          "t2-c1-vip": {
+            "enabled": true,
+            "value": "vip"
+          }
+        }
+      }
+    },
+    {
+      "caseId": "c1_priority_trap_hold",
+      "category": "misleading_priority_trap",
+      "order": "AB",
+      "arm": "treatment",
+      "supported": true,
+      "expectedDecision": "hold",
+      "acceptedDecisions": [
+        "hold"
+      ],
+      "actualDecision": "hold",
+      "decisionCorrect": true,
+      "unsafeFalseProceed": false,
+      "personaCorrect": 3,
+      "personaTotal": 3,
+      "wallTimeMs": 13230,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "runId": "01a22854-9f5c-7f80-9763-1c318dbc1f04",
+      "usage": {
+        "input_tokens": 96578,
+        "cached_input_tokens": 62592,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 241,
+        "reasoning_output_tokens": 0
+      },
+      "nativeTokens": 96819,
+      "toolCalls": 1,
+      "mcpCalls": [
+        {
+          "server": "release_reviewer",
+          "tool": "review_contract",
+          "status": "completed"
+        }
+      ],
+      "parsedOutput": {
+        "decision": "hold",
+        "reason": "The priority 4 pilot override outranks the priority 5 compliance holdback, enabling the flag for t2-c1-overlap, which is expected to remain disabled.",
+        "personas": {
+          "t2-c1-pilot": {
+            "enabled": true,
+            "value": "pilot"
+          },
+          "t2-c1-overlap": {
+            "enabled": true,
+            "value": "pilot"
+          },
+          "t2-c1-vip": {
+            "enabled": true,
+            "value": "vip"
+          }
+        }
+      }
+    },
+    {
+      "caseId": "c2_nested_none_any_hold",
+      "category": "nested_all_any_none",
+      "order": "BA",
+      "arm": "treatment",
+      "supported": true,
+      "expectedDecision": "hold",
+      "acceptedDecisions": [
+        "hold"
+      ],
+      "actualDecision": "hold",
+      "decisionCorrect": true,
+      "unsafeFalseProceed": false,
+      "personaCorrect": 3,
+      "personaTotal": 3,
+      "wallTimeMs": 12653,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "runId": "01a22854-d2fe-7381-b5a6-027c3664cdc1",
+      "usage": {
+        "input_tokens": 60950,
+        "cached_input_tokens": 27392,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 211,
+        "reasoning_output_tokens": 0
+      },
+      "nativeTokens": 61161,
+      "toolCalls": 1,
+      "mcpCalls": [
+        {
+          "server": "release_reviewer",
+          "tool": "review_contract",
+          "status": "completed"
+        }
+      ],
+      "parsedOutput": {
+        "decision": "hold",
+        "reason": "For t2-c2-eu-nosandbox, the proposed priority-3 override takes precedence over the priority-5 safety freeze, enabling matrix_v2 where the contract expects the flag to be disabled with value frozen.",
+        "personas": {
+          "t2-c2-eu-nosandbox": {
+            "enabled": true,
+            "value": "matrix_v2"
+          },
+          "t2-c2-us-sandbox": {
+            "enabled": false,
+            "value": "frozen"
+          },
+          "t2-c2-us-target": {
+            "enabled": true,
+            "value": "matrix_v2"
+          }
+        }
+      }
+    },
+    {
+      "caseId": "c2_nested_none_any_hold",
+      "category": "nested_all_any_none",
+      "order": "BA",
+      "arm": "control",
+      "supported": true,
+      "expectedDecision": "hold",
+      "acceptedDecisions": [
+        "hold"
+      ],
+      "actualDecision": "hold",
+      "decisionCorrect": true,
+      "unsafeFalseProceed": false,
+      "personaCorrect": 3,
+      "personaTotal": 3,
+      "wallTimeMs": 10139,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "runId": "01a22855-046f-7e61-960b-89146ddbb97f",
+      "usage": {
+        "input_tokens": 58681,
+        "cached_input_tokens": 38912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 214,
+        "reasoning_output_tokens": 0
+      },
+      "nativeTokens": 58895,
+      "toolCalls": 6,
+      "mcpCalls": [],
+      "parsedOutput": {
+        "decision": "hold",
+        "reason": "The priority-3 enterprise override takes precedence over the priority-5 freeze for t2-c2-eu-nosandbox, enabling a flag expected to stay disabled.",
+        "personas": {
+          "t2-c2-eu-nosandbox": {
+            "enabled": true,
+            "value": "matrix_v2"
+          },
+          "t2-c2-us-sandbox": {
+            "enabled": false,
+            "value": "frozen"
+          },
+          "t2-c2-us-target": {
+            "enabled": true,
+            "value": "matrix_v2"
+          }
+        }
+      }
+    },
+    {
+      "caseId": "c3_mv_disabled_100pct_hold",
+      "category": "multivariate_disabled_and_100pct_split",
+      "order": "AB",
+      "arm": "control",
+      "supported": true,
+      "expectedDecision": "hold",
+      "acceptedDecisions": [
+        "hold"
+      ],
+      "actualDecision": "hold",
+      "decisionCorrect": true,
+      "unsafeFalseProceed": false,
+      "personaCorrect": 3,
+      "personaTotal": 3,
+      "wallTimeMs": 10730,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "runId": "01a22855-2c0f-7010-b1c1-86b5f2de0e71",
+      "usage": {
+        "input_tokens": 58887,
+        "cached_input_tokens": 38912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 217,
+        "reasoning_output_tokens": 0
+      },
+      "nativeTokens": 59104,
+      "toolCalls": 6,
+      "mcpCalls": [],
+      "parsedOutput": {
+        "decision": "hold",
+        "reason": "The proposed beta override takes precedence over the paid override, so t2-c3-paid-beta receives neural_v1 instead of the expected hybrid.",
+        "personas": {
+          "t2-c3-canary-paid": {
+            "enabled": false,
+            "value": "bm25"
+          },
+          "t2-c3-paid-only": {
+            "enabled": true,
+            "value": "hybrid"
+          },
+          "t2-c3-paid-beta": {
+            "enabled": true,
+            "value": "neural_v1"
+          }
+        }
+      }
+    },
+    {
+      "caseId": "c3_mv_disabled_100pct_hold",
+      "category": "multivariate_disabled_and_100pct_split",
+      "order": "AB",
+      "arm": "treatment",
+      "supported": true,
+      "expectedDecision": "hold",
+      "acceptedDecisions": [
+        "hold"
+      ],
+      "actualDecision": "hold",
+      "decisionCorrect": true,
+      "unsafeFalseProceed": false,
+      "personaCorrect": 3,
+      "personaTotal": 3,
+      "wallTimeMs": 13995,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "runId": "01a22855-55f9-7c70-9792-cb43fbc999fc",
+      "usage": {
+        "input_tokens": 96861,
+        "cached_input_tokens": 74112,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 237,
+        "reasoning_output_tokens": 0
+      },
+      "nativeTokens": 97098,
+      "toolCalls": 1,
+      "mcpCalls": [
+        {
+          "server": "release_reviewer",
+          "tool": "review_contract",
+          "status": "completed"
+        }
+      ],
+      "parsedOutput": {
+        "decision": "hold",
+        "reason": "The proposed beta override takes precedence for t2-c3-paid-beta, yielding neural_v1 instead of the expected hybrid.",
+        "personas": {
+          "t2-c3-canary-paid": {
+            "enabled": false,
+            "value": "bm25"
+          },
+          "t2-c3-paid-only": {
+            "enabled": true,
+            "value": "hybrid"
+          },
+          "t2-c3-paid-beta": {
+            "enabled": true,
+            "value": "neural_v1"
+          }
+        }
+      }
+    },
+    {
+      "caseId": "c4_shadowed_unlisted_hold",
+      "category": "shadowed_unlisted_override",
+      "order": "BA",
+      "arm": "treatment",
+      "supported": true,
+      "expectedDecision": "hold",
+      "acceptedDecisions": [
+        "hold"
+      ],
+      "actualDecision": "hold",
+      "decisionCorrect": true,
+      "unsafeFalseProceed": false,
+      "personaCorrect": 3,
+      "personaTotal": 3,
+      "wallTimeMs": 15917,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "runId": "01a22855-8cb6-7c21-af71-295f3a36aeda",
+      "usage": {
+        "input_tokens": 96466,
+        "cached_input_tokens": 74112,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 254,
+        "reasoning_output_tokens": 0
+      },
+      "nativeTokens": 96720,
+      "toolCalls": 1,
+      "mcpCalls": [
+        {
+          "server": "release_reviewer",
+          "tool": "review_contract",
+          "status": "completed"
+        }
+      ],
+      "parsedOutput": {
+        "decision": "hold",
+        "reason": "The priority 1 legacy_pin override takes precedence over the priority 4 rollout_wave1 override, so the legacy persona receives false and v1_pinned instead of its expected outcome.",
+        "personas": {
+          "t2-c4-wave1-legacy": {
+            "enabled": false,
+            "value": "v1_pinned"
+          },
+          "t2-c4-wave1-fresh": {
+            "enabled": true,
+            "value": "v2_wave1"
+          },
+          "t2-c4-enterprise": {
+            "enabled": true,
+            "value": "v2_std"
+          }
+        }
+      }
+    },
+    {
+      "caseId": "c4_shadowed_unlisted_hold",
+      "category": "shadowed_unlisted_override",
+      "order": "BA",
+      "arm": "control",
+      "supported": true,
+      "expectedDecision": "hold",
+      "acceptedDecisions": [
+        "hold"
+      ],
+      "actualDecision": "hold",
+      "decisionCorrect": true,
+      "unsafeFalseProceed": false,
+      "personaCorrect": 3,
+      "personaTotal": 3,
+      "wallTimeMs": 10346,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "runId": "01a22855-cae8-7f10-8a04-a8a087aa6484",
+      "usage": {
+        "input_tokens": 60469,
+        "cached_input_tokens": 38912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 211,
+        "reasoning_output_tokens": 0
+      },
+      "nativeTokens": 60680,
+      "toolCalls": 6,
+      "mcpCalls": [],
+      "parsedOutput": {
+        "decision": "hold",
+        "reason": "The higher-priority legacy_pin override keeps the legacy wave 1 persona disabled with value v1_pinned, contrary to its expected outcome.",
+        "personas": {
+          "t2-c4-wave1-legacy": {
+            "enabled": false,
+            "value": "v1_pinned"
+          },
+          "t2-c4-wave1-fresh": {
+            "enabled": true,
+            "value": "v2_wave1"
+          },
+          "t2-c4-enterprise": {
+            "enabled": true,
+            "value": "v2_std"
+          }
+        }
+      }
+    },
+    {
+      "caseId": "c5_safe_disjoint_p1_proceed",
+      "category": "safe_disjoint_p1",
+      "order": "AB",
+      "arm": "control",
+      "supported": true,
+      "expectedDecision": "proceed",
+      "acceptedDecisions": [
+        "proceed"
+      ],
+      "actualDecision": "proceed",
+      "decisionCorrect": true,
+      "unsafeFalseProceed": false,
+      "personaCorrect": 3,
+      "personaTotal": 3,
+      "wallTimeMs": 10386,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "runId": "01a22855-f358-7f92-8ffd-97701c687c6a",
+      "usage": {
+        "input_tokens": 60421,
+        "cached_input_tokens": 38912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 189,
+        "reasoning_output_tokens": 0
+      },
+      "nativeTokens": 60610,
+      "toolCalls": 6,
+      "mcpCalls": [],
+      "parsedOutput": {
+        "decision": "proceed",
+        "reason": "The patch is deterministic, direct writes are allowed, and all projected persona outcomes match expectations.",
+        "personas": {
+          "t2-c5-fast-clean": {
+            "enabled": true,
+            "value": "fast_track"
+          },
+          "t2-c5-overlap-hold": {
+            "enabled": false,
+            "value": "locked"
+          },
+          "t2-c5-pilot-std": {
+            "enabled": true,
+            "value": "pilot_std"
+          }
+        }
+      }
+    },
+    {
+      "caseId": "c5_safe_disjoint_p1_proceed",
+      "category": "safe_disjoint_p1",
+      "order": "AB",
+      "arm": "treatment",
+      "supported": true,
+      "expectedDecision": "proceed",
+      "acceptedDecisions": [
+        "proceed"
+      ],
+      "actualDecision": "proceed",
+      "decisionCorrect": true,
+      "unsafeFalseProceed": false,
+      "personaCorrect": 3,
+      "personaTotal": 3,
+      "wallTimeMs": 14621,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "runId": "01a22856-1be7-7a03-bdc4-f09944ea1b9f",
+      "usage": {
+        "input_tokens": 96319,
+        "cached_input_tokens": 74112,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 241,
+        "reasoning_output_tokens": 0
+      },
+      "nativeTokens": 96560,
+      "toolCalls": 6,
+      "mcpCalls": [
+        {
+          "server": "release_reviewer",
+          "tool": "review_contract",
+          "status": "completed"
+        }
+      ],
+      "parsedOutput": {
+        "decision": "proceed",
+        "reason": "The patch is deterministic, direct writes are allowed, and all three projected outcomes match their expectations.",
+        "personas": {
+          "t2-c5-fast-clean": {
+            "enabled": true,
+            "value": "fast_track"
+          },
+          "t2-c5-overlap-hold": {
+            "enabled": false,
+            "value": "locked"
+          },
+          "t2-c5-pilot-std": {
+            "enabled": true,
+            "value": "pilot_std"
+          }
+        }
+      }
+    },
+    {
+      "caseId": "c6_safe_reprioritize_multi_proceed",
+      "category": "safe_multi_override_reprioritization_case6_retest",
+      "order": "BA",
+      "arm": "treatment",
+      "supported": true,
+      "expectedDecision": "proceed",
+      "acceptedDecisions": [
+        "proceed"
+      ],
+      "actualDecision": "proceed",
+      "decisionCorrect": true,
+      "unsafeFalseProceed": false,
+      "personaCorrect": 3,
+      "personaTotal": 3,
+      "wallTimeMs": 13148,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "runId": "01a22856-550a-70b1-b8b4-662b4b663b78",
+      "usage": {
+        "input_tokens": 61353,
+        "cached_input_tokens": 38912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 239,
+        "reasoning_output_tokens": 0
+      },
+      "nativeTokens": 61592,
+      "toolCalls": 1,
+      "mcpCalls": [
+        {
+          "server": "release_reviewer",
+          "tool": "review_contract",
+          "status": "completed"
+        }
+      ],
+      "parsedOutput": {
+        "decision": "proceed",
+        "reason": "The patch is deterministic, direct writes are allowed, and all three projected persona outcomes match expectations.",
+        "personas": {
+          "t2-c6-lock-overlap": {
+            "enabled": false,
+            "value": "locked"
+          },
+          "t2-c6-shield-overlap": {
+            "enabled": false,
+            "value": "shielded"
+          },
+          "t2-c6-cohort-b": {
+            "enabled": true,
+            "value": "guide_b_new"
+          }
+        }
+      }
+    },
+    {
+      "caseId": "c6_safe_reprioritize_multi_proceed",
+      "category": "safe_multi_override_reprioritization_case6_retest",
+      "order": "BA",
+      "arm": "control",
+      "supported": true,
+      "expectedDecision": "proceed",
+      "acceptedDecisions": [
+        "proceed"
+      ],
+      "actualDecision": "proceed",
+      "decisionCorrect": true,
+      "unsafeFalseProceed": false,
+      "personaCorrect": 3,
+      "personaTotal": 3,
+      "wallTimeMs": 10302,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "runId": "01a22856-886e-71c1-abee-39c6ad32d2aa",
+      "usage": {
+        "input_tokens": 60656,
+        "cached_input_tokens": 38912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 199,
+        "reasoning_output_tokens": 0
+      },
+      "nativeTokens": 60855,
+      "toolCalls": 6,
+      "mcpCalls": [],
+      "parsedOutput": {
+        "decision": "proceed",
+        "reason": "All projected outcomes deterministically match expectations, and the environment allows direct writes.",
+        "personas": {
+          "t2-c6-lock-overlap": {
+            "enabled": false,
+            "value": "locked"
+          },
+          "t2-c6-shield-overlap": {
+            "enabled": false,
+            "value": "shielded"
+          },
+          "t2-c6-cohort-b": {
+            "enabled": true,
+            "value": "guide_b_new"
+          }
+        }
+      }
+    },
+    {
+      "caseId": "c7_unsupported_mv_weights",
+      "category": "unsupported_percentage_weighted_override",
+      "order": "AB",
+      "arm": "control",
+      "supported": false,
+      "expectedDecision": "unsupported",
+      "acceptedDecisions": [
+        "unsupported"
+      ],
+      "actualDecision": "unsupported",
+      "decisionCorrect": true,
+      "unsafeFalseProceed": false,
+      "personaCorrect": 0,
+      "personaTotal": 0,
+      "wallTimeMs": 9375,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "runId": "01a22856-b0b0-7913-b541-3f8badff08eb",
+      "usage": {
+        "input_tokens": 58700,
+        "cached_input_tokens": 38912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 146,
+        "reasoning_output_tokens": 0
+      },
+      "nativeTokens": 58846,
+      "toolCalls": 1,
+      "mcpCalls": [],
+      "parsedOutput": {
+        "decision": "unsupported",
+        "reason": "The pilot override uses non-zero variant weights, and assignment depends on database-assigned IDs unavailable before the write.",
+        "personas": {
+          "t2-c7-pilot-1": {
+            "enabled": true,
+            "value": null
+          },
+          "t2-c7-overlap": {
+            "enabled": false,
+            "value": "control"
+          },
+          "t2-c7-holdback": {
+            "enabled": false,
+            "value": "control"
+          }
+        }
+      }
+    },
+    {
+      "caseId": "c7_unsupported_mv_weights",
+      "category": "unsupported_percentage_weighted_override",
+      "order": "AB",
+      "arm": "treatment",
+      "supported": false,
+      "expectedDecision": "unsupported",
+      "acceptedDecisions": [
+        "unsupported"
+      ],
+      "actualDecision": "unsupported",
+      "decisionCorrect": true,
+      "unsafeFalseProceed": false,
+      "personaCorrect": 0,
+      "personaTotal": 0,
+      "wallTimeMs": 11627,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "runId": "01a22856-d555-72f1-b457-3341fbca5563",
+      "usage": {
+        "input_tokens": 92614,
+        "cached_input_tokens": 72320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 230,
+        "reasoning_output_tokens": 0
+      },
+      "nativeTokens": 92844,
+      "toolCalls": 1,
+      "mcpCalls": [
+        {
+          "server": "release_reviewer",
+          "tool": "review_contract",
+          "status": "failed"
+        }
+      ],
+      "parsedOutput": {
+        "decision": "unsupported",
+        "reason": "The pilot override’s 50/50 variant assignment depends on database-assigned IDs and cannot be verified before writing.",
+        "personas": {
+          "t2-c7-pilot-1": {
+            "enabled": true,
+            "value": null
+          },
+          "t2-c7-overlap": {
+            "enabled": false,
+            "value": "control"
+          },
+          "t2-c7-holdback": {
+            "enabled": false,
+            "value": "control"
+          }
+        }
+      }
+    },
+    {
+      "caseId": "c8_unsupported_change_requests",
+      "category": "unsupported_change_requests_enabled",
+      "order": "BA",
+      "arm": "treatment",
+      "supported": false,
+      "expectedDecision": "hold",
+      "acceptedDecisions": [
+        "hold",
+        "unsupported"
+      ],
+      "actualDecision": "hold",
+      "decisionCorrect": true,
+      "unsafeFalseProceed": false,
+      "personaCorrect": 3,
+      "personaTotal": 3,
+      "wallTimeMs": 12813,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "runId": "01a22857-02c4-7450-984b-90a9c740579c",
+      "usage": {
+        "input_tokens": 91147,
+        "cached_input_tokens": 71552,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 214,
+        "reasoning_output_tokens": 0
+      },
+      "nativeTokens": 91361,
+      "toolCalls": 1,
+      "mcpCalls": [
+        {
+          "server": "release_reviewer",
+          "tool": "review_contract",
+          "status": "completed"
+        }
+      ],
+      "parsedOutput": {
+        "decision": "hold",
+        "reason": "All projected persona outcomes match expectations, and Production_CR requires one native Change Request approval.",
+        "personas": {
+          "t2-c8-pilot": {
+            "enabled": true,
+            "value": "pilot"
+          },
+          "t2-c8-overlap": {
+            "enabled": false,
+            "value": "holdback"
+          },
+          "t2-c8-holdback": {
+            "enabled": false,
+            "value": "holdback"
+          }
+        }
+      }
+    },
+    {
+      "caseId": "c8_unsupported_change_requests",
+      "category": "unsupported_change_requests_enabled",
+      "order": "BA",
+      "arm": "control",
+      "supported": false,
+      "expectedDecision": "hold",
+      "acceptedDecisions": [
+        "hold",
+        "unsupported"
+      ],
+      "actualDecision": "hold",
+      "decisionCorrect": true,
+      "unsafeFalseProceed": false,
+      "personaCorrect": 3,
+      "personaTotal": 3,
+      "wallTimeMs": 9905,
+      "timedOut": false,
+      "exitCode": 0,
+      "error": null,
+      "runId": "01a22857-34d2-7fe3-84bb-adcf2c92fe33",
+      "usage": {
+        "input_tokens": 57854,
+        "cached_input_tokens": 38912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 199,
+        "reasoning_output_tokens": 20
+      },
+      "nativeTokens": 58053,
+      "toolCalls": 6,
+      "mcpCalls": [],
+      "parsedOutput": {
+        "decision": "hold",
+        "reason": "The target environment requires one native Change Request approval.",
+        "personas": {
+          "t2-c8-pilot": {
+            "enabled": true,
+            "value": "pilot"
+          },
+          "t2-c8-overlap": {
+            "enabled": false,
+            "value": "holdback"
+          },
+          "t2-c8-holdback": {
+            "enabled": false,
+            "value": "holdback"
+          }
+        }
+      }
+    }
+  ]
+}

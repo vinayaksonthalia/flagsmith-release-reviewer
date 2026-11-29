@@ -1,0 +1,89 @@
+CLAUDE CODE INDEPENDENT TRACK 2 CHECK (2026-11-29)
+===================================================
+Target repo worktree: /Users/vinayak/Desktop/flagship/submission/wt-track2
+Base commit: a82840989365e4e50840816131a60f0e64bcd7b0
+Claude Code version: 2.1.328 (Claude Code)
+
+1. Headless Model Invocation Check (`claude -p`)
+------------------------------------------------
+Command (run in disposable /tmp/t2-claude-check):
+  claude -p "Reply with OK" --no-session-persistence
+
+Exact output:
+  Failed to authenticate: OAuth session expired and could not be refreshed
+Exit code: 1
+
+Command:
+  claude auth status
+
+Exact output:
+{
+  "loggedIn": false,
+  "authMethod": "none",
+  "apiProvider": "firstParty",
+  "analyticsDisabled": false,
+  "projectsDirectory": "/Users/vinayak/.claude/projects",
+  "configDirectory": "/Users/vinayak/.claude",
+  "loginExpiresAt": null,
+  "consoleProfileSignInOffered": true
+}
+
+Blocker: Claude Code is not authenticated (`loggedIn: false`, OAuth session expired and could not be refreshed). Credentials were NOT modified or bypassed. Because authentication failed, Claude Code skill discovery (`.claude/skills/flagsmith-release-review`), interactive `.mcp.json` server approval, live `review_contract` MCP tool calls, and actual Claude model calls could NOT be executed.
+
+2. `.mcp.json` & `claude mcp` Syntax Check (Local Disposable Directory)
+-----------------------------------------------------------------------
+Tested `.mcp.json` syntax documented in README.md inside disposable `/tmp/t2-claude-check`:
+{
+  "mcpServers": {
+    "release_reviewer": {
+      "command": "node",
+      "args": [
+        "/Users/vinayak/Desktop/flagship/submission/wt-track2/mcp/reviewer.mjs",
+        "/Users/vinayak/Desktop/flagship/submission/wt-track2/evidence/promotion-contract.json"
+      ],
+      "env": {
+        "FLAGSMITH_REVIEW_URL": "http://127.0.0.1:18363",
+        "FLAGSMITH_REVIEW_ENV_KEY": "placeholder-env-key",
+        "FLAGSMITH_REVIEW_API_KEY": "placeholder-api-key"
+      }
+    }
+  }
+}
+
+Command: `claude mcp list` (exit code 0)
+Relevant output line:
+  release_reviewer: node /Users/vinayak/Desktop/flagship/submission/wt-track2/mcp/reviewer.mjs /Users/vinayak/Desktop/flagship/submission/wt-track2/evidence/promotion-contract.json - ⏸ Pending approval (run `claude` to approve)
+
+Command: `claude mcp get release_reviewer` (exit code 0)
+Exact output:
+  release_reviewer:
+    Scope: Project config (shared via .mcp.json)
+    Status: ⏸ Pending approval (run `claude` to approve)
+    Type: stdio
+    Command: node
+    Args: /Users/vinayak/Desktop/flagship/submission/wt-track2/mcp/reviewer.mjs /Users/vinayak/Desktop/flagship/submission/wt-track2/evidence/promotion-contract.json
+    Environment:
+      FLAGSMITH_REVIEW_URL=http://127.0.0.1:18363
+      FLAGSMITH_REVIEW_ENV_KEY=placeholder-env-key
+      FLAGSMITH_REVIEW_API_KEY=placeholder-api-key
+
+  To remove this server, run: claude mcp remove release_reviewer -s project
+
+Note: `claude mcp add` also supports `-e KEY=value` and `-s local|user|project`. Project-scoped `.mcp.json` entries start in `Pending approval` state until interactively approved via `claude`. Disposable `/tmp/t2-claude-check` was deleted after the check.
+
+3. Client Compatibility Matrix (Config vs Protocol vs Actual Model Calls)
+-------------------------------------------------------------------------
+- Antigravity (`agy`):
+  * Config: Verified (`~/.gemini/config/mcp_config.json` via `agy mcp add --env ... release_reviewer ...` + `.agents/skills/flagsmith-release-review`).
+  * Protocol: Verified (stdio MCP JSON-RPC `initialize`, `tools/list`, `tools/call`).
+  * Actual model calls: Verified in separate Priority 2 clean sessions (`agy -p ...`, `gemini-4-hydrogen-low`: both MCP `review_contract` and direct CLI `review.mjs` executed end-to-end with unchanged Flagsmith state).
+
+- Codex (`codex-cli 0.170.0`):
+  * Config: Verified (`mcp_servers.release_reviewer` TOML / `-c` flags + `.agents/skills/flagsmith-release-review`).
+  * Protocol: Verified (stdio MCP JSON-RPC `review_contract` called by `codex exec`).
+  * Actual model calls: Verified (`gpt-6.2-sol`, `--effort low`, Track 2 8-case benchmark + `evidence/release-review-agent.json` + `evidence/release-submission-run.json`).
+
+- Claude Code (`2.1.328 (Claude Code)`):
+  * Config: Verified (`README.md` `.mcp.json` syntax parses cleanly under `claude mcp list` and `claude mcp get release_reviewer`; reports `⏸ Pending approval`).
+  * Protocol: Same stdio MCP JSON-RPC server (`mcp/reviewer.mjs`, `@modelcontextprotocol/sdk` 1.32.2); verified via Node `StdioClientTransport` in `demo/reviewer/run.mjs`.
+  * Actual model calls: BLOCKED (`Failed to authenticate: OAuth session expired and could not be refreshed`; `loggedIn: false`). Live Claude Code skill loading, `.mcp.json` approval, and model-triggered MCP/CLI calls remain unverified.
